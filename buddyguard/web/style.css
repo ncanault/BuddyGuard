@@ -52,7 +52,71 @@ header {
   padding: 10px 16px;
 }
 
-.brand { font-weight: 600; margin-right: auto; text-shadow: 0 1px 3px #000; }
+.brand { font-weight: 600; text-shadow: 0 1px 3px #000; }
+.spacer { flex: 1; }
+@media (max-width: 520px) { .brand { display: none; } }
+
+input, select { -webkit-user-select: text; user-select: text; }
+
+#robot-select, .chip {
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+#robot-select { max-width: 45vw; padding: 0 10px; }
+.chip { width: 30px; padding: 0; cursor: pointer; }
+
+dialog {
+  width: min(420px, calc(100vw - 32px));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 20px;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+dialog h2 { margin: 0 0 12px; font-size: 18px; }
+dialog h3 { margin: 16px 0 8px; font-size: 15px; }
+
+#robot-list { list-style: none; margin: 0; padding: 0; }
+#robot-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+#robot-list .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#robot-list small { color: var(--muted); }
+
+dialog label { display: block; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+dialog input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: #161b22;
+  color: var(--text);
+  font: inherit;
+}
+dialog button {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+dialog button.primary { background: var(--accent); border-color: var(--accent); color: #0d1117; font-weight: 600; }
+dialog button:disabled { opacity: 0.5; cursor: default; }
+#add-error { min-height: 1.4em; margin: 0 0 8px; color: var(--off); font-size: 13px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 .pill {
   padding: 3px 10px;

@@ -8,6 +8,7 @@ User=pi
 WorkingDirectory=/home/pi/BuddyGuard
 ExecStart=/home/pi/BuddyGuard/.venv/bin/python -m buddyguard
 Environment=BUDDYGUARD_DRIVER=gpio
+Environment="BUDDYGUARD_NAME=Rez-de-chaussée"
 Restart=always
 RestartSec=2
 

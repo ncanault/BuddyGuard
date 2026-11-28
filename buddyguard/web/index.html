@@ -12,6 +12,9 @@
 
   <header>
     <span class="brand">BuddyPiGuard</span>
+    <select id="robot-select" aria-label="Robot piloté"></select>
+    <button id="manage" type="button" class="chip" aria-label="Gérer les robots">＋</button>
+    <span class="spacer"></span>
     <span id="link" class="pill off">hors ligne</span>
     <span id="video-state" class="pill off">vidéo</span>
   </header>
@@ -19,6 +22,26 @@
   <div id="joystick" aria-label="Joystick de pilotage"><div id="knob"></div></div>
   <button id="stop" type="button">STOP</button>
   <p id="hint">Joystick, flèches ou ZQSD · Espace = stop</p>
+
+  <dialog id="robots-dialog">
+    <h2>Robots</h2>
+    <ul id="robot-list"></ul>
+    <form id="add-form">
+      <h3>Référencer un nouveau robot</h3>
+      <label>Adresse
+        <input id="add-host" required autocomplete="off" autocapitalize="none" spellcheck="false"
+               placeholder="buddyguard-etage1">
+      </label>
+      <label>Nom (facultatif)
+        <input id="add-name" autocomplete="off" maxlength="40" placeholder="1er étage">
+      </label>
+      <p id="add-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="close-dialog">Fermer</button>
+        <button type="submit" id="add-submit" class="primary">Ajouter</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="/static/app.js"></script>
 </body>

@@ -12,12 +12,14 @@ from aiohttp import WSMsgType, web
 
 from .config import Config
 from .motors import Drive, make_driver
+from .registry import Registry, RegistryError
 
 log = logging.getLogger(__name__)
 
 WEB_DIR = Path(__file__).parent / "web"
 CONFIG = web.AppKey("config", Config)
 DRIVE = web.AppKey("drive", Drive)
+REGISTRY = web.AppKey("registry", Registry)
 
 
 async def index(request: web.Request) -> web.FileResponse:
@@ -27,8 +29,34 @@ async def index(request: web.Request) -> web.FileResponse:
 async def api_config(request: web.Request) -> web.Response:
     config = request.app[CONFIG]
     return web.json_response(
-        {"videoPort": config.video_port, "videoPath": config.video_path}
+        {"name": config.name, "videoPort": config.video_port, "videoPath": config.video_path},
+        # Lu par l'interface d'un autre robot quand on pilote celui-ci depuis elle.
+        headers={"Access-Control-Allow-Origin": "*"},
     )
+
+
+async def robots_list(request: web.Request) -> web.Response:
+    local = {"id": "local", "name": request.app[CONFIG].name, "local": True}
+    return web.json_response([local, *request.app[REGISTRY].list()])
+
+
+async def robots_add(request: web.Request) -> web.Response:
+    try:
+        data = await request.json()
+        if not isinstance(data, dict):
+            raise RegistryError("Requête invalide.")
+        robot = request.app[REGISTRY].add(data.get("name"), data.get("host"), data.get("port", 8080))
+    except json.JSONDecodeError:
+        return web.json_response({"error": "Requête invalide."}, status=400)
+    except RegistryError as exc:
+        return web.json_response({"error": str(exc)}, status=400)
+    return web.json_response(robot, status=201)
+
+
+async def robots_remove(request: web.Request) -> web.Response:
+    if not request.app[REGISTRY].remove(request.match_info["robot_id"]):
+        raise web.HTTPNotFound()
+    return web.Response(status=204)
 
 
 async def ws_control(request: web.Request) -> web.WebSocketResponse:
@@ -79,9 +107,13 @@ async def _lifecycle(app: web.Application):
 def create_app(config: Config) -> web.Application:
     app = web.Application()
     app[CONFIG] = config
+    app[REGISTRY] = Registry(config.data_dir / "robots.json")
     app.cleanup_ctx.append(_lifecycle)
     app.router.add_get("/", index)
     app.router.add_get("/api/config", api_config)
+    app.router.add_get("/api/robots", robots_list)
+    app.router.add_post("/api/robots", robots_add)
+    app.router.add_delete("/api/robots/{robot_id}", robots_remove)
     app.router.add_get("/ws", ws_control)
     app.router.add_static("/static", WEB_DIR)
     return app

@@ -1,6 +1,7 @@
 "use strict";
 
 const SEND_INTERVAL_MS = 100; // doit rester bien inférieur au délai de sécurité du serveur
+const DEFAULT_PORT = 8080;
 
 const $ = (id) => document.getElementById(id);
 const linkPill = $("link");
@@ -9,26 +10,73 @@ const video = $("video");
 const noVideo = $("no-video");
 const joystick = $("joystick");
 const knob = $("knob");
+const robotSelect = $("robot-select");
+const dialog = $("robots-dialog");
+
+// ---------------------------------------------------------------- robot piloté
+
+let robots = [];
+let current = null;
+// Incrémenté à chaque changement de robot : les connexions et les nouvelles
+// tentatives lancées pour le robot précédent s'abandonnent d'elles-mêmes.
+let session = 0;
+let ws = null;
+let pc = null;
+
+// Le robot « local » est celui qui sert cette page ; les autres sont joints
+// directement par leur adresse.
+const hostOf = (robot) => (robot.local ? location.hostname : robot.host);
+const authorityOf = (robot) => (robot.local ? location.host : `${robot.host}:${robot.port}`);
+
+function selectRobot(robot) {
+  stopNow();
+  session += 1;
+  if (ws) { ws.onclose = null; ws.close(); ws = null; }
+  if (pc) { pc.onconnectionstatechange = null; pc.close(); pc = null; }
+  video.srcObject = null;
+  noVideo.classList.remove("hidden");
+  setPill(linkPill, false, "hors ligne");
+  setPill(videoPill, false, "vidéo");
+
+  current = robot;
+  robotSelect.value = robot.id;
+  try { localStorage.setItem("robot", robot.id); } catch { /* stockage indisponible */ }
+  connectControl(session);
+  startVideo(session);
+}
+
+async function loadRobots() {
+  robots = await (await fetch("/api/robots")).json();
+  robotSelect.replaceChildren(...robots.map((robot) => new Option(robot.name, robot.id)));
+  if (current) robotSelect.value = current.id;
+  renderRobotList();
+}
+
+robotSelect.addEventListener("change", () => {
+  selectRobot(robots.find((robot) => robot.id === robotSelect.value));
+  robotSelect.blur(); // rend les flèches du clavier au pilotage
+});
 
 // ---------------------------------------------------------------- commande
 
-let ws = null;
 let target = { x: 0, y: 0 };
 let wasMoving = false;
 
-function connectControl() {
+function connectControl(forSession) {
+  if (forSession !== session) return;
   const scheme = location.protocol === "https:" ? "wss" : "ws";
-  ws = new WebSocket(`${scheme}://${location.host}/ws`);
-  ws.onopen = () => setPill(linkPill, true, "en ligne");
-  ws.onmessage = (event) => {
+  const socket = new WebSocket(`${scheme}://${authorityOf(current)}/ws`);
+  ws = socket;
+  socket.onopen = () => setPill(linkPill, true, "en ligne");
+  socket.onmessage = (event) => {
     const msg = JSON.parse(event.data);
     if (msg.t === "pong") {
       setPill(linkPill, true, `en ligne · ${Math.round(performance.now() - msg.ts)} ms`);
     }
   };
-  ws.onclose = () => {
+  socket.onclose = () => {
     setPill(linkPill, false, "hors ligne");
-    setTimeout(connectControl, 1000);
+    setTimeout(() => connectControl(forSession), 1000);
   };
 }
 
@@ -110,6 +158,7 @@ function applyKeys() {
 }
 
 addEventListener("keydown", (event) => {
+  if (dialog.open) return; // on est en train de saisir un robot, pas de piloter
   if (event.code === "Space") { event.preventDefault(); stopNow(); return; }
   if (!(event.code in KEYS)) return;
   event.preventDefault();
@@ -126,54 +175,149 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) stopN
 
 // ---------------------------------------------------------------- vidéo (WebRTC / WHEP)
 
-function iceGathered(pc, timeoutMs) {
+function iceGathered(peer, timeoutMs) {
   return new Promise((resolve) => {
-    if (pc.iceGatheringState === "complete") return resolve();
+    if (peer.iceGatheringState === "complete") return resolve();
     const timer = setTimeout(resolve, timeoutMs);
-    pc.addEventListener("icegatheringstatechange", () => {
-      if (pc.iceGatheringState === "complete") { clearTimeout(timer); resolve(); }
+    peer.addEventListener("icegatheringstatechange", () => {
+      if (peer.iceGatheringState === "complete") { clearTimeout(timer); resolve(); }
     });
   });
 }
 
-async function startVideo(url) {
-  const pc = new RTCPeerConnection();
+async function startVideo(forSession) {
+  if (forSession !== session) return;
+  const robot = current;
+  const peer = new RTCPeerConnection();
+  pc = peer;
   const retry = () => {
-    pc.close();
+    peer.onconnectionstatechange = null;
+    peer.close();
+    if (forSession !== session) return;
     setPill(videoPill, false, "vidéo");
     noVideo.classList.remove("hidden");
-    setTimeout(() => startVideo(url), 2000);
+    setTimeout(() => startVideo(forSession), 2000);
   };
   try {
-    pc.addTransceiver("video", { direction: "recvonly" });
-    pc.ontrack = (event) => {
+    const config = await fetchJson(`${location.protocol}//${authorityOf(robot)}/api/config`);
+    const url = `${location.protocol}//${hostOf(robot)}:${config.videoPort}/${config.videoPath}/whep`;
+    peer.addTransceiver("video", { direction: "recvonly" });
+    peer.ontrack = (event) => {
+      if (forSession !== session) return;
       video.srcObject = event.streams[0];
       noVideo.classList.add("hidden");
       setPill(videoPill, true, "vidéo");
     };
-    pc.onconnectionstatechange = () => {
-      if (["failed", "disconnected", "closed"].includes(pc.connectionState)) retry();
+    peer.onconnectionstatechange = () => {
+      if (["failed", "disconnected", "closed"].includes(peer.connectionState)) retry();
     };
-    await pc.setLocalDescription(await pc.createOffer());
-    await iceGathered(pc, 2000);
+    await peer.setLocalDescription(await peer.createOffer());
+    await iceGathered(peer, 2000);
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/sdp" },
-      body: pc.localDescription.sdp,
+      body: peer.localDescription.sdp,
     });
     if (!response.ok) throw new Error(`WHEP ${response.status}`);
-    await pc.setRemoteDescription({ type: "answer", sdp: await response.text() });
+    await peer.setRemoteDescription({ type: "answer", sdp: await response.text() });
   } catch (error) {
-    console.warn("vidéo :", error);
-    pc.onconnectionstatechange = null;
+    if (forSession === session) console.warn("vidéo :", error);
     retry();
   }
 }
 
+async function fetchJson(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(4000) });
+  if (!response.ok) throw new Error(`${url} : ${response.status}`);
+  return response.json();
+}
+
+// ---------------------------------------------------------------- gestion des robots
+
+const addForm = $("add-form");
+const addError = $("add-error");
+
+function renderRobotList() {
+  $("robot-list").replaceChildren(...robots.map((robot) => {
+    const item = document.createElement("li");
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = robot.name;
+    const address = document.createElement("small");
+    address.textContent = robot.local ? "ce robot" : `${robot.host}:${robot.port}`;
+    item.append(name, address);
+    if (!robot.local) {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Retirer";
+      remove.addEventListener("click", () => removeRobot(robot));
+      item.append(remove);
+    }
+    return item;
+  }));
+}
+
+async function removeRobot(robot) {
+  if (!confirm(`Retirer « ${robot.name} » de la liste ?`)) return;
+  await fetch(`/api/robots/${robot.id}`, { method: "DELETE" });
+  await loadRobots();
+  if (current.id === robot.id) selectRobot(robots[0]);
+}
+
+addForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  addError.textContent = "";
+  $("add-submit").disabled = true;
+  try {
+    // Accepte « machine », « machine:port » ou une URL collée telle quelle.
+    const typed = $("add-host").value.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+    const [host, portText] = typed.split(":");
+    const port = portText ? Number(portText) : DEFAULT_PORT;
+
+    // Le robot doit répondre avant d'être enregistré : cela évite les fautes
+    // de frappe et permet de reprendre le nom qu'il s'est lui-même donné.
+    let remote;
+    try {
+      remote = await fetchJson(`${location.protocol}//${host}:${port}/api/config`);
+    } catch {
+      throw new Error("Robot injoignable à cette adresse. Est-il allumé et connecté au même réseau ?");
+    }
+
+    const response = await fetch("/api/robots", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: $("add-name").value.trim() || remote.name, host, port }),
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error);
+
+    await loadRobots();
+    addForm.reset();
+    dialog.close();
+    selectRobot(robots.find((robot) => robot.id === body.id));
+  } catch (error) {
+    addError.textContent = error.message;
+  } finally {
+    $("add-submit").disabled = false;
+  }
+});
+
+$("add-host").addEventListener("input", () => { addError.textContent = ""; });
+
+$("manage").addEventListener("click", () => {
+  stopNow();
+  addError.textContent = "";
+  dialog.showModal();
+});
+$("close-dialog").addEventListener("click", () => dialog.close());
+
+// ---------------------------------------------------------------- démarrage
+
 async function main() {
-  connectControl();
-  const config = await (await fetch("/api/config")).json();
-  startVideo(`${location.protocol}//${location.hostname}:${config.videoPort}/${config.videoPath}/whep`);
+  await loadRobots();
+  let remembered = null;
+  try { remembered = localStorage.getItem("robot"); } catch { /* stockage indisponible */ }
+  selectRobot(robots.find((robot) => robot.id === remembered) || robots[0]);
 }
 
 main();

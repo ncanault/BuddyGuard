@@ -89,6 +89,37 @@ Attention, toute personne connectée à ton Wi-Fi domestique peut aussi ouvrir
 l'interface. Si c'est gênant, régler `BUDDYGUARD_HOST` sur l'adresse Tailscale
 du Pi pour ne plus écouter sur le réseau local.
 
+### Plusieurs robots
+
+Chaque robot est autonome : il sert sa propre interface et se pilote sans
+dépendre des autres. Pour passer de l'un à l'autre sans changer d'adresse,
+l'interface d'un robot peut en référencer d'autres (bouton « ＋ ») :
+
+1. On saisit l'adresse du nouveau robot (par exemple `buddyguard-etage1`).
+2. L'interface vérifie qu'il répond et récupère le nom qu'il s'est donné
+   (`BUDDYGUARD_NAME`).
+3. Il est enregistré sur le robot qui sert la page, dans
+   `~/.buddyguard/robots.json`, et apparaît dans le sélecteur.
+
+Une fois un robot sélectionné, le navigateur s'y connecte directement, pour
+les commandes comme pour la vidéo : rien ne transite par le premier robot.
+
+```mermaid
+flowchart LR
+    UI["Navigateur"]
+    A["Robot A<br/>sert la page + liste des robots"]
+    B["Robot B"]
+    UI -- "page, liste" --> A
+    UI -- "commandes + vidéo" --> A
+    UI -- "commandes + vidéo" --> B
+```
+
+La liste est enregistrée sur un robot, pas dans le navigateur : ajoutée une
+fois, elle est visible depuis tous tes appareils. En contrepartie, chaque
+robot a sa propre liste ; le plus simple est de toujours ouvrir le même, qui
+sert de point d'entrée. Si celui-ci est en panne, les autres restent
+accessibles directement par leur adresse.
+
 ### Fiabilité
 
 Les deux services sont gérés par systemd avec `Restart=always` et démarrent au
@@ -100,12 +131,13 @@ boot. Après une coupure de courant, le robot revient seul en ligne.
 buddyguard/
   config.py     Réglages (variables d'environnement BUDDYGUARD_*)
   motors.py     Mixage différentiel, pilote GPIO, simulateur, homme mort
+  registry.py   Liste des autres robots (fichier JSON)
   server.py     Routes HTTP et WebSocket
   web/          Interface : index.html, app.js, style.css
 deploy/
   mediamtx.yml          Configuration du flux vidéo
   *.service             Unités systemd
-tests/                  Tests de la logique moteurs
+tests/                  Tests des moteurs et de la liste des robots
 ```
 
 Le pilote moteur est interchangeable : sans GPIO, un simulateur prend le

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+import socket
+from dataclasses import dataclass, field
+from pathlib import Path
 
 
 def _env(name: str, default: str) -> str:
@@ -14,6 +16,11 @@ def _env(name: str, default: str) -> str:
 class Config:
     host: str = "0.0.0.0"
     port: int = 8080
+
+    # Nom affiché dans l'interface (par défaut : nom de la machine).
+    name: str = field(default_factory=socket.gethostname)
+    # Dossier où est enregistrée la liste des autres robots.
+    data_dir: Path = Path.home() / ".buddyguard"
 
     # "auto" : GPIO si disponible, sinon simulateur. "gpio" ou "mock" pour forcer.
     driver: str = "auto"
@@ -39,6 +46,8 @@ class Config:
         return cls(
             host=_env("HOST", d.host),
             port=int(_env("PORT", str(d.port))),
+            name=_env("NAME", d.name),
+            data_dir=Path(_env("DATA_DIR", str(d.data_dir))),
             driver=_env("DRIVER", d.driver),
             left_forward_pin=int(_env("LEFT_FORWARD_PIN", str(d.left_forward_pin))),
             left_backward_pin=int(_env("LEFT_BACKWARD_PIN", str(d.left_backward_pin))),

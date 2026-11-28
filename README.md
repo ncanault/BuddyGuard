@@ -62,6 +62,14 @@ SSH configurés avec Raspberry Pi Imager, utilisateur `pi`.
 
    Le robot est alors accessible à `http://buddyguard:8080`.
 
+## Ajouter un robot
+
+Installer le nouveau robot comme le premier, en lui donnant un nom Tailscale
+différent (`--hostname buddyguard-etage1`) et un nom d'affichage
+(`BUDDYGUARD_NAME`). Puis, dans l'interface du premier robot, bouton « ＋ » :
+saisir l'adresse du nouveau (`buddyguard-etage1`). Il apparaît dans le
+sélecteur en haut de l'écran.
+
 ## Réglages
 
 Variables d'environnement, à placer dans `deploy/buddyguard.service` :
@@ -70,6 +78,8 @@ Variables d'environnement, à placer dans `deploy/buddyguard.service` :
 |---|---|---|
 | `BUDDYGUARD_PORT` | `8080` | Port de l'interface web |
 | `BUDDYGUARD_HOST` | `0.0.0.0` | Adresse d'écoute |
+| `BUDDYGUARD_NAME` | nom de la machine | Nom affiché dans le sélecteur de robots |
+| `BUDDYGUARD_DATA_DIR` | `~/.buddyguard` | Dossier de la liste des robots |
 | `BUDDYGUARD_DRIVER` | `auto` | `gpio`, `mock` (simulateur) ou `auto` |
 | `BUDDYGUARD_MAX_SPEED` | `0.7` | Bride de puissance des moteurs (0 à 1) |
 | `BUDDYGUARD_DEADMAN_SECONDS` | `0.5` | Délai sans commande avant arrêt de sécurité |
