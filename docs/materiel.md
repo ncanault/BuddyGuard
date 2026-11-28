@@ -23,7 +23,7 @@ de la caméra) et un kit de capteurs (température pour la V2).
 |---|---|---|---|
 | 1 | Châssis | Kit 4 roues motrices : 4 moteurs à réducteur « TT » et 4 roues de 65 mm | 15 à 20 € |
 | 2 | Alimentation des moteurs | Boîtier 6 piles AA avec interrupteur + 6 accus NiMH (7,2 V) | 15 € |
-| 3 | Alimentation du Pi | Batterie externe USB 10 000 mAh, sortie 5 V / 2,5 A, avec câble micro-USB | 20 € |
+| 3 | Alimentation du Pi | Batterie externe USB 20 000 mAh, sortie 5 V / 2,5 A ou plus, avec câble micro-USB | 30 € |
 | 4 | Fils | Lot de fils Dupont mâle-femelle, si aucun n'est disponible | 3 € |
 
 Un châssis 2 roues motrices + roue folle (environ 15 €) suffit si le sol est
@@ -45,9 +45,16 @@ plat partout, sans barres de seuil ni tapis.
   façon.
 - **Deux alimentations séparées** : les moteurs créent des chutes de tension
   qui feraient redémarrer le Pi s'ils partageaient sa batterie.
-- **Batterie externe** : vérifier qu'elle accepte d'être chargée pendant
-  qu'elle alimente (« pass-through »), pour laisser le robot branché pendant
-  une absence.
+- **Batterie externe de 20 000 mAh** : environ une journée de vidéo en
+  continu, pour 350 à 450 g, ce que le châssis porte sans peine. Au-delà, le
+  poids pénalise les moteurs. Vérifier qu'elle accepte d'être chargée pendant
+  qu'elle alimente (« pass-through ») sans couper sa sortie quand on branche
+  ou débranche le chargeur, pour laisser le robot sur secteur pendant une
+  absence.
+- **Piles des moteurs à couper au repos** : le L298N consomme en permanence,
+  même moteurs arrêtés, et viderait les accus en deux jours environ. Éteindre
+  le boîtier par son interrupteur, ou le faire couper par le Pi avec le
+  module relais disponible.
 
 ## Câblage
 
