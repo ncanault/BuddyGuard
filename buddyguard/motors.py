@@ -36,7 +36,7 @@ class MockDriver:
 
 
 class GpioDriver:
-    """DRV8833 : deux entrées PWM par moteur, pilotées par gpiozero."""
+    """L298N ou DRV8833 : deux entrées PWM par côté, pilotées par gpiozero."""
 
     def __init__(self, config: Config) -> None:
         from gpiozero import Motor  # import tardif : absent hors Raspberry Pi

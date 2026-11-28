@@ -25,7 +25,7 @@ class Config:
     # "auto" : GPIO si disponible, sinon simulateur. "gpio" ou "mock" pour forcer.
     driver: str = "auto"
 
-    # Broches BCM reliées au DRV8833 (voir docs/materiel.md).
+    # Broches BCM reliées au contrôleur de moteurs (voir docs/materiel.md).
     left_forward_pin: int = 17
     left_backward_pin: int = 27
     right_forward_pin: int = 22

@@ -15,7 +15,7 @@ flowchart LR
         BG["buddyguard<br/>Python / aiohttp · :8080"]
         MTX["MediaMTX<br/>WebRTC · :8889"]
         CAM["Caméra"]
-        DRV["DRV8833"]
+        DRV["L298N"]
         M["Moteurs G / D"]
     end
 
@@ -47,7 +47,7 @@ environ 200 à 400 ms, contre plusieurs secondes pour HLS et une bande passante
 énorme pour du MJPEG.
 
 [MediaMTX](https://github.com/bluenviron/mediamtx) est un binaire unique qui
-lit directement la caméra du Pi (encodage H.264 matériel sur Pi 4 et Zero 2 W)
+lit directement la caméra du Pi (encodage H.264 matériel sur Pi 3, Pi 4 et Zero 2 W)
 et l'expose en WebRTC. Cela évite d'écrire et de maintenir du code de streaming.
 Le navigateur s'y connecte avec le protocole standard WHEP (une requête HTTP
 pour négocier, puis la vidéo arrive en direct).
