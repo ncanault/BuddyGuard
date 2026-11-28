@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "buddyguard"
+version = "0.1.0"
+description = "BuddyPiGuard - robot de téléprésence domestique sur Raspberry Pi"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["aiohttp>=3.9"]
+
+[project.optional-dependencies]
+# À installer sur le Raspberry Pi uniquement (pilotage des GPIO).
+pi = ["gpiozero>=2.0", "lgpio>=0.2"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+buddyguard = "buddyguard.__main__:main"
+
+[tool.setuptools]
+packages = ["buddyguard"]
+
+[tool.setuptools.package-data]
+buddyguard = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

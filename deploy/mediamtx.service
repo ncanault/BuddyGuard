@@ -1,0 +1,12 @@
+[Unit]
+Description=MediaMTX - flux vidéo de BuddyPiGuard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/mediamtx /home/pi/BuddyGuard/deploy/mediamtx.yml
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

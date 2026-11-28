@@ -1,0 +1,15 @@
+[Unit]
+Description=BuddyPiGuard - serveur de pilotage
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/BuddyGuard
+ExecStart=/home/pi/BuddyGuard/.venv/bin/python -m buddyguard
+Environment=BUDDYGUARD_DRIVER=gpio
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

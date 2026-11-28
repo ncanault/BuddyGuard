@@ -1,0 +1,21 @@
+# Configuration MediaMTX pour BuddyPiGuard : caméra du Pi -> WebRTC (WHEP).
+# Le navigateur lit le flux sur http://<robot>:8889/cam/whep
+
+# Seul WebRTC est utile ici ; les autres protocoles sont coupés.
+rtsp: no
+rtmp: no
+hls: no
+srt: no
+
+webrtc: yes
+webrtcAddress: :8889
+
+paths:
+  cam:
+    source: rpiCamera
+    rpiCameraWidth: 1280
+    rpiCameraHeight: 720
+    rpiCameraFPS: 30
+    rpiCameraBitrate: 1500000
+    # Une image clé par seconde : la vidéo se rétablit vite après une perte réseau.
+    rpiCameraIDRPeriod: 30

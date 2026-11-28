@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>BuddyPiGuard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <video id="video" autoplay muted playsinline></video>
+  <div id="no-video">Flux vidéo indisponible<br><small>nouvelle tentative…</small></div>
+
+  <header>
+    <span class="brand">BuddyPiGuard</span>
+    <span id="link" class="pill off">hors ligne</span>
+    <span id="video-state" class="pill off">vidéo</span>
+  </header>
+
+  <div id="joystick" aria-label="Joystick de pilotage"><div id="knob"></div></div>
+  <button id="stop" type="button">STOP</button>
+  <p id="hint">Joystick, flèches ou ZQSD · Espace = stop</p>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
