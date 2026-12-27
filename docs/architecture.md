@@ -93,13 +93,13 @@ du Pi pour ne plus écouter sur le réseau local.
 
 Chaque robot est autonome : il sert sa propre interface et se pilote sans
 dépendre des autres. Pour passer de l'un à l'autre sans changer d'adresse,
-l'interface d'un robot peut en référencer d'autres (bouton « ＋ ») :
+l'interface d'un robot peut en référencer d'autres (bouton « Ajouter un robot ») :
 
 1. On saisit l'adresse du nouveau robot (par exemple `buddyguard-etage1`).
 2. L'interface vérifie qu'il répond et récupère le nom qu'il s'est donné
    (`BUDDYGUARD_NAME`).
 3. Il est enregistré sur le robot qui sert la page, dans
-   `~/.buddyguard/robots.json`, et apparaît dans le sélecteur.
+   `~/.buddyguard/robots.json`, et apparaît sur l'écran d'accueil.
 
 Une fois un robot sélectionné, le navigateur s'y connecte directement, pour
 les commandes comme pour la vidéo : rien ne transite par le premier robot.

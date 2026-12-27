@@ -60,9 +60,9 @@ Prérequis : Raspberry Pi 3 ou plus récent, Raspberry Pi OS Lite 64 bits
 
 Installer le nouveau robot comme le premier, en lui donnant un nom Tailscale
 différent (`--hostname buddyguard-etage1`) et un nom d'affichage
-(`BUDDYGUARD_NAME`). Puis, dans l'interface du premier robot, bouton « ＋ » :
-saisir l'adresse du nouveau (`buddyguard-etage1`). Il apparaît dans le
-sélecteur en haut de l'écran.
+(`BUDDYGUARD_NAME`). Puis, dans l'interface du premier robot, bouton « Ajouter un robot » :
+saisir l'adresse du nouveau (`buddyguard-etage1`). Il apparaît sur
+l'écran d'accueil.
 
 ## Réglages
 

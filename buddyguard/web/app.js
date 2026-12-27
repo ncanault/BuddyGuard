@@ -2,60 +2,181 @@
 
 const SEND_INTERVAL_MS = 100; // doit rester bien inférieur au délai de sécurité du serveur
 const DEFAULT_PORT = 8080;
+const HOME_REFRESH_MS = 10000;
 
 const $ = (id) => document.getElementById(id);
-const linkPill = $("link");
-const videoPill = $("video-state");
+const homeView = $("home");
+const pilotView = $("pilot");
+const statusPill = $("status");
 const video = $("video");
 const noVideo = $("no-video");
 const joystick = $("joystick");
 const knob = $("knob");
-const robotSelect = $("robot-select");
-const dialog = $("robots-dialog");
+const dialog = $("add-dialog");
+
+// Le robot « local » est celui qui sert cette page ; les autres sont joints
+// directement par leur adresse.
+const hostOf = (robot) => (robot.local ? location.hostname : robot.host);
+const authorityOf = (robot) => (robot.local ? location.host : `${robot.host}:${robot.port}`);
+const configUrl = (robot) => `${location.protocol}//${authorityOf(robot)}/api/config`;
+
+async function fetchJson(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(4000) });
+  if (!response.ok) throw new Error(`${url} : ${response.status}`);
+  return response.json();
+}
+
+// ---------------------------------------------------------------- accueil
+
+let robots = [];
+// id du robot -> true (en ligne), false (hors ligne), absent (vérification en cours)
+const online = new Map();
+
+async function loadRobots() {
+  robots = await (await fetch("/api/robots")).json();
+  renderHome();
+  await Promise.all(robots.map(checkRobot));
+}
+
+async function checkRobot(robot) {
+  if (robot.local) {
+    online.set(robot.id, true); // il vient de servir cette page
+  } else {
+    try {
+      await fetchJson(configUrl(robot));
+      online.set(robot.id, true);
+    } catch {
+      online.set(robot.id, false);
+    }
+  }
+  renderHome();
+}
+
+function renderHome() {
+  const known = robots.filter((robot) => online.has(robot.id));
+  const up = known.filter((robot) => online.get(robot.id)).length;
+  const down = known.length - up;
+
+  let headline = "Recherche des robots…";
+  if (known.length === robots.length && robots.length > 0) {
+    if (down === 0) headline = robots.length === 1 ? "Votre robot est en ligne." : "Tous vos robots sont en ligne.";
+    else headline = down === 1 ? "Un robot ne répond pas." : `${down} robots ne répondent pas.`;
+  }
+  $("headline").textContent = headline;
+  $("subline").textContent = robots.length > 1 ? `${up} robot${up > 1 ? "s" : ""} sur ${robots.length} en ligne` : "\u00a0";
+
+  $("robots").replaceChildren(...robots.map(robotCard));
+}
+
+function robotCard(robot) {
+  const state = online.get(robot.id);
+  const card = document.createElement("li");
+  card.className = "card " + (state === true ? "online" : state === false ? "offline" : "");
+
+  const info = document.createElement("div");
+  info.className = "info";
+  const name = document.createElement("span");
+  name.className = "name";
+  name.textContent = robot.name;
+  const status = document.createElement("span");
+  status.className = "state";
+  status.textContent = state === true ? "En ligne" : state === false ? "Hors ligne" : "Vérification…";
+  info.append(name, status);
+
+  const side = document.createElement("div");
+  side.className = "side";
+  const action = document.createElement("button");
+  action.type = "button";
+  if (state === false) {
+    action.className = "btn outline";
+    action.textContent = "Réessayer";
+    action.addEventListener("click", () => { online.delete(robot.id); renderHome(); checkRobot(robot); });
+  } else {
+    action.className = "btn primary";
+    action.textContent = "Piloter";
+    action.addEventListener("click", () => { location.hash = `#/robot/${robot.id}`; });
+  }
+  side.append(action);
+  if (!robot.local) {
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn link";
+    remove.textContent = "Retirer";
+    remove.addEventListener("click", () => removeRobot(robot));
+    side.append(remove);
+  }
+
+  card.append(info, side);
+  return card;
+}
+
+async function removeRobot(robot) {
+  if (!confirm(`Retirer « ${robot.name} » de la liste ?`)) return;
+  await fetch(`/api/robots/${robot.id}`, { method: "DELETE" });
+  online.delete(robot.id);
+  await loadRobots();
+}
+
+setInterval(() => { if (!homeView.hidden && !dialog.open) robots.forEach(checkRobot); }, HOME_REFRESH_MS);
+
+// ---------------------------------------------------------------- navigation
+
+function route() {
+  const match = location.hash.match(/^#\/robot\/(.+)$/);
+  const robot = match && robots.find((candidate) => candidate.id === match[1]);
+  if (robot) {
+    homeView.hidden = true;
+    pilotView.hidden = false;
+    startPiloting(robot);
+  } else {
+    stopPiloting();
+    pilotView.hidden = true;
+    homeView.hidden = false;
+    robots.forEach(checkRobot);
+  }
+}
+addEventListener("hashchange", route);
 
 // ---------------------------------------------------------------- robot piloté
 
-let robots = [];
 let current = null;
 // Incrémenté à chaque changement de robot : les connexions et les nouvelles
 // tentatives lancées pour le robot précédent s'abandonnent d'elles-mêmes.
 let session = 0;
 let ws = null;
 let pc = null;
+let linkUp = false;
+let videoUp = false;
+let latencyMs = null;
 
-// Le robot « local » est celui qui sert cette page ; les autres sont joints
-// directement par leur adresse.
-const hostOf = (robot) => (robot.local ? location.hostname : robot.host);
-const authorityOf = (robot) => (robot.local ? location.host : `${robot.host}:${robot.port}`);
+function startPiloting(robot) {
+  stopPiloting();
+  current = robot;
+  $("pilot-name").textContent = robot.name;
+  connectControl(session);
+  startVideo(session);
+}
 
-function selectRobot(robot) {
+function stopPiloting() {
   stopNow();
   session += 1;
   if (ws) { ws.onclose = null; ws.close(); ws = null; }
   if (pc) { pc.onconnectionstatechange = null; pc.close(); pc = null; }
   video.srcObject = null;
-  noVideo.classList.remove("hidden");
-  setPill(linkPill, false, "hors ligne");
-  setPill(videoPill, false, "vidéo");
-
-  current = robot;
-  robotSelect.value = robot.id;
-  try { localStorage.setItem("robot", robot.id); } catch { /* stockage indisponible */ }
-  connectControl(session);
-  startVideo(session);
+  current = null;
+  linkUp = false;
+  videoUp = false;
+  latencyMs = null;
+  renderStatus();
 }
 
-async function loadRobots() {
-  robots = await (await fetch("/api/robots")).json();
-  robotSelect.replaceChildren(...robots.map((robot) => new Option(robot.name, robot.id)));
-  if (current) robotSelect.value = current.id;
-  renderRobotList();
+function renderStatus() {
+  noVideo.hidden = videoUp;
+  statusPill.classList.toggle("off", !linkUp);
+  if (!linkUp) { statusPill.textContent = "Hors ligne"; return; }
+  const label = videoUp ? "En direct" : "En ligne";
+  statusPill.textContent = latencyMs === null ? label : `${label} · ${latencyMs} ms`;
 }
-
-robotSelect.addEventListener("change", () => {
-  selectRobot(robots.find((robot) => robot.id === robotSelect.value));
-  robotSelect.blur(); // rend les flèches du clavier au pilotage
-});
 
 // ---------------------------------------------------------------- commande
 
@@ -67,15 +188,15 @@ function connectControl(forSession) {
   const scheme = location.protocol === "https:" ? "wss" : "ws";
   const socket = new WebSocket(`${scheme}://${authorityOf(current)}/ws`);
   ws = socket;
-  socket.onopen = () => setPill(linkPill, true, "en ligne");
+  socket.onopen = () => { linkUp = true; renderStatus(); };
   socket.onmessage = (event) => {
     const msg = JSON.parse(event.data);
-    if (msg.t === "pong") {
-      setPill(linkPill, true, `en ligne · ${Math.round(performance.now() - msg.ts)} ms`);
-    }
+    if (msg.t === "pong") { latencyMs = Math.round(performance.now() - msg.ts); renderStatus(); }
   };
   socket.onclose = () => {
-    setPill(linkPill, false, "hors ligne");
+    linkUp = false;
+    latencyMs = null;
+    renderStatus();
     setTimeout(() => connectControl(forSession), 1000);
   };
 }
@@ -101,12 +222,6 @@ function stopNow() {
   keys.clear();
   moveKnob(0, 0);
   send({ t: "stop" });
-}
-
-function setPill(pill, ok, text) {
-  pill.classList.toggle("ok", ok);
-  pill.classList.toggle("off", !ok);
-  pill.textContent = text;
 }
 
 // ---------------------------------------------------------------- joystick
@@ -158,7 +273,7 @@ function applyKeys() {
 }
 
 addEventListener("keydown", (event) => {
-  if (dialog.open) return; // on est en train de saisir un robot, pas de piloter
+  if (pilotView.hidden || dialog.open) return; // on ne pilote que depuis l'écran de pilotage
   if (event.code === "Space") { event.preventDefault(); stopNow(); return; }
   if (!(event.code in KEYS)) return;
   event.preventDefault();
@@ -194,19 +309,19 @@ async function startVideo(forSession) {
     peer.onconnectionstatechange = null;
     peer.close();
     if (forSession !== session) return;
-    setPill(videoPill, false, "vidéo");
-    noVideo.classList.remove("hidden");
+    videoUp = false;
+    renderStatus();
     setTimeout(() => startVideo(forSession), 2000);
   };
   try {
-    const config = await fetchJson(`${location.protocol}//${authorityOf(robot)}/api/config`);
+    const config = await fetchJson(configUrl(robot));
     const url = `${location.protocol}//${hostOf(robot)}:${config.videoPort}/${config.videoPath}/whep`;
     peer.addTransceiver("video", { direction: "recvonly" });
     peer.ontrack = (event) => {
       if (forSession !== session) return;
       video.srcObject = event.streams[0];
-      noVideo.classList.add("hidden");
-      setPill(videoPill, true, "vidéo");
+      videoUp = true;
+      renderStatus();
     };
     peer.onconnectionstatechange = () => {
       if (["failed", "disconnected", "closed"].includes(peer.connectionState)) retry();
@@ -226,43 +341,10 @@ async function startVideo(forSession) {
   }
 }
 
-async function fetchJson(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(4000) });
-  if (!response.ok) throw new Error(`${url} : ${response.status}`);
-  return response.json();
-}
-
-// ---------------------------------------------------------------- gestion des robots
+// ---------------------------------------------------------------- ajout d'un robot
 
 const addForm = $("add-form");
 const addError = $("add-error");
-
-function renderRobotList() {
-  $("robot-list").replaceChildren(...robots.map((robot) => {
-    const item = document.createElement("li");
-    const name = document.createElement("span");
-    name.className = "name";
-    name.textContent = robot.name;
-    const address = document.createElement("small");
-    address.textContent = robot.local ? "ce robot" : `${robot.host}:${robot.port}`;
-    item.append(name, address);
-    if (!robot.local) {
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.textContent = "Retirer";
-      remove.addEventListener("click", () => removeRobot(robot));
-      item.append(remove);
-    }
-    return item;
-  }));
-}
-
-async function removeRobot(robot) {
-  if (!confirm(`Retirer « ${robot.name} » de la liste ?`)) return;
-  await fetch(`/api/robots/${robot.id}`, { method: "DELETE" });
-  await loadRobots();
-  if (current.id === robot.id) selectRobot(robots[0]);
-}
 
 addForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -291,10 +373,9 @@ addForm.addEventListener("submit", async (event) => {
     const body = await response.json();
     if (!response.ok) throw new Error(body.error);
 
-    await loadRobots();
     addForm.reset();
     dialog.close();
-    selectRobot(robots.find((robot) => robot.id === body.id));
+    await loadRobots();
   } catch (error) {
     addError.textContent = error.message;
   } finally {
@@ -303,21 +384,9 @@ addForm.addEventListener("submit", async (event) => {
 });
 
 $("add-host").addEventListener("input", () => { addError.textContent = ""; });
-
-$("manage").addEventListener("click", () => {
-  stopNow();
-  addError.textContent = "";
-  dialog.showModal();
-});
-$("close-dialog").addEventListener("click", () => dialog.close());
+$("add-open").addEventListener("click", () => { addError.textContent = ""; dialog.showModal(); });
+$("add-close").addEventListener("click", () => dialog.close());
 
 // ---------------------------------------------------------------- démarrage
 
-async function main() {
-  await loadRobots();
-  let remembered = null;
-  try { remembered = localStorage.getItem("robot"); } catch { /* stockage indisponible */ }
-  selectRobot(robots.find((robot) => robot.id === remembered) || robots[0]);
-}
-
-main();
+loadRobots().then(route);

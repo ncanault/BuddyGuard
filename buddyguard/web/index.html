@@ -3,31 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#F1F3EE">
   <title>BuddyPiGuard</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <video id="video" autoplay muted playsinline></video>
-  <div id="no-video">Flux vidéo indisponible<br><small>nouvelle tentative…</small></div>
 
-  <header>
-    <span class="brand">BuddyPiGuard</span>
-    <select id="robot-select" aria-label="Robot piloté"></select>
-    <button id="manage" type="button" class="chip" aria-label="Gérer les robots">＋</button>
-    <span class="spacer"></span>
-    <span id="link" class="pill off">hors ligne</span>
-    <span id="video-state" class="pill off">vidéo</span>
-  </header>
+  <!-- Accueil : la liste des robots et leur état -->
+  <main id="home" class="view">
+    <header class="home-bar"><span class="brand">BuddyPiGuard</span></header>
 
-  <div id="joystick" aria-label="Joystick de pilotage"><div id="knob"></div></div>
-  <button id="stop" type="button">STOP</button>
-  <p id="hint">Joystick, flèches ou ZQSD · Espace = stop</p>
+    <section class="intro">
+      <h1 id="headline">Recherche des robots…</h1>
+      <p id="subline">&nbsp;</p>
+    </section>
 
-  <dialog id="robots-dialog">
-    <h2>Robots</h2>
-    <ul id="robot-list"></ul>
+    <ul id="robots" class="cards"></ul>
+
+    <div class="grow"></div>
+    <button id="add-open" type="button" class="btn outline wide">Ajouter un robot</button>
+  </main>
+
+  <!-- Pilotage : vidéo, joystick et arrêt -->
+  <main id="pilot" class="view" hidden>
+    <div id="stage">
+      <video id="video" autoplay muted playsinline></video>
+      <div id="no-video">Flux vidéo indisponible<small>nouvelle tentative…</small></div>
+    </div>
+
+    <header class="pilot-bar">
+      <a id="back" href="#/" class="round" aria-label="Retour à l'accueil">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 6 10l6 6"/></svg>
+      </a>
+      <span id="pilot-name" class="pilot-name"></span>
+      <span id="status" class="pill off">Hors ligne</span>
+    </header>
+
+    <div class="controls">
+      <div id="joystick" role="img" aria-label="Joystick de pilotage"><div id="knob"></div></div>
+      <button id="stop" type="button">Stop</button>
+    </div>
+    <p id="hint">Joystick, flèches ou ZQSD · Espace = stop</p>
+  </main>
+
+  <dialog id="add-dialog">
     <form id="add-form">
-      <h3>Référencer un nouveau robot</h3>
+      <h2>Ajouter un robot</h2>
       <label>Adresse
         <input id="add-host" required autocomplete="off" autocapitalize="none" spellcheck="false"
                placeholder="buddyguard-etage1">
@@ -37,8 +58,8 @@
       </label>
       <p id="add-error" role="alert"></p>
       <div class="actions">
-        <button type="button" id="close-dialog">Fermer</button>
-        <button type="submit" id="add-submit" class="primary">Ajouter</button>
+        <button type="button" id="add-close" class="btn outline">Annuler</button>
+        <button type="submit" id="add-submit" class="btn primary">Ajouter</button>
       </div>
     </form>
   </dialog>
