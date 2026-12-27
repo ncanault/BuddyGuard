@@ -26,29 +26,42 @@ Les commandes du joystick s'affichent dans le terminal.
 ## Installation sur le Raspberry Pi
 
 Prérequis : Raspberry Pi 3 ou plus récent, Raspberry Pi OS Lite 64 bits
-(Bookworm ou plus récent), Wi-Fi et SSH configurés avec Raspberry Pi Imager,
-utilisateur `pi`.
+(Bookworm ou plus récent), Wi-Fi et SSH configurés avec Raspberry Pi Imager.
 
-> Cette procédure n'a pas encore été validée sur un vrai robot.
+> Cette procédure n'a pas encore été validée de bout en bout sur un vrai robot.
 
 1. **Logiciel de pilotage**
 
    ```bash
-   sudo apt update && sudo apt install -y git python3-venv
+   sudo apt update
+   sudo apt install -y git python3-venv python3-gpiozero python3-lgpio
    git clone https://github.com/ncanault/BuddyGuard.git ~/BuddyGuard
    cd ~/BuddyGuard
-   python3 -m venv .venv
-   .venv/bin/pip install -e ".[pi]"
+   python3 -m venv --system-site-packages .venv
+   .venv/bin/pip install -e .
    ```
 
-2. **Flux vidéo** : télécharger l'archive `linux_arm64` de
-   [MediaMTX](https://github.com/bluenviron/mediamtx/releases), puis copier le
-   binaire `mediamtx` dans `/usr/local/bin/`.
+   Les bibliothèques GPIO viennent des paquets du système, ce qui évite de
+   les compiler.
 
-3. **Démarrage automatique**
+2. **Flux vidéo** : installer le binaire `linux_arm64` de
+   [MediaMTX](https://github.com/bluenviron/mediamtx/releases).
 
    ```bash
-   sudo cp deploy/*.service /etc/systemd/system/
+   cd ~
+   curl -s https://api.github.com/repos/bluenviron/mediamtx/releases/latest \
+     | grep -o 'https://[^"]*linux_arm64[^"]*\.tar\.gz' | head -1 | xargs curl -LO
+   tar xzf mediamtx_*.tar.gz mediamtx
+   sudo cp mediamtx /usr/local/bin/
+   ```
+
+3. **Démarrage automatique** : les fichiers de service sont écrits pour
+   l'utilisateur `pi` ; la commande `sed` les adapte à l'utilisateur courant.
+
+   ```bash
+   sudo cp ~/BuddyGuard/deploy/*.service /etc/systemd/system/
+   sudo sed -i "s#/home/pi#$HOME#g; s#^User=pi#User=$USER#" \
+     /etc/systemd/system/buddyguard.service /etc/systemd/system/mediamtx.service
    sudo systemctl daemon-reload
    sudo systemctl enable --now mediamtx buddyguard
    ```
