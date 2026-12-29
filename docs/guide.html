@@ -181,6 +181,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <li>Interface web sur iPad, pilotage simulé au joystick et au clavier</li>
         <li>Gestion de plusieurs robots depuis une seule interface</li>
         <li>Arrêt automatique en cas de perte de liaison (testé en simulation)</li>
+        <li>Accès protégé par mot de passe et code à usage unique (testé en simulation)</li>
       </ul>
     </div>
     <div class="card">
@@ -191,6 +192,9 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <li>Alimentation par la batterie unique</li>
         <li>Recharge sur la base</li>
         <li>Accès depuis l'extérieur de la maison</li>
+        <li>Protection de la vidéo par la double authentification</li>
+        <li>Carénage : concept dessiné, cotes supposées</li>
+        <li>Capteurs de vide et de proximité, seconde caméra, ventilateur</li>
       </ul>
     </div>
   </div>
@@ -326,7 +330,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 
 <section id="vue-eclatee">
   <h2>Vue éclatée</h2>
-  <p>Le robot s'empile en couches, sous un capot imprimé. La batterie, pièce la plus lourde, est placée le plus bas possible pour la stabilité. La caméra est en haut et à l'avant pour voir au-dessus des obstacles.</p>
+  <p>Le robot s'empile en couches, sous un capot imprimé. La batterie, pièce la plus lourde, est placée le plus bas possible pour la stabilité. La caméra est en haut et à l'avant pour voir au-dessus des obstacles. Ce schéma donne le principe ; la vue éclatée du concept de coque, avec ses vraies pièces, est dans la section <a href="#carenage">Carénage</a>.</p>
   <figure>
     <div class="frame"><svg viewBox="0 0 720 640" role="img" aria-label="Vue éclatée du robot, de haut en bas : capot, caméra, Raspberry Pi, carte moteur et convertisseur, batterie, bac du carénage, châssis à chenilles, contacts de recharge sous le châssis."><line class="axis" x1="220" y1="20" x2="220" y2="620"/><polygon class="f-l" points="70,530 220,582 220,608 70,556"/><polygon class="f-r" points="220,582 370,530 370,556 220,608"/><polygon class="f-top" points="70,530 220,478 370,530 220,582"/><line class="lead-l" x1="376" y1="543" x2="436" y2="543"/><circle class="badge" cx="450" cy="543" r="11"/><text class="badge-t" x="450" y="547" text-anchor="middle">7</text><text class="t-b" x="470" y="542">Châssis à chenilles</text><text class="t-s" x="470" y="557">deux moteurs 12 V</text><line class="lead-l" x1="280" y1="602" x2="436" y2="602"/><circle class="badge" cx="450" cy="602" r="11"/><text class="badge-t" x="450" y="606" text-anchor="middle">8</text><text class="t-b" x="470" y="601">Contacts de recharge</text><text class="t-s" x="470" y="616">sous le châssis, face à la base</text><polygon class="f-l" points="80,475 220,524 220,532 80,483"/><polygon class="f-r" points="220,524 360,475 360,483 220,532"/><polygon class="f-top" points="80,475 220,426 360,475 220,524"/><line class="lead-l" x1="366" y1="479" x2="436" y2="479"/><circle class="badge" cx="450" cy="479" r="11"/><text class="badge-t" x="450" y="483" text-anchor="middle">6</text><text class="t-b" x="470" y="478">Bac du carénage</text><text class="t-s" x="470" y="493">vissé au châssis, loge tout le reste</text><polygon class="f-l" points="125,380 220,413 220,453 125,420"/><polygon class="f-r" points="220,413 315,380 315,420 220,453"/><polygon class="f-acc" points="125,380 220,347 315,380 220,413"/><line class="lead-l" x1="321" y1="400" x2="436" y2="400"/><circle class="badge" cx="450" cy="400" r="11"/><text class="badge-t" x="450" y="404" text-anchor="middle">5</text><text class="t-b" x="470" y="399">Batterie</text><text class="t-s" x="470" y="414">au fond du bac, au centre</text><polygon class="f-l" points="112,312 158,328 158,340 112,324"/><polygon class="f-r" points="158,328 204,312 204,324 158,340"/><polygon class="f-top" points="112,312 158,296 204,312 158,328"/><polygon class="f-l" points="236,312 282,328 282,340 236,324"/><polygon class="f-r" points="282,328 328,312 328,324 282,340"/><polygon class="f-top" points="236,312 282,296 328,312 282,328"/><line class="lead-l" x1="334" y1="318" x2="436" y2="318"/><circle class="badge" cx="450" cy="318" r="11"/><text class="badge-t" x="450" y="322" text-anchor="middle">4</text><text class="t-b" x="470" y="317">Carte moteur et convertisseur</text><text class="t-s" x="470" y="332">L298N à gauche, 5 V à droite</text><polygon class="f-l" points="145,240 220,266 220,276 145,250"/><polygon class="f-r" points="220,266 295,240 295,250 220,276"/><polygon class="f-top" points="145,240 220,214 295,240 220,266"/><line class="lead-l" x1="301" y1="245" x2="436" y2="245"/><circle class="badge" cx="450" cy="245" r="11"/><text class="badge-t" x="450" y="249" text-anchor="middle">3</text><text class="t-b" x="470" y="244">Raspberry Pi 4</text><text class="t-s" x="470" y="259">prises USB vers l'arrière</text><polygon class="f-l" points="192,172 220,182 220,204 192,194"/><polygon class="f-r" points="220,182 248,172 248,194 220,204"/><polygon class="f-acc" points="192,172 220,162 248,172 220,182"/><line class="lead-l" x1="254" y1="183" x2="436" y2="183"/><circle class="badge" cx="450" cy="183" r="11"/><text class="badge-t" x="450" y="187" text-anchor="middle">2</text><text class="t-b" x="470" y="182">Caméra</text><text class="t-s" x="470" y="197">fixée dans le capot, vers l'avant</text><polygon class="f-l" points="70,70 220,122 220,152 70,100"/><polygon class="f-r" points="220,122 370,70 370,100 220,152"/><polygon class="f-top" points="70,70 220,18 370,70 220,122"/><line class="lead-l" x1="376" y1="85" x2="436" y2="85"/><circle class="badge" cx="450" cy="85" r="11"/><text class="badge-t" x="450" y="89" text-anchor="middle">1</text><text class="t-b" x="470" y="84">Capot du carénage</text><text class="t-s" x="470" y="99">imprimé en 3D, amovible</text></svg></div>
     <figcaption>Schéma de principe, pas à l'échelle. La disposition exacte sera ajustée à la réception du châssis, et cette figure mise à jour avec des photos du montage réel.</figcaption>
@@ -526,11 +530,12 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <div class="body">
         <p>Une fois le robot validé à nu, tout se range dans le <a href="#carenage">carénage</a> :</p>
         <ul>
-          <li>Visser le bac sur le plateau du châssis et y faire passer les fils des moteurs.</li>
-          <li>Glisser la batterie dans son logement, au centre et en bas, par la trappe du flanc.</li>
-          <li>Fixer la carte moteur et le convertisseur sur leurs plots, puis le Pi au-dessus, prises accessibles.</li>
-          <li>Clipser la caméra dans son support du capot et faire courir sa nappe jusqu'au Pi.</li>
-          <li>Attacher les fils, vérifier que rien ne touche les chenilles, poser le capot.</li>
+          <li>Visser le bac sur le plateau du châssis par ses quatre vis M3 et y faire passer les fils des moteurs.</li>
+          <li>Fixer le Pi, la carte moteur et le convertisseur dans la baie avant, prises accessibles.</li>
+          <li>Monter les capteurs de vide sous le bac, les capteurs de proximité et la seconde caméra dans le nez du capot.</li>
+          <li>Visser le ventilateur sous la pente du capot, et la caméra principale dans la tête du mât ; faire courir sa nappe jusqu'au Pi.</li>
+          <li>Attacher les fils, vérifier que rien ne touche les chenilles, poser le capot et serrer ses quatre vis.</li>
+          <li>Glisser la batterie sur ses rails par le flanc droit, puis visser le caisson qui sert de trappe.</li>
         </ul>
         <p>En attendant la coque, la batterie tient par des sangles et les cartes sur des entretoises.</p>
       </div>
@@ -562,6 +567,7 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
         <tr><td class="num">BUDDYGUARD_DEADMAN_SECONDS</td><td class="num">0.5</td><td>Délai sans ordre avant l'arrêt automatique</td></tr>
         <tr><td class="num">BUDDYGUARD_DRIVER</td><td class="num">gpio</td><td><code>mock</code> simule les moteurs, pour essayer sans matériel</td></tr>
         <tr><td class="num">BUDDYGUARD_PORT</td><td class="num">8080</td><td>Port de l'interface</td></tr>
+        <tr><td class="num">BUDDYGUARD_SESSION_DAYS</td><td class="num">30</td><td>Durée d'une session ouverte avec mot de passe et code</td></tr>
       </tbody>
     </table>
   </div>

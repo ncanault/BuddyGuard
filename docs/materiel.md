@@ -1,4 +1,8 @@
-# Matériel de la V1
+# Matériel du prototype
+
+La liste de courses complète, avec prix indicatifs et pièces du carénage, est
+dans le guide (`docs/guide.html`, section « Matériel »). Cette page suit l'état
+du prototype et son câblage.
 
 Le robot roule sur un châssis à chenilles du commerce et tire toute son
 énergie d'une seule batterie. La batterie et la base de recharge proviennent
@@ -20,6 +24,13 @@ d'un aspirateur robot Dyson 360 Eye hors d'usage ; ses chenilles n'ont pas pu
 | Batterie | Dyson RB01, 14,8 V, 5300 mAh, 78 Wh (12 cellules 18650) | Énergie des moteurs et du Pi | Récupérée, **à valider** |
 | Prise batterie | Petite carte à quatre lames (J1 à J4) du Dyson | Connexion à la batterie | Récupérée |
 | Recharge | Base Dyson, adaptateur 17,8 V / 3 A, barrette de contacts | Recharge du robot posé sur sa base | Récupérée, **à valider** |
+| Carte de charge | Module Li-ion 4S, 16,8 V, 1 à 2 A | Arrête la charge à 16,8 V | À acheter |
+| Diode | Schottky 5 A, 40 V | Contacts inactifs hors de la base | À acheter |
+| Ventilateur | 40 × 40 × 10 mm, 5 V, avec transistor de commande | Refroidit l'électronique dans le carénage | À acheter |
+| Seconde caméra | Petite caméra USB | Vue basse à l'avant | À acheter |
+| Capteurs | Quatre de vide, deux de proximité | Marches et obstacles | À vérifier sur le Dyson, sinon à acheter |
+| Carénage | Coque imprimée en PETG ignifugé V-0 | Habillage et protection | Concept, cotes à valider |
+| Lidar et centrale inertielle | Type RPLIDAR C1 ou LD19, MPU-6050 | Cartographie | Étape 2 |
 
 Également disponibles pour la suite : un capteur à ultrasons HC-SR04
 (détection d'obstacles), un servomoteur SG90 (inclinaison de la caméra), un
@@ -44,8 +55,11 @@ module relais et un kit de capteurs (température pour la V2).
   corps du Dyson : il faut le découper, ou la maintenir par des sangles.
 - **Liste de courses complète**, avec les pièces du carénage, de la recharge
   et l'imprimante : voir la section « Matériel » du guide (`docs/guide.html`).
-- **Hauteur des contacts de recharge** par rapport aux lames de la base, à
-  ajuster sur le nouveau châssis.
+- **Contacts de recharge** : ils doivent se trouver au niveau du sol, face
+  aux lames de la base. Le concept de carénage les place trop haut et mal
+  orientés : à redessiner avec la base sous les yeux.
+- **Imprimante 3D** : pas encore choisie. Une Bambu Lab P2S conviendrait ;
+  sinon un service d'impression.
 
 ## Pourquoi ces choix
 

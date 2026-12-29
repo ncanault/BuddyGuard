@@ -3,12 +3,18 @@
 Un petit robot à base de Raspberry Pi pour faire le tour de chez soi à
 distance : lumières restées allumées, fenêtres ouvertes, chauffage…
 
-**V1** : pilotage depuis un navigateur (téléphone ou ordinateur) avec retour
-vidéo en direct, accessible de partout via un VPN.
+**Étape 1** : pilotage depuis un navigateur (iPad, téléphone ou ordinateur)
+avec retour vidéo en direct, accès protégé par mot de passe et code à usage
+unique, accessible de partout via un VPN.
+
+Le prototype est en cours de construction : le logiciel tourne sur un
+Raspberry Pi 4, le châssis et la caméra sont commandés, le carénage est à
+l'état de concept.
 
 - [Architecture](docs/architecture.md)
 - [Guide de montage illustré](docs/guide.html) : une page autonome à ouvrir dans un navigateur
-- [Liste de matériel et câblage](docs/materiel.md)
+  (pièces et liste de courses, circuit, carénage, logiciel, sécurité)
+- [Matériel et câblage du prototype](docs/materiel.md)
 
 ## Essayer sans robot
 
@@ -29,7 +35,9 @@ Les commandes du joystick s'affichent dans le terminal.
 Prérequis : Raspberry Pi 3 ou plus récent (le prototype utilise un Pi 4), Raspberry Pi OS Lite 64 bits
 (Bookworm ou plus récent), Wi-Fi et SSH configurés avec Raspberry Pi Imager.
 
-> Cette procédure n'a pas encore été validée de bout en bout sur un vrai robot.
+> L'installation et l'interface ont été validées sur un Pi 4. La vidéo, les
+> moteurs réels et la recharge ne l'ont pas encore été : la caméra et le
+> châssis sont en cours de livraison.
 
 1. **Installation** : le script installe le logiciel de pilotage, MediaMTX
    pour la vidéo et les services de démarrage automatique. Il peut être
@@ -37,13 +45,14 @@ Prérequis : Raspberry Pi 3 ou plus récent (le prototype utilise un Pi 4), Rasp
 
    ```bash
    sudo apt update && sudo apt install -y git
-   git clone https://github.com/ncanault/BuddyGuard.git ~/BuddyGuard
+   git clone -b claude/determined-goodall-o0xhys https://github.com/ncanault/BuddyGuard.git ~/BuddyGuard
    bash ~/BuddyGuard/deploy/install.sh
    ```
 
 2. **Vérification** : ouvrir `http://<nom-du-pi>.local:8080`. En cas de
    souci, `journalctl -u buddyguard -n 30` et `journalctl -u mediamtx -n 30`
-   affichent les erreurs.
+   affichent les erreurs. Pour mettre à jour plus tard :
+   `cd ~/BuddyGuard && git pull && bash deploy/install.sh`.
 
 3. **Caméra** : `rpicam-hello --list-cameras` doit la lister.
 
@@ -54,6 +63,9 @@ Prérequis : Raspberry Pi 3 ou plus récent (le prototype utilise un Pi 4), Rasp
    ```bash
    ~/BuddyGuard/.venv/bin/python -m buddyguard auth setup
    ```
+
+   Autres actions : `auth status`, `auth logout-all` (ferme toutes les
+   sessions), `auth disable`. Détails dans le guide, « Protéger l'accès ».
 
 5. **Accès distant** : installer [Tailscale](https://tailscale.com/download)
    sur le Pi et sur ton téléphone, avec le même compte.
@@ -69,9 +81,10 @@ Prérequis : Raspberry Pi 3 ou plus récent (le prototype utilise un Pi 4), Rasp
 
 Installer le nouveau robot comme le premier, en lui donnant un nom Tailscale
 différent (`--hostname buddyguard-etage1`) et un nom d'affichage
-(`BUDDYGUARD_NAME`). Puis, dans l'interface du premier robot, bouton « Ajouter un robot » :
+(`BUDDYGUARD_NAME`). Chaque robot a sa propre protection d'accès. Puis, dans l'interface du premier robot, bouton « Ajouter un robot » :
 saisir l'adresse du nouveau (`buddyguard-etage1`). Il apparaît sur
-l'écran d'accueil.
+l'écran d'accueil, et demande son mot de passe et son code au moment de le
+piloter s'il est protégé.
 
 ## Réglages
 
@@ -82,7 +95,8 @@ Variables d'environnement, à placer dans `deploy/buddyguard.service` :
 | `BUDDYGUARD_PORT` | `8080` | Port de l'interface web |
 | `BUDDYGUARD_HOST` | `0.0.0.0` | Adresse d'écoute |
 | `BUDDYGUARD_NAME` | nom de la machine | Nom affiché dans le sélecteur de robots |
-| `BUDDYGUARD_DATA_DIR` | `~/.buddyguard` | Dossier de la liste des robots |
+| `BUDDYGUARD_DATA_DIR` | `~/.buddyguard` | Dossier de la liste des robots et de la protection d'accès |
+| `BUDDYGUARD_SESSION_DAYS` | `30` | Durée d'une session ouverte avec mot de passe et code |
 | `BUDDYGUARD_DRIVER` | `auto` | `gpio`, `mock` (simulateur) ou `auto` |
 | `BUDDYGUARD_MAX_SPEED` | `0.7` | Bride de puissance des moteurs (0 à 1) |
 | `BUDDYGUARD_DEADMAN_SECONDS` | `0.5` | Délai sans commande avant arrêt de sécurité |
@@ -90,6 +104,10 @@ Variables d'environnement, à placer dans `deploy/buddyguard.service` :
 
 ## Feuille de route
 
-- **V1** : pilotage à distance avec vidéo *(en cours)*
-- **V2** : capteurs de température et de gaz, caméra orientable, éclairage
-- **V3** : base de recharge, retour automatique, tournée d'inspection
+- **Étape 1** *(en cours)* : pilotage à distance avec vidéo, double
+  authentification, recharge sur la base, carénage imprimé avec ventilateur,
+  seconde caméra à l'avant, capteurs de vide et de proximité.
+- **Étape 2** : cartographie de la maison au lidar et déplacements autonomes
+  (ROS 2), retour automatique à la base, ronde d'inspection, mode sentinelle.
+- **Plus tard** : capteurs de température et de gaz, HTTPS sur le réseau
+  local, image de carte microSD prête à l'emploi.

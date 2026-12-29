@@ -181,6 +181,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <li>Interface web sur iPad, pilotage simulé au joystick et au clavier</li>
         <li>Gestion de plusieurs robots depuis une seule interface</li>
         <li>Arrêt automatique en cas de perte de liaison (testé en simulation)</li>
+        <li>Accès protégé par mot de passe et code à usage unique (testé en simulation)</li>
       </ul>
     </div>
     <div class="card">
@@ -191,6 +192,9 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <li>Alimentation par la batterie unique</li>
         <li>Recharge sur la base</li>
         <li>Accès depuis l'extérieur de la maison</li>
+        <li>Protection de la vidéo par la double authentification</li>
+        <li>Carénage : concept dessiné, cotes supposées</li>
+        <li>Capteurs de vide et de proximité, seconde caméra, ventilateur</li>
       </ul>
     </div>
   </div>
@@ -326,7 +330,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 
 <section id="vue-eclatee">
   <h2>Vue éclatée</h2>
-  <p>Le robot s'empile en couches, sous un capot imprimé. La batterie, pièce la plus lourde, est placée le plus bas possible pour la stabilité. La caméra est en haut et à l'avant pour voir au-dessus des obstacles.</p>
+  <p>Le robot s'empile en couches, sous un capot imprimé. La batterie, pièce la plus lourde, est placée le plus bas possible pour la stabilité. La caméra est en haut et à l'avant pour voir au-dessus des obstacles. Ce schéma donne le principe ; la vue éclatée du concept de coque, avec ses vraies pièces, est dans la section <a href="#carenage">Carénage</a>.</p>
   <figure>
     <div class="frame">{{SVG:eclate}}</div>
     <figcaption>Schéma de principe, pas à l'échelle. La disposition exacte sera ajustée à la réception du châssis, et cette figure mise à jour avec des photos du montage réel.</figcaption>
@@ -526,11 +530,12 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <div class="body">
         <p>Une fois le robot validé à nu, tout se range dans le <a href="#carenage">carénage</a> :</p>
         <ul>
-          <li>Visser le bac sur le plateau du châssis et y faire passer les fils des moteurs.</li>
-          <li>Glisser la batterie dans son logement, au centre et en bas, par la trappe du flanc.</li>
-          <li>Fixer la carte moteur et le convertisseur sur leurs plots, puis le Pi au-dessus, prises accessibles.</li>
-          <li>Clipser la caméra dans son support du capot et faire courir sa nappe jusqu'au Pi.</li>
-          <li>Attacher les fils, vérifier que rien ne touche les chenilles, poser le capot.</li>
+          <li>Visser le bac sur le plateau du châssis par ses quatre vis M3 et y faire passer les fils des moteurs.</li>
+          <li>Fixer le Pi, la carte moteur et le convertisseur dans la baie avant, prises accessibles.</li>
+          <li>Monter les capteurs de vide sous le bac, les capteurs de proximité et la seconde caméra dans le nez du capot.</li>
+          <li>Visser le ventilateur sous la pente du capot, et la caméra principale dans la tête du mât ; faire courir sa nappe jusqu'au Pi.</li>
+          <li>Attacher les fils, vérifier que rien ne touche les chenilles, poser le capot et serrer ses quatre vis.</li>
+          <li>Glisser la batterie sur ses rails par le flanc droit, puis visser le caisson qui sert de trappe.</li>
         </ul>
         <p>En attendant la coque, la batterie tient par des sangles et les cartes sur des entretoises.</p>
       </div>
@@ -562,6 +567,7 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
         <tr><td class="num">BUDDYGUARD_DEADMAN_SECONDS</td><td class="num">0.5</td><td>Délai sans ordre avant l'arrêt automatique</td></tr>
         <tr><td class="num">BUDDYGUARD_DRIVER</td><td class="num">gpio</td><td><code>mock</code> simule les moteurs, pour essayer sans matériel</td></tr>
         <tr><td class="num">BUDDYGUARD_PORT</td><td class="num">8080</td><td>Port de l'interface</td></tr>
+        <tr><td class="num">BUDDYGUARD_SESSION_DAYS</td><td class="num">30</td><td>Durée d'une session ouverte avec mot de passe et code</td></tr>
       </tbody>
     </table>
   </div>

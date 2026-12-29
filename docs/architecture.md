@@ -154,12 +154,16 @@ buddyguard/
   config.py     Réglages (variables d'environnement BUDDYGUARD_*)
   motors.py     Mixage différentiel, pilote GPIO, simulateur, homme mort
   registry.py   Liste des autres robots (fichier JSON)
-  server.py     Routes HTTP et WebSocket
+  auth.py       Mot de passe, codes TOTP, sessions, commande `auth`
+  server.py     Routes HTTP et WebSocket, contrôle d'accès
   web/          Interface : index.html, app.js, style.css
 deploy/
+  install.sh            Installation et mise à jour sur le Pi
   mediamtx.yml          Configuration du flux vidéo
   *.service             Unités systemd
-tests/                  Tests des moteurs et de la liste des robots
+docs/
+  guide/                Sources du guide ; `build.py` produit guide.html
+tests/                  Moteurs, liste des robots, authentification, serveur
 ```
 
 Le pilote moteur est interchangeable : sans GPIO, un simulateur prend le
@@ -168,6 +172,10 @@ l'interface sur un ordinateur, sans robot.
 
 ## Ce que la V1 ne fait pas (encore)
 
-- Retour automatique à la base et recharge : V3.
-- Capteurs (température, gaz), caméra orientable, éclairage : V2.
-- Son, navigation autonome, cartographie.
+- Lire les capteurs de vide et de proximité prévus dans le carénage, ni
+  couper les moteurs sur une chenille bloquée : à écrire quand ils seront
+  câblés.
+- Afficher la seconde caméra, à l'avant, et piloter le ventilateur.
+- Cartographie, déplacements autonomes, retour à la base : étape 2, avec un
+  lidar et ROS 2.
+- HTTPS sur le réseau local, son, capteurs de température et de gaz.
