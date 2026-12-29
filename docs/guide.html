@@ -152,6 +152,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
     <li><a href="#materiel">Matériel</a></li>
     <li><a href="#vue-eclatee">Vue éclatée</a></li>
     <li><a href="#circuit">Circuit</a></li>
+    <li><a href="#carenage">Carénage</a></li>
     <li><a href="#montage">Montage</a></li>
     <li><a href="#logiciel">Logiciel</a></li>
     <li><a href="#interface">Interface</a></li>
@@ -271,9 +272,9 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 
 <section id="vue-eclatee">
   <h2>Vue éclatée</h2>
-  <p>Le robot s'empile en couches. La batterie, pièce la plus lourde, est placée le plus bas possible pour la stabilité. La caméra est en haut et à l'avant pour voir au-dessus des obstacles.</p>
+  <p>Le robot s'empile en couches, sous un capot imprimé. La batterie, pièce la plus lourde, est placée le plus bas possible pour la stabilité. La caméra est en haut et à l'avant pour voir au-dessus des obstacles.</p>
   <figure>
-    <div class="frame"><svg viewBox="0 0 720 550" role="img" aria-label="Vue éclatée du robot, de haut en bas : caméra, Raspberry Pi, carte moteur et convertisseur, plateau, batterie, châssis à chenilles, contacts de recharge sous le châssis."><line class="axis" x1="220" y1="40" x2="220" y2="530"/><polygon class="f-l" points="70,440 220,492 220,518 70,466"/><polygon class="f-r" points="220,492 370,440 370,466 220,518"/><polygon class="f-top" points="70,440 220,388 370,440 220,492"/><line class="lead-l" x1="376" y1="453" x2="436" y2="453"/><circle class="badge" cx="450" cy="453" r="11"/><text class="badge-t" x="450" y="457" text-anchor="middle">6</text><text class="t-b" x="470" y="452">Châssis à chenilles</text><text class="t-s" x="470" y="467">deux moteurs 12 V</text><line class="lead-l" x1="280" y1="512" x2="436" y2="512"/><circle class="badge" cx="450" cy="512" r="11"/><text class="badge-t" x="450" y="516" text-anchor="middle">7</text><text class="t-b" x="470" y="511">Contacts de recharge</text><text class="t-s" x="470" y="526">sous le châssis, face à la base</text><polygon class="f-l" points="125,352 220,385 220,425 125,392"/><polygon class="f-r" points="220,385 315,352 315,392 220,425"/><polygon class="f-acc" points="125,352 220,319 315,352 220,385"/><line class="lead-l" x1="321" y1="372" x2="436" y2="372"/><circle class="badge" cx="450" cy="372" r="11"/><text class="badge-t" x="450" y="376" text-anchor="middle">5</text><text class="t-b" x="470" y="371">Batterie</text><text class="t-s" x="470" y="386">au centre, le plus bas possible</text><polygon class="f-l" points="80,280 220,329 220,337 80,288"/><polygon class="f-r" points="220,329 360,280 360,288 220,337"/><polygon class="f-top" points="80,280 220,231 360,280 220,329"/><line class="lead-l" x1="366" y1="284" x2="436" y2="284"/><circle class="badge" cx="450" cy="284" r="11"/><text class="badge-t" x="450" y="288" text-anchor="middle">4</text><text class="t-b" x="470" y="283">Plateau</text><text class="t-s" x="470" y="298">porte les cartes, sur entretoises</text><polygon class="f-l" points="112,222 158,238 158,250 112,234"/><polygon class="f-r" points="158,238 204,222 204,234 158,250"/><polygon class="f-top" points="112,222 158,206 204,222 158,238"/><polygon class="f-l" points="236,222 282,238 282,250 236,234"/><polygon class="f-r" points="282,238 328,222 328,234 282,250"/><polygon class="f-top" points="236,222 282,206 328,222 282,238"/><line class="lead-l" x1="334" y1="228" x2="436" y2="228"/><circle class="badge" cx="450" cy="228" r="11"/><text class="badge-t" x="450" y="232" text-anchor="middle">3</text><text class="t-b" x="470" y="227">Carte moteur et convertisseur</text><text class="t-s" x="470" y="242">L298N à gauche, 5 V à droite</text><polygon class="f-l" points="145,150 220,176 220,186 145,160"/><polygon class="f-r" points="220,176 295,150 295,160 220,186"/><polygon class="f-top" points="145,150 220,124 295,150 220,176"/><line class="lead-l" x1="301" y1="155" x2="436" y2="155"/><circle class="badge" cx="450" cy="155" r="11"/><text class="badge-t" x="450" y="159" text-anchor="middle">2</text><text class="t-b" x="470" y="154">Raspberry Pi 4</text><text class="t-s" x="470" y="169">prises USB vers l'arrière</text><polygon class="f-l" points="192,82 220,92 220,114 192,104"/><polygon class="f-r" points="220,92 248,82 248,104 220,114"/><polygon class="f-acc" points="192,82 220,72 248,82 220,92"/><line class="lead-l" x1="254" y1="93" x2="436" y2="93"/><circle class="badge" cx="450" cy="93" r="11"/><text class="badge-t" x="450" y="97" text-anchor="middle">1</text><text class="t-b" x="470" y="92">Caméra</text><text class="t-s" x="470" y="107">en haut, tournée vers l'avant</text></svg></div>
+    <div class="frame"><svg viewBox="0 0 720 640" role="img" aria-label="Vue éclatée du robot, de haut en bas : capot, caméra, Raspberry Pi, carte moteur et convertisseur, batterie, bac du carénage, châssis à chenilles, contacts de recharge sous le châssis."><line class="axis" x1="220" y1="20" x2="220" y2="620"/><polygon class="f-l" points="70,530 220,582 220,608 70,556"/><polygon class="f-r" points="220,582 370,530 370,556 220,608"/><polygon class="f-top" points="70,530 220,478 370,530 220,582"/><line class="lead-l" x1="376" y1="543" x2="436" y2="543"/><circle class="badge" cx="450" cy="543" r="11"/><text class="badge-t" x="450" y="547" text-anchor="middle">7</text><text class="t-b" x="470" y="542">Châssis à chenilles</text><text class="t-s" x="470" y="557">deux moteurs 12 V</text><line class="lead-l" x1="280" y1="602" x2="436" y2="602"/><circle class="badge" cx="450" cy="602" r="11"/><text class="badge-t" x="450" y="606" text-anchor="middle">8</text><text class="t-b" x="470" y="601">Contacts de recharge</text><text class="t-s" x="470" y="616">sous le châssis, face à la base</text><polygon class="f-l" points="80,475 220,524 220,532 80,483"/><polygon class="f-r" points="220,524 360,475 360,483 220,532"/><polygon class="f-top" points="80,475 220,426 360,475 220,524"/><line class="lead-l" x1="366" y1="479" x2="436" y2="479"/><circle class="badge" cx="450" cy="479" r="11"/><text class="badge-t" x="450" y="483" text-anchor="middle">6</text><text class="t-b" x="470" y="478">Bac du carénage</text><text class="t-s" x="470" y="493">vissé au châssis, loge tout le reste</text><polygon class="f-l" points="125,380 220,413 220,453 125,420"/><polygon class="f-r" points="220,413 315,380 315,420 220,453"/><polygon class="f-acc" points="125,380 220,347 315,380 220,413"/><line class="lead-l" x1="321" y1="400" x2="436" y2="400"/><circle class="badge" cx="450" cy="400" r="11"/><text class="badge-t" x="450" y="404" text-anchor="middle">5</text><text class="t-b" x="470" y="399">Batterie</text><text class="t-s" x="470" y="414">au fond du bac, au centre</text><polygon class="f-l" points="112,312 158,328 158,340 112,324"/><polygon class="f-r" points="158,328 204,312 204,324 158,340"/><polygon class="f-top" points="112,312 158,296 204,312 158,328"/><polygon class="f-l" points="236,312 282,328 282,340 236,324"/><polygon class="f-r" points="282,328 328,312 328,324 282,340"/><polygon class="f-top" points="236,312 282,296 328,312 282,328"/><line class="lead-l" x1="334" y1="318" x2="436" y2="318"/><circle class="badge" cx="450" cy="318" r="11"/><text class="badge-t" x="450" y="322" text-anchor="middle">4</text><text class="t-b" x="470" y="317">Carte moteur et convertisseur</text><text class="t-s" x="470" y="332">L298N à gauche, 5 V à droite</text><polygon class="f-l" points="145,240 220,266 220,276 145,250"/><polygon class="f-r" points="220,266 295,240 295,250 220,276"/><polygon class="f-top" points="145,240 220,214 295,240 220,266"/><line class="lead-l" x1="301" y1="245" x2="436" y2="245"/><circle class="badge" cx="450" cy="245" r="11"/><text class="badge-t" x="450" y="249" text-anchor="middle">3</text><text class="t-b" x="470" y="244">Raspberry Pi 4</text><text class="t-s" x="470" y="259">prises USB vers l'arrière</text><polygon class="f-l" points="192,172 220,182 220,204 192,194"/><polygon class="f-r" points="220,182 248,172 248,194 220,204"/><polygon class="f-acc" points="192,172 220,162 248,172 220,182"/><line class="lead-l" x1="254" y1="183" x2="436" y2="183"/><circle class="badge" cx="450" cy="183" r="11"/><text class="badge-t" x="450" y="187" text-anchor="middle">2</text><text class="t-b" x="470" y="182">Caméra</text><text class="t-s" x="470" y="197">fixée dans le capot, vers l'avant</text><polygon class="f-l" points="70,70 220,122 220,152 70,100"/><polygon class="f-r" points="220,122 370,70 370,100 220,152"/><polygon class="f-top" points="70,70 220,18 370,70 220,122"/><line class="lead-l" x1="376" y1="85" x2="436" y2="85"/><circle class="badge" cx="450" cy="85" r="11"/><text class="badge-t" x="450" y="89" text-anchor="middle">1</text><text class="t-b" x="470" y="84">Capot du carénage</text><text class="t-s" x="470" y="99">imprimé en 3D, amovible</text></svg></div>
     <figcaption>Schéma de principe, pas à l'échelle. La disposition exacte sera ajustée à la réception du châssis, et cette figure mise à jour avec des photos du montage réel.</figcaption>
   </figure>
 </section>
@@ -380,6 +381,62 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
   </ul>
 </section>
 
+<section id="carenage">
+  <h2>Carénage imprimé en 3D <span class="chip todo">À concevoir</span></h2>
+  <p>Une coque imprimée habille le robot, protège l'électronique de la poussière et des chocs, et lui donne une allure. Elle se compose de deux pièces : un bac vissé sur le châssis, qui reçoit tous les composants, et un capot qui se pose par-dessus.</p>
+  <figure>
+    <div class="frame">
+      <svg viewBox="0 0 760 350" role="img" aria-label="Esquisse du carénage vu de côté : un bac inférieur posé sur le châssis à chenilles, un capot arrondi par-dessus, une fenêtre pour la caméra à l'avant, des ouïes d'aération à l'arrière, une trappe pour la batterie sur le flanc et les contacts de recharge sous le châssis.">
+        <path class="f-top" d="M150 242V160Q150 100 220 100H450Q560 100 560 178V242Z"/>
+        <path class="f-acc" d="M150 185H560V242H150Z"/>
+        <line class="w" x1="150" y1="185" x2="560" y2="185" stroke-dasharray="6 5"/>
+        <circle class="f-r" cx="528" cy="152" r="15"/><circle class="dot" cx="528" cy="152" r="5"/>
+        <path class="w" d="M180 128H232M180 140H232M180 152H232"/>
+        <rect class="bx-soft" x="290" y="194" width="130" height="36" rx="8"/>
+        <rect class="f-l" x="120" y="236" width="470" height="62" rx="31"/>
+        <circle class="f-top" cx="152" cy="267" r="20"/><circle class="f-top" cx="558" cy="267" r="20"/>
+        <circle class="f-top" cx="290" cy="267" r="14"/><circle class="f-top" cx="420" cy="267" r="14"/>
+        <rect class="bx" x="325" y="300" width="60" height="9" rx="3"/>
+        <line class="w" x1="600" y1="80" x2="650" y2="80" marker-end="url(#arr)"/>
+        <text class="t-s" x="625" y="70" text-anchor="middle">avant</text>
+        <g>
+          <circle class="badge" cx="340" cy="140" r="11"/><text class="badge-t" x="340" y="144" text-anchor="middle">1</text>
+          <circle class="badge" cx="575" cy="128" r="11"/><text class="badge-t" x="575" y="132" text-anchor="middle">2</text>
+          <circle class="badge" cx="256" cy="140" r="11"/><text class="badge-t" x="256" y="144" text-anchor="middle">3</text>
+          <circle class="badge" cx="190" cy="212" r="11"/><text class="badge-t" x="190" y="216" text-anchor="middle">4</text>
+          <circle class="badge" cx="355" cy="212" r="11"/><text class="badge-t" x="355" y="216" text-anchor="middle">5</text>
+          <circle class="badge" cx="355" cy="328" r="11"/><text class="badge-t" x="355" y="332" text-anchor="middle">6</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Esquisse d'intention vue de côté, sans cotes. La forme définitive sera dessinée une fois le châssis et la batterie mesurés.</figcaption>
+  </figure>
+  <ol>
+    <li><strong>Capot</strong> : amovible sans outil, pour accéder au Pi et au câblage.</li>
+    <li><strong>Fenêtre de la caméra</strong> : à l'avant et en hauteur, avec le support de la caméra moulé dans le capot.</li>
+    <li><strong>Ouïes d'aération</strong> : à l'arrière, au-dessus du Pi et de la carte moteur, qui chauffent.</li>
+    <li><strong>Bac</strong> : vissé sur le plateau du châssis, il porte les logements de chaque composant.</li>
+    <li><strong>Trappe de la batterie</strong> : la batterie se retire par le flanc sans rien démonter.</li>
+    <li><strong>Contacts de recharge</strong> : sous le châssis, à la hauteur des lames de la base.</li>
+  </ol>
+
+  <h3>Mesures à relever avant de dessiner</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Mesure</th><th>Sert à</th><th>Valeur</th></tr></thead>
+      <tbody>
+        <tr><td>Longueur, largeur et hauteur du châssis monté, chenilles comprises</td><td>Gabarit extérieur de la coque</td><td>À relever</td></tr>
+        <tr><td>Position et diamètre des trous du plateau</td><td>Fixation du bac</td><td>À relever</td></tr>
+        <tr><td>Longueur, largeur et hauteur de la batterie</td><td>Logement et trappe</td><td>À relever</td></tr>
+        <tr><td>Hauteur des lames de la base de recharge par rapport au sol</td><td>Position des contacts</td><td>À relever</td></tr>
+        <tr><td>Dimensions de la caméra et longueur de sa nappe</td><td>Fenêtre et support dans le capot</td><td>À relever</td></tr>
+        <tr><td>Volume d'impression de l'imprimante</td><td>Découpe de la coque en pièces imprimables</td><td>À relever</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Les fichiers à imprimer seront ajoutés au dépôt quand la coque sera dessinée. D'ici là, le robot se monte et s'essaie à nu, ce qui facilite de toute façon les réglages.</p>
+</section>
+
 <section id="montage">
   <h2>Montage</h2>
   <p>L'ordre compte : on fait fonctionner le Pi et le logiciel d'abord, sur son alimentation secteur, puis on ajoute une pièce à la fois en vérifiant chacune.</p>
@@ -413,8 +470,18 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <div class="body"><p>Poser le robot sur une cale pour que les chenilles ne touchent rien. Pousser le joystick vers l'avant : les deux chenilles doivent avancer. Si un côté tourne à l'envers, inverser ses deux fils sur le bornier. Lâcher le joystick, puis couper le Wi-Fi de la tablette : les moteurs doivent s'arrêter dans la demi-seconde.</p></div>
     </li>
     <li>
-      <div class="head"><strong>Fixer la batterie et les cartes</strong><span class="chip todo">À valider</span></div>
-      <div class="body"><p>Batterie au centre et en bas, tenue par des sangles ou par son logement d'origine découpé. Cartes sur entretoises, fils attachés, rien qui puisse toucher les chenilles.</p></div>
+      <div class="head"><strong>Loger le tout dans le carénage</strong><span class="chip todo">À concevoir</span></div>
+      <div class="body">
+        <p>Une fois le robot validé à nu, tout se range dans le <a href="#carenage">carénage</a> :</p>
+        <ul>
+          <li>Visser le bac sur le plateau du châssis et y faire passer les fils des moteurs.</li>
+          <li>Glisser la batterie dans son logement, au centre et en bas, par la trappe du flanc.</li>
+          <li>Fixer la carte moteur et le convertisseur sur leurs plots, puis le Pi au-dessus, prises accessibles.</li>
+          <li>Clipser la caméra dans son support du capot et faire courir sa nappe jusqu'au Pi.</li>
+          <li>Attacher les fils, vérifier que rien ne touche les chenilles, poser le capot.</li>
+        </ul>
+        <p>En attendant la coque, la batterie tient par des sangles et les cartes sur des entretoises.</p>
+      </div>
     </li>
     <li>
       <div class="head"><strong>Ouvrir l'accès à distance</strong><span class="chip todo">À valider</span></div>

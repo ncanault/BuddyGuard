@@ -37,19 +37,21 @@ def label(n, x, y, title, detail):
 
 
 def exploded():
-    parts = [f'<line class="axis" x1="{CX}" y1="40" x2="{CX}" y2="530"/>']
+    o = 90  # place réservée au capot, tout en haut
+    parts = [f'<line class="axis" x1="{CX}" y1="20" x2="{CX}" y2="{530 + o}"/>']
     # Du bas vers le haut, pour que chaque couche recouvre la précédente.
-    parts += [box(440, 150, 26), label(6, CX + 156, 453, "Châssis à chenilles", "deux moteurs 12 V")]
-    parts += [label(7, CX + 60, 512, "Contacts de recharge", "sous le châssis, face à la base")]
-    parts += [box(352, 95, 40, top="f-acc"), label(5, CX + 101, 372, "Batterie", "au centre, le plus bas possible")]
-    parts += [box(280, 140, 8), label(4, CX + 146, 284, "Plateau", "porte les cartes, sur entretoises")]
-    parts += [box(222, 46, 12, cx=CX - 62), box(222, 46, 12, cx=CX + 62)]
-    parts += [label(3, CX + 114, 228, "Carte moteur et convertisseur", "L298N à gauche, 5 V à droite")]
-    parts += [box(150, 75, 10), label(2, CX + 81, 155, "Raspberry Pi 4", "prises USB vers l'arrière")]
-    parts += [box(82, 28, 22, top="f-acc"), label(1, CX + 34, 93, "Caméra", "en haut, tournée vers l'avant")]
+    parts += [box(440 + o, 150, 26), label(7, CX + 156, 453 + o, "Châssis à chenilles", "deux moteurs 12 V")]
+    parts += [label(8, CX + 60, 512 + o, "Contacts de recharge", "sous le châssis, face à la base")]
+    parts += [box(385 + o, 140, 8), label(6, CX + 146, 389 + o, "Bac du carénage", "vissé au châssis, loge tout le reste")]
+    parts += [box(290 + o, 95, 40, top="f-acc"), label(5, CX + 101, 310 + o, "Batterie", "au fond du bac, au centre")]
+    parts += [box(222 + o, 46, 12, cx=CX - 62), box(222 + o, 46, 12, cx=CX + 62)]
+    parts += [label(4, CX + 114, 228 + o, "Carte moteur et convertisseur", "L298N à gauche, 5 V à droite")]
+    parts += [box(150 + o, 75, 10), label(3, CX + 81, 155 + o, "Raspberry Pi 4", "prises USB vers l'arrière")]
+    parts += [box(82 + o, 28, 22, top="f-acc"), label(2, CX + 34, 93 + o, "Caméra", "fixée dans le capot, vers l'avant")]
+    parts += [box(70, 150, 30), label(1, CX + 156, 85, "Capot du carénage", "imprimé en 3D, amovible")]
     return (
-        '<svg viewBox="0 0 720 550" role="img" aria-label="Vue éclatée du robot, de haut en bas : caméra, '
-        "Raspberry Pi, carte moteur et convertisseur, plateau, batterie, châssis à chenilles, contacts de "
+        '<svg viewBox="0 0 720 640" role="img" aria-label="Vue éclatée du robot, de haut en bas : capot, caméra, '
+        "Raspberry Pi, carte moteur et convertisseur, batterie, bac du carénage, châssis à chenilles, contacts de "
         'recharge sous le châssis.">' + "".join(parts) + "</svg>"
     )
 
