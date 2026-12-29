@@ -1,66 +1,78 @@
 # Matériel de la V1
 
-Liste établie à partir du matériel déjà disponible. Les prix sont des ordres
-de grandeur et varient selon le revendeur.
+Le robot roule sur un châssis à chenilles du commerce et tire toute son
+énergie d'une seule batterie. La batterie et la base de recharge proviennent
+d'un aspirateur robot Dyson 360 Eye hors d'usage ; ses chenilles n'ont pas pu
+être réutilisées (voir plus bas).
 
-## Déjà disponible
+## Composants
 
-| Composant | Modèle | Rôle |
-|---|---|---|
-| Ordinateur | Raspberry Pi 3 Model B | Cerveau du robot |
-| Carte microSD | SanDisk 32 Go | Système et logiciel |
-| Caméra | Module sur nappe avec deux LED infrarouges | Vidéo, y compris dans le noir |
-| Contrôleur moteurs | L298N | Pilote les moteurs |
-| Câblage | Plaque d'essai, adaptateur GPIO et nappe 40 broches, fils | Montage sans soudure |
-
-Également disponibles pour la suite : un Raspberry Pi 5, un capteur à
-ultrasons HC-SR04 (détection d'obstacles), un servomoteur SG90 (inclinaison
-de la caméra) et un kit de capteurs (température pour la V2).
-
-## À acheter
-
-| # | Composant | Recommandation | Prix indicatif |
+| Composant | Modèle | Rôle | État |
 |---|---|---|---|
-| 1 | Châssis | Kit 4 roues motrices : 4 moteurs à réducteur « TT » et 4 roues de 65 mm | 15 à 20 € |
-| 2 | Alimentation des moteurs | Boîtier 6 piles AA avec interrupteur + 6 accus NiMH (7,2 V) | 15 € |
-| 3 | Alimentation du Pi | Batterie externe USB 20 000 mAh, sortie 5 V / 2,5 A ou plus, avec câble micro-USB | 30 € |
-| 4 | Fils | Lot de fils Dupont mâle-femelle, si aucun n'est disponible | 3 € |
+| Ordinateur | Raspberry Pi 4 | Cerveau du robot | Installé, logiciel en service |
+| Carte microSD | 32 Go | Système et logiciel | En place |
+| Caméra | Module pour port CSI | Vidéo | Commandée |
+| Contrôleur moteurs | L298N | Pilote les deux moteurs | Disponible |
+| Châssis | DFRobot Black Gladiator (ROB0153) : chenilles, deux moteurs 12 V, base en aluminium | Propulsion | Commandé |
+| Alimentation du Pi | Convertisseur abaisseur 5 V / 5 A à sortie USB (type XY-3606), entrée 20 V ou plus | Fournit le 5 V depuis la batterie | Commandé |
+| Protection | Porte-fusible en ligne et fusible plat 5 A | Protège le câblage en sortie de batterie | Commandé |
+| Câble | USB-A vers USB-C, 30 cm | Relie le convertisseur au Pi | Commandé |
+| Batterie | Dyson RB01, 14,8 V, 5300 mAh, 78 Wh (12 cellules 18650) | Énergie des moteurs et du Pi | Récupérée, **à valider** |
+| Prise batterie | Petite carte à quatre lames (J1 à J4) du Dyson | Connexion à la batterie | Récupérée |
+| Recharge | Base Dyson, adaptateur 17,8 V / 3 A, barrette de contacts | Recharge du robot posé sur sa base | Récupérée, **à valider** |
 
-Un châssis 2 roues motrices + roue folle (environ 15 €) suffit si le sol est
-plat partout, sans barres de seuil ni tapis.
+Également disponibles pour la suite : un capteur à ultrasons HC-SR04
+(détection d'obstacles), un servomoteur SG90 (inclinaison de la caméra), un
+module relais et un kit de capteurs (température pour la V2).
+
+## Points encore ouverts
+
+- **La batterie a coupé sa sortie.** Elle délivrait 16,1 V à sa sortie du
+  robot, puis plus rien sur aucune paire de broches : son électronique
+  interne s'est mise en veille ou en sécurité. Reste à vérifier qu'une
+  remise en charge sur la base la réveille. Sinon, il faudra une batterie de
+  remplacement et son chargeur.
+- **Rôle des quatre broches.** Dans le robot, J1 portait un fil rouge, J2 un
+  fil violet (signal), J3 un fil noir réservé au moteur d'aspiration, J4 un
+  fil noir et un jaune. Le fil de la base de recharge arrivait directement
+  sur J1 et J4, ce qui laisse penser que la batterie gère elle-même sa
+  charge. À confirmer par la mesure avant tout branchement définitif.
+- **Tenue de la batterie sur le châssis.** Son logement est moulé dans le
+  corps du Dyson : il faut le découper, ou la maintenir par des sangles.
+- **Hauteur des contacts de recharge** par rapport aux lames de la base, à
+  ajuster sur le nouveau châssis.
 
 ## Pourquoi ces choix
 
-- **Pi 3 plutôt que Pi 5** : la nappe de la caméra s'y branche directement,
-  il encode la vidéo en H.264 matériellement (le Pi 5 non) et il consomme
-  nettement moins, ce qui compte sur batterie. Le Pi 5 reste une option si
-  l'on veut plus tard du calcul embarqué (reconnaissance d'image, navigation
-  autonome) ; il demande alors une nappe caméra « Standard vers Mini ».
-- **4 roues motrices** : franchit les barres de seuil et les tapis, là où la
-  roue folle d'un châssis 2 roues se coince. Les deux moteurs d'un même côté
-  se branchent ensemble sur une sortie du L298N.
-- **7,2 V pour les moteurs** : le L298N perd environ 2 V en chaleur. Avec
-  6 accus, il reste environ 5 V aux moteurs, leur tension normale. Un
-  DRV8833, plus efficace, se contenterait de 4 accus et se câble de la même
-  façon.
-- **Deux alimentations séparées** : les moteurs créent des chutes de tension
-  qui feraient redémarrer le Pi s'ils partageaient sa batterie.
-- **Batterie externe de 20 000 mAh** : environ une journée de vidéo en
-  continu, pour 350 à 450 g, ce que le châssis porte sans peine. Au-delà, le
-  poids pénalise les moteurs. Vérifier qu'elle accepte d'être chargée pendant
-  qu'elle alimente (« pass-through ») sans couper sa sortie quand on branche
-  ou débranche le chargeur, pour laisser le robot sur secteur pendant une
-  absence.
-- **Piles des moteurs à couper au repos** : le L298N consomme en permanence,
-  même moteurs arrêtés, et viderait les accus en deux jours environ. Éteindre
-  le boîtier par son interrupteur, ou le faire couper par le Pi avec le
-  module relais disponible.
+- **Châssis du commerce plutôt que les chenilles du Dyson** : les moteurs du
+  Dyson ne sont reliés que par une nappe à contacts fins, sans brochage
+  connu, signe d'une électronique intégrée que le L298N ne sait pas piloter.
+  Le Black Gladiator a des moteurs classiques à deux fils.
+- **Une seule batterie** : 78 Wh à l'état neuf, soit plusieurs heures pour
+  un Pi 4 et deux petits moteurs, et une seule chose à recharger.
+- **Moteurs 12 V sur une batterie de 16 V** : le L298N perd environ 2 V, et
+  le logiciel limite la puissance à 70 % (`BUDDYGUARD_MAX_SPEED`), ce qui
+  ramène la tension moyenne des moteurs autour de 10 V. Ne pas dépasser
+  0.85.
+- **Pi 4** : la nappe de la caméra s'y branche directement et il encode la
+  vidéo en H.264 matériellement.
 
 ## Câblage
 
 Numéros de broches du connecteur 40 broches du Pi ; les GPIO sont en
 numérotation BCM (celle utilisée par le logiciel). Les inscriptions peuvent
 varier légèrement d'une carte L298N à l'autre.
+
+Alimentation :
+
+| De | Vers |
+|---|---|
+| Plus de la batterie | Porte-fusible 5 A, puis bornier `+12V` (ou `VS`) du L298N **et** entrée + du convertisseur |
+| Moins de la batterie | Bornier `GND` du L298N **et** entrée − du convertisseur |
+| Sortie USB du convertisseur | Prise USB-C du Pi |
+| Bornier `+5V` du L298N | Broche 5 V du Pi (broche 2), cavalier du régulateur retiré |
+
+Commande :
 
 | L298N | Relié à |
 |---|---|
@@ -69,27 +81,27 @@ varier légèrement d'une carte L298N à l'autre.
 | `IN3` | GPIO 22 (broche 15) |
 | `IN4` | GPIO 23 (broche 16) |
 | `ENA`, `ENB` | Laisser les cavaliers en place |
-| Bornier `+12V` (ou `VS`) | Pôle + du boîtier de piles |
-| Bornier `GND` | Pôle − du boîtier de piles **et** GND du Pi (broche 6) |
-| Bornier `+5V` | Ne rien brancher |
-| `OUT1`, `OUT2` | Moteurs du côté gauche |
-| `OUT3`, `OUT4` | Moteurs du côté droit |
+| Bornier `GND` | GND du Pi (broche 6), en plus du moins de la batterie |
+| `OUT1`, `OUT2` | Moteur gauche |
+| `OUT3`, `OUT4` | Moteur droit |
 
 Points d'attention :
 
-- La masse (`GND`) doit être commune entre le Pi, le L298N et les piles,
-  sinon les moteurs ne répondent pas.
-- Ne jamais relier le + des piles ni le bornier `+5V` du L298N au Pi.
-- Premier essai robot surélevé, roues dans le vide.
+- **Retirer le cavalier du régulateur 5 V du L298N** (souvent marqué `5V EN`,
+  près du bornier). Au-dessus de 12 V ce régulateur surchauffe ; sans le
+  cavalier, la logique de la carte doit recevoir son 5 V par le bornier
+  `+5V`, d'où la liaison vers le Pi.
+- Le fusible se place au plus près de la batterie, sur le fil du plus.
+- Régler et mesurer la sortie du convertisseur (5,0 à 5,2 V) avant d'y
+  brancher le Pi.
+- La masse (`GND`) doit être commune entre le Pi, le L298N et la batterie.
+- Ne pas souder sur la batterie ni l'ouvrir : on s'y connecte par sa prise.
+- Premier essai robot surélevé, chenilles dans le vide.
 - Si un côté tourne à l'envers, inverser ses deux fils sur le bornier (ou
-  échanger les deux numéros de broche dans la configuration). Si les deux
-  moteurs d'un même côté tournent en sens opposés, inverser les fils d'un
-  seul des deux.
-- La caméra se branche sur le port CSI du Pi (entre la prise HDMI et la
-  prise jack) avec sa nappe, Pi éteint.
+  échanger les deux numéros de broche dans la configuration).
+- La caméra se branche sur le port CSI du Pi avec sa nappe, Pi éteint.
 
 ## Outils
 
-Un petit tournevis suffit pour les borniers. Les moteurs TT sont souvent
-livrés sans fils : il faut alors un fer à souder, ou choisir un kit dont les
-moteurs sont précâblés.
+Tournevis, fer à souder pour les raccords de puissance, multimètre pour
+vérifier chaque tension et chaque polarité avant de brancher.

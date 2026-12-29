@@ -25,7 +25,7 @@ Les commandes du joystick s'affichent dans le terminal.
 
 ## Installation sur le Raspberry Pi
 
-Prérequis : Raspberry Pi 3 ou plus récent, Raspberry Pi OS Lite 64 bits
+Prérequis : Raspberry Pi 3 ou plus récent (le prototype utilise un Pi 4), Raspberry Pi OS Lite 64 bits
 (Bookworm ou plus récent), Wi-Fi et SSH configurés avec Raspberry Pi Imager.
 
 > Cette procédure n'a pas encore été validée de bout en bout sur un vrai robot.
