@@ -20,11 +20,106 @@ const hostOf = (robot) => (robot.local ? location.hostname : robot.host);
 const authorityOf = (robot) => (robot.local ? location.host : `${robot.host}:${robot.port}`);
 const configUrl = (robot) => `${location.protocol}//${authorityOf(robot)}/api/config`;
 
+const baseUrl = (robot) => `${location.protocol}//${authorityOf(robot)}`;
+
 async function fetchJson(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(4000) });
   if (!response.ok) throw new Error(`${url} : ${response.status}`);
   return response.json();
 }
+
+// ---------------------------------------------------------------- sessions
+
+// Chaque robot protégé délivre son propre jeton après mot de passe et code.
+// Il est gardé sur cet appareil et envoyé dans un en-tête, jamais en cookie.
+const LOCAL = { id: "local", local: true };
+const tokenKey = (robot) => `buddyguard-token:${authorityOf(robot)}`;
+const tokenOf = (robot) => localStorage.getItem(tokenKey(robot));
+const authHeaders = (robot) => (tokenOf(robot) ? { Authorization: `Bearer ${tokenOf(robot)}` } : {});
+
+// Requête vers le robot qui sert cette page. Un refus efface la session et
+// redemande la connexion.
+async function localFetch(path, options = {}) {
+  const response = await fetch(path, { ...options, headers: { ...options.headers, ...authHeaders(LOCAL) } });
+  if (response.status === 401) {
+    localStorage.removeItem(tokenKey(LOCAL));
+    location.hash = "#/";
+    await unlock({ ...LOCAL, name: document.title }, false);
+    return localFetch(path, options);
+  }
+  return response;
+}
+
+// Vrai si le robot est ouvert ou si la session enregistrée est encore valable.
+async function hasAccess(robot) {
+  const config = await fetchJson(`${baseUrl(robot)}/api/config`);
+  if (!config.authRequired) return true;
+  if (!tokenOf(robot)) return false;
+  const response = await fetch(`${baseUrl(robot)}/api/session`, { headers: authHeaders(robot) });
+  if (!response.ok) localStorage.removeItem(tokenKey(robot));
+  return response.ok;
+}
+
+const loginDialog = $("login-dialog");
+const loginForm = $("login-form");
+const loginError = $("login-error");
+let loginTarget = null;
+let loginDone = null;
+
+// Ouvre la fenêtre de connexion. Résout à true une fois la session ouverte,
+// à false si la personne annule (impossible pour le robot local).
+function unlock(robot, cancellable = true) {
+  if (loginDone) loginDone(false);
+  loginTarget = robot;
+  $("login-title").textContent = robot.local ? "Connexion" : `Déverrouiller « ${robot.name} »`;
+  $("login-close").hidden = !cancellable;
+  loginError.textContent = "";
+  loginForm.reset();
+  if (!loginDialog.open) loginDialog.showModal();
+  return new Promise((resolve) => { loginDone = resolve; });
+}
+
+function finishLogin(result) {
+  const done = loginDone;
+  loginDone = null;
+  loginTarget = null;
+  if (loginDialog.open) loginDialog.close();
+  if (done) done(result);
+}
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  loginError.textContent = "";
+  $("login-submit").disabled = true;
+  try {
+    const response = await fetch(`${baseUrl(loginTarget)}/api/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: $("login-password").value, code: $("login-code").value }),
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error);
+    localStorage.setItem(tokenKey(loginTarget), body.token);
+    finishLogin(true);
+  } catch (error) {
+    loginError.textContent = error.message || "Robot injoignable.";
+    $("login-code").value = "";
+  } finally {
+    $("login-submit").disabled = false;
+  }
+});
+$("login-close").addEventListener("click", () => finishLogin(false));
+// Échap ne ferme la fenêtre que si l'annulation est permise.
+loginDialog.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  if (!$("login-close").hidden) finishLogin(false);
+});
+
+$("logout").addEventListener("click", async () => {
+  await fetch("/api/logout", { method: "POST", headers: authHeaders(LOCAL) });
+  localStorage.removeItem(tokenKey(LOCAL));
+  location.reload();
+});
 
 // ---------------------------------------------------------------- accueil
 
@@ -33,7 +128,7 @@ let robots = [];
 const online = new Map();
 
 async function loadRobots() {
-  robots = await (await fetch("/api/robots")).json();
+  robots = await (await localFetch("/api/robots")).json();
   renderHome();
   await Promise.all(robots.map(checkRobot));
 }
@@ -112,12 +207,14 @@ function robotCard(robot) {
 
 async function removeRobot(robot) {
   if (!confirm(`Retirer « ${robot.name} » de la liste ?`)) return;
-  await fetch(`/api/robots/${robot.id}`, { method: "DELETE" });
+  await localFetch(`/api/robots/${robot.id}`, { method: "DELETE" });
   online.delete(robot.id);
   await loadRobots();
 }
 
-setInterval(() => { if (!homeView.hidden && !dialog.open) robots.forEach(checkRobot); }, HOME_REFRESH_MS);
+setInterval(() => {
+  if (!homeView.hidden && !dialog.open && !loginDialog.open) robots.forEach(checkRobot);
+}, HOME_REFRESH_MS);
 
 // ---------------------------------------------------------------- navigation
 
@@ -149,10 +246,20 @@ let linkUp = false;
 let videoUp = false;
 let latencyMs = null;
 
-function startPiloting(robot) {
+async function startPiloting(robot) {
   stopPiloting();
-  current = robot;
+  const mine = session;
   $("pilot-name").textContent = robot.name;
+  // Un robot protégé demande son mot de passe et son code avant tout.
+  let allowed = false;
+  try {
+    allowed = (await hasAccess(robot)) || (await unlock(robot));
+  } catch {
+    allowed = true; // injoignable : l'écran de pilotage l'affichera hors ligne
+  }
+  if (mine !== session) return;
+  if (!allowed) { location.hash = "#/"; return; }
+  current = robot;
   connectControl(session);
   startVideo(session);
 }
@@ -185,10 +292,14 @@ let wasMoving = false;
 
 function connectControl(forSession) {
   if (forSession !== session) return;
+  const robot = current;
   const scheme = location.protocol === "https:" ? "wss" : "ws";
-  const socket = new WebSocket(`${scheme}://${authorityOf(current)}/ws`);
+  const token = tokenOf(robot);
+  const query = token ? `?token=${encodeURIComponent(token)}` : "";
+  const socket = new WebSocket(`${scheme}://${authorityOf(robot)}/ws${query}`);
   ws = socket;
-  socket.onopen = () => { linkUp = true; renderStatus(); };
+  let opened = false;
+  socket.onopen = () => { opened = true; linkUp = true; renderStatus(); };
   socket.onmessage = (event) => {
     const msg = JSON.parse(event.data);
     if (msg.t === "pong") { latencyMs = Math.round(performance.now() - msg.ts); renderStatus(); }
@@ -197,7 +308,12 @@ function connectControl(forSession) {
     linkUp = false;
     latencyMs = null;
     renderStatus();
-    setTimeout(() => connectControl(forSession), 1000);
+    setTimeout(async () => {
+      if (forSession !== session) return;
+      // Un refus immédiat peut venir d'une session expirée ou révoquée.
+      if (!opened && !(await hasAccess(robot).catch(() => true))) { startPiloting(robot); return; }
+      connectControl(forSession);
+    }, 1000);
   };
 }
 
@@ -273,7 +389,7 @@ function applyKeys() {
 }
 
 addEventListener("keydown", (event) => {
-  if (pilotView.hidden || dialog.open) return; // on ne pilote que depuis l'écran de pilotage
+  if (pilotView.hidden || dialog.open || loginDialog.open) return; // on ne pilote que depuis l'écran de pilotage
   if (event.code === "Space") { event.preventDefault(); stopNow(); return; }
   if (!(event.code in KEYS)) return;
   event.preventDefault();
@@ -315,7 +431,9 @@ async function startVideo(forSession) {
   };
   try {
     const config = await fetchJson(configUrl(robot));
-    const url = `${location.protocol}//${hostOf(robot)}:${config.videoPort}/${config.videoPath}/whep`;
+    const token = tokenOf(robot);
+    const query = token ? `?token=${encodeURIComponent(token)}` : "";
+    const url = `${location.protocol}//${hostOf(robot)}:${config.videoPort}/${config.videoPath}/whep${query}`;
     peer.addTransceiver("video", { direction: "recvonly" });
     peer.ontrack = (event) => {
       if (forSession !== session) return;
@@ -365,7 +483,7 @@ addForm.addEventListener("submit", async (event) => {
       throw new Error("Robot injoignable à cette adresse. Est-il allumé et connecté au même réseau ?");
     }
 
-    const response = await fetch("/api/robots", {
+    const response = await localFetch("/api/robots", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: $("add-name").value.trim() || remote.name, host, port }),
@@ -389,4 +507,12 @@ $("add-close").addEventListener("click", () => dialog.close());
 
 // ---------------------------------------------------------------- démarrage
 
-loadRobots().then(route);
+async function start() {
+  const config = await fetchJson("/api/config");
+  document.title = config.name;
+  $("open-warning").hidden = config.authRequired;
+  await loadRobots(); // demande la connexion si le robot est protégé
+  $("logout").hidden = !config.authRequired;
+  route();
+}
+start();

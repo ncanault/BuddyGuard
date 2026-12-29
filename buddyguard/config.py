@@ -40,6 +40,9 @@ class Config:
     video_port: int = 8889
     video_path: str = "cam"
 
+    # Durée d'une session ouverte avec mot de passe et code (voir auth.py).
+    session_days: float = 30
+
     @classmethod
     def from_env(cls) -> "Config":
         d = cls()
@@ -57,4 +60,5 @@ class Config:
             deadman_seconds=float(_env("DEADMAN_SECONDS", str(d.deadman_seconds))),
             video_port=int(_env("VIDEO_PORT", str(d.video_port))),
             video_path=_env("VIDEO_PATH", d.video_path),
+            session_days=float(_env("SESSION_DAYS", str(d.session_days))),
         )

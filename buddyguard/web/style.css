@@ -101,7 +101,8 @@ html, body {
 
 /* ---------------------------------------------------------------- accueil */
 
-.home-bar { display: flex; align-items: center; min-height: 44px; }
+.home-bar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+#open-warning { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.45; text-align: center; }
 .brand { font-size: 16px; font-weight: 700; }
 
 .intro h1 { margin: 0; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
@@ -267,5 +268,5 @@ dialog input {
   font-size: 16px; /* en dessous, iOS zoome sur le champ */
 }
 dialog input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-#add-error { min-height: 1.4em; margin: 0 0 12px; color: var(--danger-ink); font-size: 13px; }
+#add-error, #login-error { min-height: 1.4em; margin: 0 0 12px; color: var(--danger-ink); font-size: 13px; }
 .actions { display: flex; justify-content: flex-end; gap: 8px; }

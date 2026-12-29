@@ -84,10 +84,32 @@ Le robot n'est jamais exposé sur Internet : aucun port à ouvrir sur la box.
 tes appareils ; le robot est alors joignable à `http://buddyguard:8080` depuis
 ton téléphone, où que tu sois. Gratuit pour un usage personnel.
 
-La V1 n'a donc pas de mot de passe propre : c'est Tailscale qui authentifie.
-Attention, toute personne connectée à ton Wi-Fi domestique peut aussi ouvrir
-l'interface. Si c'est gênant, régler `BUDDYGUARD_HOST` sur l'adresse Tailscale
-du Pi pour ne plus écouter sur le réseau local.
+### Double authentification
+
+Par défaut l'interface est ouverte à tout le réseau local. `python -m
+buddyguard auth setup` active une protection à deux facteurs : mot de passe
+(haché avec scrypt) et code TOTP à six chiffres (RFC 6238), avec huit codes de
+secours à usage unique. Tout est rangé dans `~/.buddyguard/auth.json`, lisible
+par le seul utilisateur du service.
+
+- Une connexion réussie délivre un jeton de session aléatoire, valable trente
+  jours, dont le serveur ne garde que l'empreinte. Le navigateur l'envoie dans
+  un en-tête (`Authorization: Bearer`), ou dans l'adresse pour le WebSocket et
+  la vidéo, qui n'acceptent pas d'en-tête. Aucun cookie : un autre site ne
+  peut pas agir à la place de la personne connectée.
+- Sont protégés : la liste des robots, le WebSocket de pilotage et la vidéo.
+  MediaMTX demande au serveur de pilotage, sur `/api/media-auth`, si le jeton
+  joint à la demande de flux est valable.
+- Restent publics : la page et ses fichiers, `/api/config` (nom du robot,
+  pour l'état « en ligne ») et `/api/login`.
+- Cinq échecs bloquent une adresse pendant cinq minutes, et un code déjà
+  utilisé est refusé.
+- Chaque robot a ses propres identifiants : l'interface d'un robot ouvre une
+  session sur l'autre au moment de le piloter.
+
+Limite connue : sur le réseau local la page est servie en HTTP, donc le mot
+de passe et le jeton y circulent en clair. Tailscale chiffre le trajet ;
+HTTPS sur le réseau local reste à faire.
 
 ### Plusieurs robots
 

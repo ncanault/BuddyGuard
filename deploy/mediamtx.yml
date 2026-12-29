@@ -7,6 +7,12 @@ rtmp: no
 hls: no
 srt: no
 
+# Avant de servir la vidéo, MediaMTX demande au logiciel de pilotage si la
+# personne a une session ouverte (voir buddyguard/server.py, media_auth).
+# Tant que la protection n'est pas configurée, tout le monde est accepté.
+authMethod: http
+authHTTPAddress: http://127.0.0.1:8080/api/media-auth
+
 webrtc: yes
 webrtcAddress: :8889
 

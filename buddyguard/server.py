@@ -7,9 +7,11 @@ import contextlib
 import json
 import logging
 from pathlib import Path
+from urllib.parse import parse_qs
 
 from aiohttp import WSMsgType, web
 
+from .auth import Auth, AuthError, LockedError
 from .config import Config
 from .motors import Drive, make_driver
 from .registry import Registry, RegistryError
@@ -20,6 +22,42 @@ WEB_DIR = Path(__file__).parent / "web"
 CONFIG = web.AppKey("config", Config)
 DRIVE = web.AppKey("drive", Drive)
 REGISTRY = web.AppKey("registry", Registry)
+AUTH = web.AppKey("auth", Auth)
+
+# Appelés par l'interface d'un autre robot quand on pilote celui-ci depuis elle.
+# Aucun cookie n'est utilisé : le jeton de session voyage dans un en-tête.
+CORS_PATHS = {"/api/config", "/api/login", "/api/session", "/api/logout"}
+CORS_HEADERS = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Authorization, Content-Type",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Max-Age": "600",
+}
+PUBLIC_PATHS = {"/", "/api/config", "/api/login", "/api/media-auth"}
+LOOPBACK = {"127.0.0.1", "::1"}
+
+
+def _token(request: web.Request) -> str | None:
+    header = request.headers.get("Authorization", "")
+    if header.startswith("Bearer "):
+        return header[7:]
+    # Un navigateur ne peut pas ajouter d'en-tête à un WebSocket.
+    return request.query.get("token")
+
+
+@web.middleware
+async def guard(request: web.Request, handler):
+    cors = CORS_HEADERS if request.path in CORS_PATHS else {}
+    if cors and request.method == "OPTIONS":
+        return web.Response(status=204, headers=cors)
+    auth = request.app[AUTH]
+    public = request.path in PUBLIC_PATHS or request.path.startswith("/static/")
+    if auth.enabled and not public and not auth.check(_token(request)):
+        return web.json_response({"error": "Connexion requise."}, status=401, headers=cors)
+    response = await handler(request)
+    if cors:
+        response.headers.update(cors)
+    return response
 
 
 async def index(request: web.Request) -> web.FileResponse:
@@ -29,10 +67,60 @@ async def index(request: web.Request) -> web.FileResponse:
 async def api_config(request: web.Request) -> web.Response:
     config = request.app[CONFIG]
     return web.json_response(
-        {"name": config.name, "videoPort": config.video_port, "videoPath": config.video_path},
-        # Lu par l'interface d'un autre robot quand on pilote celui-ci depuis elle.
-        headers={"Access-Control-Allow-Origin": "*"},
+        {
+            "name": config.name,
+            "videoPort": config.video_port,
+            "videoPath": config.video_path,
+            "authRequired": request.app[AUTH].enabled,
+        }
     )
+
+
+async def api_login(request: web.Request) -> web.Response:
+    try:
+        data = await request.json()
+        token, expires = request.app[AUTH].login(
+            data.get("password", ""), data.get("code", ""), request.remote or ""
+        )
+    except LockedError as exc:
+        return web.json_response(
+            {"error": str(exc)}, status=429, headers={"Retry-After": str(exc.retry_after)}
+        )
+    except AuthError as exc:
+        log.warning("connexion refusée : %s", request.remote)
+        return web.json_response({"error": str(exc)}, status=401)
+    except (json.JSONDecodeError, AttributeError):
+        return web.json_response({"error": "Requête invalide."}, status=400)
+    log.info("session ouverte : %s", request.remote)
+    return web.json_response({"token": token, "expires": expires})
+
+
+async def api_session(request: web.Request) -> web.Response:
+    # Le garde a déjà vérifié le jeton : arriver ici veut dire qu'il est valable.
+    return web.json_response({"ok": True})
+
+
+async def api_logout(request: web.Request) -> web.Response:
+    request.app[AUTH].logout(_token(request))
+    return web.Response(status=204)
+
+
+async def media_auth(request: web.Request) -> web.Response:
+    """Interrogé par MediaMTX avant de servir la vidéo (voir deploy/mediamtx.yml)."""
+    if request.remote not in LOOPBACK:
+        raise web.HTTPForbidden()
+    auth = request.app[AUTH]
+    if not auth.enabled:
+        return web.Response(status=200)
+    try:
+        data = await request.json()
+        # Le jeton arrive dans l'adresse du flux ; les versions récentes de
+        # MediaMTX le transmettent aussi quand il est passé en en-tête.
+        token = parse_qs(data.get("query") or "").get("token", [None])[0] or data.get("token")
+        allowed = data.get("action") in ("read", "playback") and auth.check(token)
+    except (json.JSONDecodeError, AttributeError):
+        allowed = False
+    return web.Response(status=200 if allowed else 401)
 
 
 async def robots_list(request: web.Request) -> web.Response:
@@ -105,12 +193,17 @@ async def _lifecycle(app: web.Application):
 
 
 def create_app(config: Config) -> web.Application:
-    app = web.Application()
+    app = web.Application(middlewares=[guard])
     app[CONFIG] = config
+    app[AUTH] = Auth(config.data_dir / "auth.json", config.session_days)
     app[REGISTRY] = Registry(config.data_dir / "robots.json")
     app.cleanup_ctx.append(_lifecycle)
     app.router.add_get("/", index)
     app.router.add_get("/api/config", api_config)
+    app.router.add_post("/api/login", api_login)
+    app.router.add_get("/api/session", api_session)
+    app.router.add_post("/api/logout", api_logout)
+    app.router.add_post("/api/media-auth", media_auth)
     app.router.add_get("/api/robots", robots_list)
     app.router.add_post("/api/robots", robots_add)
     app.router.add_delete("/api/robots/{robot_id}", robots_remove)

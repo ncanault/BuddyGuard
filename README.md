@@ -47,7 +47,15 @@ Prérequis : Raspberry Pi 3 ou plus récent (le prototype utilise un Pi 4), Rasp
 
 3. **Caméra** : `rpicam-hello --list-cameras` doit la lister.
 
-4. **Accès distant** : installer [Tailscale](https://tailscale.com/download)
+4. **Protéger l'accès** (recommandé) : mot de passe et code à six chiffres
+   d'une application d'authentification. Sans cette étape, tout le réseau
+   local peut piloter le robot.
+
+   ```bash
+   ~/BuddyGuard/.venv/bin/python -m buddyguard auth setup
+   ```
+
+5. **Accès distant** : installer [Tailscale](https://tailscale.com/download)
    sur le Pi et sur ton téléphone, avec le même compte.
 
    ```bash

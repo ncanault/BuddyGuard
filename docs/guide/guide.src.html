@@ -511,6 +511,34 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
     </table>
   </div>
 
+  <h3 id="acces">Protéger l'accès</h3>
+  <p>Le robot peut exiger deux preuves avant de se laisser piloter : un mot de passe, et un code à six chiffres qui change toutes les trente secondes, donné par une application d'authentification (Mots de passe d'Apple, Google Authenticator, Aegis, 1Password…). Sur le Pi, en SSH :</p>
+  <pre><code>~/BuddyGuard/.venv/bin/python -m buddyguard auth setup</code></pre>
+  <ol>
+    <li>Choisir un mot de passe d'au moins dix caractères.</li>
+    <li>Ajouter le compte dans l'application : en scannant le QR code affiché, en ouvrant le lien <code>otpauth://</code>, ou en recopiant la clé.</li>
+    <li>Saisir le code affiché par l'application : la protection ne s'active qu'une fois ce code accepté.</li>
+    <li>Noter les huit codes de secours. Chacun remplace une fois le code à six chiffres si l'appareil est perdu.</li>
+  </ol>
+  <figure><img src="{{IMG:ui-connexion}}" alt="Fenêtre de connexion de l'interface : un champ mot de passe, un champ code à six chiffres et un bouton Se connecter"><figcaption>Une fois la protection active, l'interface demande le mot de passe et le code avant d'afficher quoi que ce soit.</figcaption></figure>
+  <ul>
+    <li>La session reste ouverte trente jours sur l'appareil (réglage <code>BUDDYGUARD_SESSION_DAYS</code>), ou jusqu'à « Se déconnecter ».</li>
+    <li>Cinq essais ratés bloquent l'adresse pendant cinq minutes.</li>
+    <li>Le pilotage, la liste des robots et la vidéo sont tous protégés. Chaque robot a son propre mot de passe et son propre code : l'interface les demande au moment de le piloter.</li>
+    <li>L'heure du Pi doit être juste, sinon les codes sont refusés. Il la règle seul dès qu'il a Internet.</li>
+  </ul>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Commande</th><th>Effet</th></tr></thead>
+      <tbody>
+        <tr><td><code>… -m buddyguard auth status</code></td><td>Dit si la protection est active et combien de codes de secours restent</td></tr>
+        <tr><td><code>… -m buddyguard auth logout-all</code></td><td>Ferme toutes les sessions, par exemple après la perte d'un appareil</td></tr>
+        <tr><td><code>… -m buddyguard auth setup</code></td><td>Recommence tout : nouveau mot de passe, nouvelle clé, nouveaux codes de secours</td></tr>
+        <tr><td><code>… -m buddyguard auth disable</code></td><td>Retire la protection</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <h3>Ajouter un deuxième robot</h3>
   <p>Chaque robot fait tourner le même logiciel. Depuis l'interface de l'un, le bouton « Ajouter un robot » enregistre l'adresse d'un autre. Le navigateur se connecte ensuite directement au robot choisi, pour un étage ou une dépendance par exemple.</p>
 </section>
@@ -561,7 +589,11 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
     <li>Premiers essais de charge sous surveillance, sur une surface qui ne brûle pas. On arrête si elle chauffe ou gonfle.</li>
   </ul>
   <h3>Le réseau</h3>
-  <div class="note"><strong>L'interface n'a pas de mot de passe.</strong> Toute personne connectée au Wi-Fi de la maison peut l'ouvrir et piloter le robot. Ne jamais exposer le port 8080 directement sur Internet : passer par Tailscale ou un autre réseau privé.</div>
+  <div class="note"><strong>À l'installation, l'interface n'a pas de mot de passe.</strong> Toute personne connectée au Wi-Fi de la maison peut l'ouvrir et piloter le robot, et l'accueil l'affiche tant que c'est le cas. La protection s'active en une commande : voir <a href="#acces">Protéger l'accès</a>.</div>
+  <ul>
+    <li>Même protégé, ne jamais exposer le port 8080 directement sur Internet : passer par Tailscale ou un autre réseau privé.</li>
+    <li>Sur le Wi-Fi de la maison, la page est servie en HTTP : le mot de passe y circule en clair. Le code à usage unique limite ce qu'une personne à l'écoute peut en faire, mais seul un réseau chiffré comme Tailscale ferme cette porte.</li>
+  </ul>
 </section>
 
 <section id="recharge">

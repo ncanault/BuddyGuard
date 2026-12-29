@@ -8,7 +8,7 @@ REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 echo "==> Paquets système"
 sudo apt-get update
-sudo apt-get install -y python3-venv python3-gpiozero python3-lgpio curl
+sudo apt-get install -y python3-venv python3-gpiozero python3-lgpio curl qrencode
 
 echo "==> Logiciel de pilotage"
 # Les bibliothèques GPIO viennent des paquets du système, d'où --system-site-packages.
@@ -40,3 +40,7 @@ sleep 2
 systemctl is-active buddyguard mediamtx || true
 echo
 echo "Installation terminée : http://$(hostname).local:8080"
+if ! "$REPO_DIR/.venv/bin/python" -m buddyguard auth status | grep -q "active"; then
+  echo "Accès non protégé. Pour exiger un mot de passe et un code :"
+  echo "  $REPO_DIR/.venv/bin/python -m buddyguard auth setup"
+fi
