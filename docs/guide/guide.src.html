@@ -194,7 +194,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <li>Accès depuis l'extérieur de la maison</li>
         <li>Protection de la vidéo par la double authentification</li>
         <li>Carénage : concept dessiné, cotes supposées</li>
-        <li>Capteurs de vide et de proximité, seconde caméra, ventilateur</li>
+        <li>Capteurs de vide et de proximité, bras de caméra, ventilateur</li>
       </ul>
     </div>
   </div>
@@ -257,7 +257,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <thead><tr><th>Pièce</th><th>Modèle</th><th>Rôle</th><th>Où la trouver</th><th>Prix indicatif</th><th>État</th></tr></thead>
       <tbody>
         <tr><td>Ordinateur</td><td>Raspberry Pi 4 et carte microSD de 32 Go</td><td>Cerveau du robot</td><td>Revendeurs Raspberry Pi</td><td>60 à 90 CHF</td><td>Déjà là</td></tr>
-        <tr><td>Caméra principale</td><td>Module caméra pour port CSI, avec sa nappe</td><td>Vidéo en direct, dans le mât</td><td>Revendeurs Raspberry Pi</td><td>15 à 35 CHF</td><td>Commandée</td></tr>
+        <tr><td>Caméra principale</td><td>Module caméra pour port CSI, avec sa nappe</td><td>Vidéo en direct, sur le bras articulé à l'avant</td><td>Revendeurs Raspberry Pi</td><td>15 à 35 CHF</td><td>Commandée</td></tr>
         <tr><td>Châssis</td><td>DFRobot Black Gladiator (ROB0153), deux moteurs 12 V, base en aluminium</td><td>Propulsion à chenilles</td><td><a href="https://www.bastelgarage.ch/black-gladiator-gelandegangiges-kettenfahrwerk-fur-raupenroboter">Bastelgarage</a></td><td>60 à 80 CHF</td><td>Commandé</td></tr>
         <tr><td>Carte moteur</td><td>L298N</td><td>Pilote les deux moteurs</td><td>Boutiques d'électronique</td><td>5 à 10 CHF</td><td>Commandée</td></tr>
         <tr><td>Alimentation du Pi</td><td>Convertisseur abaisseur 5 V / 5 A à sortie USB, type XY-3606, entrée 20 V ou plus</td><td>Fournit le 5 V depuis la batterie</td><td>Boutiques d'électronique</td><td>5 à 12 CHF</td><td>Commandé</td></tr>
@@ -287,7 +287,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <tbody>
         <tr><td>Ventilateur</td><td>40 × 40 × 10 mm, 5 V</td><td>Extrait la chaleur de la baie avant</td><td>Boutiques d'électronique</td><td>5 à 20 CHF</td><td>À acheter</td></tr>
         <tr><td>Commande du ventilateur</td><td>Transistor NPN (2N2222 ou équivalent), résistance de 1 kΩ, diode 1N4148</td><td>Le Pi ne l'allume que quand ça chauffe</td><td>Boutiques d'électronique</td><td>2 CHF</td><td>À acheter</td></tr>
-        <tr><td>Seconde caméra</td><td>Petite caméra USB, objectif de 8 mm de diamètre environ</td><td>Vue basse à l'avant, alignement sur la base</td><td>Boutiques d'électronique</td><td>15 à 30 CHF</td><td>À acheter</td></tr>
+        <tr><td>Servomoteur du bras de caméra</td><td>Micro-servomoteur 9 g, type SG90</td><td>Bascule la caméra entre « devant » et « vers le sol »</td><td>Boutiques d'électronique</td><td>3 à 8 CHF</td><td>Déjà là</td></tr>
         <tr><td>Capteurs de vide</td><td>Quatre capteurs infrarouges à réflexion tournés vers le sol</td><td>Détecter une marche</td><td>Récupération sur le Dyson si le brochage le permet, sinon boutiques d'électronique</td><td>0, ou 10 à 20 CHF</td><td>À vérifier</td></tr>
         <tr><td>Capteurs de proximité</td><td>Deux capteurs de distance infrarouges ou à temps de vol</td><td>Détecter un obstacle devant</td><td>Idem</td><td>0, ou 10 à 25 CHF</td><td>À vérifier</td></tr>
         <tr><td>Visserie de la coque</td><td>Vis M3 de 8 à 16 mm, écrous M3 : une vingtaine</td><td>Capot, bac, caissons, ventilateur</td><td>Quincaillerie</td><td>5 à 10 CHF</td><td>À acheter</td></tr>
@@ -441,14 +441,18 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 
 <section id="carenage">
   <h2>Carénage imprimé en 3D <span class="chip todo">Concept, cotes à valider</span></h2>
-  <p>Une coque imprimée habille le robot, protège l'électronique de la poussière et des chocs, et lui donne une allure d'engin d'exploration : caisse à facettes, nez en gradin, caissons latéraux orange, arceaux, phares, gyrophares et mât de caméra.</p>
+  <p>Une coque imprimée habille le robot, protège l'électronique de la poussière et des chocs, et lui donne une allure d'engin d'exploration : caisse à facettes, nez en gradin, caissons latéraux orange, arceaux, phares et gyrophares. Elle est dessinée d'emblée pour l'étape 2 : le lidar occupe seul le sommet, et l'unique caméra est portée par un petit bras articulé à l'avant.</p>
   <figure>
-    <img src="{{IMG:carenage}}" alt="Modèle 3D du carénage : une caisse grise à facettes posée sur un châssis à chenilles, avec deux caissons orange sur les flancs, deux arceaux tubulaires, deux phares, deux gyrophares et un mât portant la caméra">
-    <figcaption>Le concept actuel, vu sous quatre angles. Toutes les cotes sont supposées : la coque sera reprise une fois le châssis, la batterie et les caméras mesurés.</figcaption>
+    <img src="{{IMG:carenage}}" alt="Modèle 3D du carénage : une caisse grise à facettes posée sur un châssis à chenilles, deux caissons orange sur les flancs, deux arceaux tubulaires, deux phares, deux gyrophares, un lidar cylindrique au sommet et une caméra sur un petit bras à l'avant du nez">
+    <figcaption>Le concept actuel, vu sous quatre angles, bras de caméra relevé. Toutes les cotes sont supposées : la coque sera reprise une fois le châssis, la batterie, la caméra et le lidar mesurés.</figcaption>
   </figure>
   <figure>
-    <img src="{{IMG:carenage-eclate}}" alt="Vue éclatée du carénage : de haut en bas, les arceaux, le mât et sa caméra, les gyrophares, le capot, la batterie, les cartes électroniques, le bac, le châssis à chenilles et les contacts de recharge ; les deux caissons orange sont écartés sur les côtés">
-    <figcaption>Vue éclatée du carénage. De haut en bas : arceaux, mât et caméra principale, gyrophares, capot avec son ventilateur, batterie (gris), Pi (vert), carte moteur (rouge) et convertisseur (bleu), bac, châssis, support et contacts de recharge. Sur les côtés, les deux caissons orange ; à l'avant, les phares, les capteurs de proximité et la seconde caméra ; sous le bac, les quatre capteurs de vide.</figcaption>
+    <img src="{{IMG:carenage-bras}}" alt="Le même robot avec le bras de caméra basculé vers l'avant : la caméra regarde le sol devant le nez">
+    <figcaption>Bras basculé de 90° : la caméra regarde le sol juste devant le robot, pour vérifier les contacts de recharge et s'aligner sur la base. Relevé, elle regarde devant.</figcaption>
+  </figure>
+  <figure>
+    <img src="{{IMG:carenage-eclate}}" alt="Vue éclatée du carénage : de haut en bas, le lidar et son socle, les arceaux, les gyrophares, le capot avec le bras de caméra et son servomoteur, la batterie, les cartes électroniques, le bac, le châssis à chenilles et les contacts de recharge ; les deux caissons orange sont écartés sur les côtés">
+    <figcaption>Vue éclatée. De haut en bas : lidar et son socle, arceaux, gyrophares, capot avec le bras de caméra, son servomoteur (bleu) et le ventilateur, batterie (gris), Pi (vert), carte moteur (rouge) et convertisseur (bleu), bac, châssis, support et contacts de recharge. Sur les côtés, les deux caissons orange ; à l'avant, les phares et les capteurs de proximité ; sous le bac, les quatre capteurs de vide.</figcaption>
   </figure>
   <p>Le modèle 3D se consulte et se fait tourner en ligne. Les fichiers à imprimer seront ajoutés au dépôt quand les cotes seront validées.</p>
 
@@ -458,16 +462,20 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
     <li><strong>Capot</strong> : tenu sur le bac par quatre vis M3. Une cloison pleine sépare la baie de l'électronique, à l'avant, du logement de la batterie.</li>
     <li><strong>Batterie</strong> : posée sur deux rails, calée par une mousse sous le toit. Elle sort par le flanc droit, le caisson droit servant de trappe vissée.</li>
     <li><strong>Aération</strong> : entrées d'air basses sur les côtés de la baie avant, sorties hautes sur le nez, avec un ventilateur d'extraction de 40 mm en 5 V. L'air chaud de l'électronique ne traverse pas la batterie.</li>
-    <li><strong>Caméra principale</strong> : dans la tête du mât, tournée vers l'avant.</li>
-    <li><strong>Seconde caméra</strong> : petite, basse dans le nez, pour voir juste devant le robot et s'aligner sur la base. Le Pi 4 n'ayant qu'un connecteur caméra, elle sera en USB.</li>
+    <li><strong>Caméra unique sur bras articulé</strong> : la caméra du Pi est logée dans une tête au bout d'un petit bras, à l'avant droit du nez, entraîné par un servomoteur de type SG90. Relevé, il regarde devant ; basculé, il regarde le sol. Sa nappe entre par une fente du nez.</li>
+    <li><strong>Lidar</strong> (étape 2) : seul au sommet, sur un socle bas, son plan de mesure passant environ 35 mm au-dessus des arceaux. Son câble USB descend par le socle. Tant qu'il n'est pas monté, le socle reste vide.</li>
+    <li><strong>Centrale inertielle</strong> (étape 2) : deux plots sous le toit du nez, au-dessus du Pi.</li>
     <li><strong>Capteurs</strong> : quatre logements pour des capteurs de vide tournés vers le sol, deux à l'avant et deux à l'arrière, et deux fenêtres pour des capteurs de proximité dans le nez. Les capteurs du Dyson seront réutilisés si leur brochage le permet.</li>
     <li><strong>Contacts de recharge</strong> : sous l'avant du châssis, sur un support imprimé.</li>
     <li><strong>Matière</strong> : bac, capot et caissons en PETG ignifugé classé V-0, puisqu'ils entourent une batterie au lithium.</li>
+    <li><strong>Encombrement</strong> : environ 184 × 208 mm au sol et 207 mm de haut, pour un peu plus de 2 kg.</li>
   </ul>
 
   <h3>Points encore ouverts</h3>
   <ul>
     <li><strong>Contacts de recharge à reprendre</strong> : sur le concept ils sont mal orientés et trop hauts. Ils doivent se trouver au niveau du sol, là où la base du Dyson présente ses lames. À redessiner avec la base sous les yeux.</li>
+    <li><strong>Bras de caméra</strong> : la caméra est décalée de 44 mm à droite de l'axe pour dégager la sortie du ventilateur, et la tête dépasse le pare-chocs de 20 mm quand le bras est basculé. Le bras est dessiné pour laisser au moins 16 mm entre la tête et le nez, afin de ne pas pincer un doigt : ce n'est pas essayé. La tête est ouverte à l'arrière, donc la poussière peut y entrer.</li>
+    <li><strong>Stabilité</strong> : avec le lidar au sommet, le centre de gravité est estimé vers 73 mm de haut, soit un basculement latéral vers 50° d'inclinaison. C'est un calcul sur des masses supposées, pas un essai.</li>
     <li>Rien ne prouve que les capteurs de vide arrêtent le robot à temps au bord d'une marche : à essayer sur le vrai robot, loin de l'escalier d'abord.</li>
     <li>Le flux d'air et l'échauffement ne sont pas calculés.</li>
     <li>Les flancs des chenilles restent ouverts : doigts, cheveux et animaux doivent en rester éloignés.</li>
@@ -484,7 +492,9 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <tr><td>Position et diamètre des trous du plateau</td><td>Fixation du bac</td><td>À relever</td></tr>
         <tr><td>Longueur, largeur et hauteur de la batterie</td><td>Logement et trappe</td><td>110 × 80 × 70 mm</td></tr>
         <tr><td>Hauteur des lames de la base de recharge par rapport au sol</td><td>Position des contacts</td><td>34 mm</td></tr>
-        <tr><td>Dimensions des deux caméras et longueur de la nappe</td><td>Tête du mât et ouverture du nez</td><td>25 × 24 mm pour la principale</td></tr>
+        <tr><td>Dimensions de la caméra et longueur de sa nappe</td><td>Tête du bras articulé</td><td>25 × 24 mm</td></tr>
+        <tr><td>Dimensions du servomoteur et de son palonnier</td><td>Logement et pivot du bras</td><td>Format SG90</td></tr>
+        <tr><td>Dimensions et perçages du lidar</td><td>Socle au sommet</td><td>56 × 56 × 41 mm (RPLIDAR C1)</td></tr>
         <tr><td>Dimensions des capteurs de vide et de proximité</td><td>Logements et fenêtres</td><td>À relever</td></tr>
         <tr><td>Volume d'impression de l'imprimante</td><td>Découpe de la coque en pièces imprimables</td><td>Plateau de 220 × 220 mm</td></tr>
       </tbody>
@@ -532,8 +542,9 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <ul>
           <li>Visser le bac sur le plateau du châssis par ses quatre vis M3 et y faire passer les fils des moteurs.</li>
           <li>Fixer le Pi, la carte moteur et le convertisseur dans la baie avant, prises accessibles.</li>
-          <li>Monter les capteurs de vide sous le bac, les capteurs de proximité et la seconde caméra dans le nez du capot.</li>
-          <li>Visser le ventilateur sous la pente du capot, et la caméra principale dans la tête du mât ; faire courir sa nappe jusqu'au Pi.</li>
+          <li>Monter les capteurs de vide sous le bac et les capteurs de proximité dans le nez du capot.</li>
+          <li>Visser le ventilateur sous la pente du capot. Fixer le servomoteur et le bras sur le nez, la caméra dans la tête du bras, et faire entrer sa nappe par la fente jusqu'au Pi.</li>
+          <li>À l'étape 2 : visser le lidar sur son socle au sommet et la centrale inertielle sur ses plots, sous le toit du nez.</li>
           <li>Attacher les fils, vérifier que rien ne touche les chenilles, poser le capot et serrer ses quatre vis.</li>
           <li>Glisser la batterie sur ses rails par le flanc droit, puis visser le caisson qui sert de trappe.</li>
         </ul>
@@ -699,7 +710,7 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
     <li><strong>Capteur</strong> : un lidar rotatif, qui mesure les distances sur 360°, posé au sommet du robot. Il voit les pieds des meubles, pas leur plateau : les zones (« fauteuil », « lit ») se nommeront à la main dans l'interface.</li>
     <li><strong>Mesure du déplacement</strong> : des codeurs sur les moteurs ou une centrale inertielle.</li>
     <li><strong>Logiciel</strong> : passage à ROS 2, avec <code>slam_toolbox</code> pour la carte et Nav2 pour la navigation.</li>
-    <li><strong>Carénage</strong> : le sommet est à revoir pour que le lidar voie tout autour sans être masqué par le mât.</li>
+    <li><strong>Carénage</strong> : déjà prévu pour. Le lidar a son socle au sommet, seul, et la centrale inertielle ses plots sous le nez.</li>
     <li><strong>Interface</strong> : un écran avec la carte, la position du robot, et un point à toucher pour l'y envoyer.</li>
   </ul>
   <h3>Ce que la carte rendra possible</h3>

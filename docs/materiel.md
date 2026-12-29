@@ -27,9 +27,9 @@ d'un aspirateur robot Dyson 360 Eye hors d'usage ; ses chenilles n'ont pas pu
 | Carte de charge | Module Li-ion 4S, 16,8 V, 1 à 2 A | Arrête la charge à 16,8 V | À acheter |
 | Diode | Schottky 5 A, 40 V | Contacts inactifs hors de la base | À acheter |
 | Ventilateur | 40 × 40 × 10 mm, 5 V, avec transistor de commande | Refroidit l'électronique dans le carénage | À acheter |
-| Seconde caméra | Petite caméra USB | Vue basse à l'avant | À acheter |
+| Servomoteur | SG90 | Bascule le bras de l'unique caméra, à l'avant, entre « devant » et « vers le sol » | Disponible |
 | Capteurs | Quatre de vide, deux de proximité | Marches et obstacles | À vérifier sur le Dyson, sinon à acheter |
-| Carénage | Coque imprimée en PETG ignifugé V-0 | Habillage et protection | Concept, cotes à valider |
+| Carénage | Coque imprimée en PETG ignifugé V-0, avec bras de caméra à l'avant et socle de lidar au sommet | Habillage et protection | Concept, cotes à valider |
 | Lidar et centrale inertielle | Type RPLIDAR C1 ou LD19, MPU-6050 | Cartographie | Étape 2 |
 
 Également disponibles pour la suite : un capteur à ultrasons HC-SR04
