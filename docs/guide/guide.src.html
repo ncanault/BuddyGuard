@@ -303,7 +303,19 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       </tbody>
     </table>
   </div>
-  <p>Hors imprimante, et en comptant la batterie et la base comme récupérées, l'ensemble revient à environ 250 à 400 CHF, dont une bonne moitié pour le Pi et le châssis.</p>
+  <h3>Étape 2 : cartographie</h3>
+  <p>À n'acheter qu'une fois le robot roulant et piloté à la main : voir <a href="#suite">La suite</a>.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Pièce</th><th>Modèle</th><th>Rôle</th><th>Où la trouver</th><th>Prix indicatif</th><th>État</th></tr></thead>
+      <tbody>
+        <tr><td>Lidar</td><td>Lidar rotatif 360° pour amateurs, type RPLIDAR C1 ou LD19, liaison USB</td><td>Mesure les distances autour du robot pour dresser la carte</td><td>Boutiques de robotique</td><td>70 à 120 CHF</td><td>Étape 2</td></tr>
+        <tr><td>Mesure des rotations</td><td>Centrale inertielle, type MPU-6050 ou BNO055</td><td>Suit les rotations du robot entre deux mesures du lidar</td><td>Boutiques d'électronique</td><td>5 à 35 CHF</td><td>Étape 2</td></tr>
+        <tr><td>Codeurs (si le châssis n'en a pas)</td><td>Moteurs à codeur compatibles avec le châssis, ou codeurs à ajouter</td><td>Mesure la distance parcourue par chaque chenille</td><td>À choisir une fois le châssis en main</td><td>À chiffrer</td><td>Étape 2, à vérifier</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Hors imprimante et hors étape 2, et en comptant la batterie et la base comme récupérées, l'ensemble revient à environ 250 à 400 CHF, dont une bonne moitié pour le Pi et le châssis.</p>
   <p>Outils : tournevis, fer à souder, multimètre. Le multimètre n'est pas facultatif : chaque tension et chaque polarité se vérifient avant de brancher le Pi ou la batterie.</p>
   <div class="gallery">
     <figure><img src="{{IMG:batterie}}" alt="Batterie Dyson RB01, étiquette indiquant 14,8 V, 5300 mAh, 78,44 Wh"><figcaption>La batterie récupérée : 12 cellules, 78 Wh à l'état neuf.</figcaption></figure>
