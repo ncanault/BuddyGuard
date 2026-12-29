@@ -382,59 +382,52 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 </section>
 
 <section id="carenage">
-  <h2>Carénage imprimé en 3D <span class="chip todo">À concevoir</span></h2>
-  <p>Une coque imprimée habille le robot, protège l'électronique de la poussière et des chocs, et lui donne une allure. Elle se compose de deux pièces : un bac vissé sur le châssis, qui reçoit tous les composants, et un capot qui se pose par-dessus.</p>
+  <h2>Carénage imprimé en 3D <span class="chip todo">Concept, cotes à valider</span></h2>
+  <p>Une coque imprimée habille le robot, protège l'électronique de la poussière et des chocs, et lui donne une allure d'engin d'exploration : caisse à facettes, nez en gradin, caissons latéraux orange, arceaux, phares, gyrophares et mât de caméra.</p>
   <figure>
-    <div class="frame">
-      <svg viewBox="0 0 760 350" role="img" aria-label="Esquisse du carénage vu de côté : un bac inférieur posé sur le châssis à chenilles, un capot arrondi par-dessus, une fenêtre pour la caméra à l'avant, des ouïes d'aération à l'arrière, une trappe pour la batterie sur le flanc et les contacts de recharge sous le châssis.">
-        <path class="f-top" d="M150 242V160Q150 100 220 100H450Q560 100 560 178V242Z"/>
-        <path class="f-acc" d="M150 185H560V242H150Z"/>
-        <line class="w" x1="150" y1="185" x2="560" y2="185" stroke-dasharray="6 5"/>
-        <circle class="f-r" cx="528" cy="152" r="15"/><circle class="dot" cx="528" cy="152" r="5"/>
-        <path class="w" d="M180 128H232M180 140H232M180 152H232"/>
-        <rect class="bx-soft" x="290" y="194" width="130" height="36" rx="8"/>
-        <rect class="f-l" x="120" y="236" width="470" height="62" rx="31"/>
-        <circle class="f-top" cx="152" cy="267" r="20"/><circle class="f-top" cx="558" cy="267" r="20"/>
-        <circle class="f-top" cx="290" cy="267" r="14"/><circle class="f-top" cx="420" cy="267" r="14"/>
-        <rect class="bx" x="325" y="300" width="60" height="9" rx="3"/>
-        <line class="w" x1="600" y1="80" x2="650" y2="80" marker-end="url(#arr)"/>
-        <text class="t-s" x="625" y="70" text-anchor="middle">avant</text>
-        <g>
-          <circle class="badge" cx="340" cy="140" r="11"/><text class="badge-t" x="340" y="144" text-anchor="middle">1</text>
-          <circle class="badge" cx="575" cy="128" r="11"/><text class="badge-t" x="575" y="132" text-anchor="middle">2</text>
-          <circle class="badge" cx="256" cy="140" r="11"/><text class="badge-t" x="256" y="144" text-anchor="middle">3</text>
-          <circle class="badge" cx="190" cy="212" r="11"/><text class="badge-t" x="190" y="216" text-anchor="middle">4</text>
-          <circle class="badge" cx="355" cy="212" r="11"/><text class="badge-t" x="355" y="216" text-anchor="middle">5</text>
-          <circle class="badge" cx="355" cy="328" r="11"/><text class="badge-t" x="355" y="332" text-anchor="middle">6</text>
-        </g>
-      </svg>
-    </div>
-    <figcaption>Esquisse d'intention vue de côté, sans cotes. La forme définitive sera dessinée une fois le châssis et la batterie mesurés.</figcaption>
+    <img src="{{IMG:carenage}}" alt="Modèle 3D du carénage : une caisse grise à facettes posée sur un châssis à chenilles, avec deux caissons orange sur les flancs, deux arceaux tubulaires, deux phares, deux gyrophares et un mât portant la caméra">
+    <figcaption>Le concept actuel, vu sous quatre angles. Toutes les cotes sont supposées : la coque sera reprise une fois le châssis, la batterie et les caméras mesurés.</figcaption>
   </figure>
-  <ol>
-    <li><strong>Capot</strong> : amovible sans outil, pour accéder au Pi et au câblage.</li>
-    <li><strong>Fenêtre de la caméra</strong> : à l'avant et en hauteur, avec le support de la caméra moulé dans le capot.</li>
-    <li><strong>Ouïes d'aération</strong> : à l'arrière, au-dessus du Pi et de la carte moteur, qui chauffent.</li>
-    <li><strong>Bac</strong> : vissé sur le plateau du châssis, il porte les logements de chaque composant.</li>
-    <li><strong>Trappe de la batterie</strong> : la batterie se retire par le flanc sans rien démonter.</li>
-    <li><strong>Contacts de recharge</strong> : sous le châssis, à la hauteur des lames de la base.</li>
-  </ol>
+  <p>Le modèle 3D se consulte et se fait tourner en ligne. Les fichiers à imprimer seront ajoutés au dépôt quand les cotes seront validées.</p>
 
-  <h3>Mesures à relever avant de dessiner</h3>
+  <h3>Ce que la coque contient</h3>
+  <ul>
+    <li><strong>Bac</strong> : vissé sur le châssis par quatre vis M3, fond fermé sous la batterie, garde-boue au-dessus des chenilles.</li>
+    <li><strong>Capot</strong> : tenu sur le bac par quatre vis M3. Une cloison pleine sépare la baie de l'électronique, à l'avant, du logement de la batterie.</li>
+    <li><strong>Batterie</strong> : posée sur deux rails, calée par une mousse sous le toit. Elle sort par le flanc droit, le caisson droit servant de trappe vissée.</li>
+    <li><strong>Aération</strong> : entrées d'air basses sur les côtés de la baie avant, sorties hautes sur le nez, avec un ventilateur d'extraction de 40 mm en 5 V. L'air chaud de l'électronique ne traverse pas la batterie.</li>
+    <li><strong>Caméra principale</strong> : dans la tête du mât, tournée vers l'avant.</li>
+    <li><strong>Seconde caméra</strong> : petite, basse dans le nez, pour voir juste devant le robot et s'aligner sur la base. Le Pi 4 n'ayant qu'un connecteur caméra, elle sera en USB.</li>
+    <li><strong>Capteurs</strong> : quatre logements pour des capteurs de vide tournés vers le sol, deux à l'avant et deux à l'arrière, et deux fenêtres pour des capteurs de proximité dans le nez. Les capteurs du Dyson seront réutilisés si leur brochage le permet.</li>
+    <li><strong>Contacts de recharge</strong> : sous l'avant du châssis, sur un support imprimé.</li>
+    <li><strong>Matière</strong> : bac, capot et caissons en PETG ignifugé classé V-0, puisqu'ils entourent une batterie au lithium.</li>
+  </ul>
+
+  <h3>Points encore ouverts</h3>
+  <ul>
+    <li>Rien ne prouve que les capteurs de vide arrêtent le robot à temps au bord d'une marche : à essayer sur le vrai robot, loin de l'escalier d'abord.</li>
+    <li>Le flux d'air et l'échauffement ne sont pas calculés.</li>
+    <li>Les flancs des chenilles restent ouverts : doigts, cheveux et animaux doivent en rester éloignés.</li>
+    <li>Phares et gyrophares sont de petites pièces collées, à tenir hors de portée d'un jeune enfant.</li>
+    <li>La coque n'a été vérifiée par aucune personne qualifiée. C'est à faire avant de laisser le robot rouler ou se recharger seul.</li>
+  </ul>
+
+  <h3>Mesures à relever avant d'imprimer</h3>
   <div class="scroll">
     <table>
-      <thead><tr><th>Mesure</th><th>Sert à</th><th>Valeur</th></tr></thead>
+      <thead><tr><th>Mesure</th><th>Sert à</th><th>Valeur supposée</th></tr></thead>
       <tbody>
-        <tr><td>Longueur, largeur et hauteur du châssis monté, chenilles comprises</td><td>Gabarit extérieur de la coque</td><td>À relever</td></tr>
+        <tr><td>Longueur, largeur et hauteur du châssis monté, chenilles comprises</td><td>Gabarit extérieur de la coque</td><td>200 × 180 mm, chenilles de 60 mm de haut</td></tr>
         <tr><td>Position et diamètre des trous du plateau</td><td>Fixation du bac</td><td>À relever</td></tr>
-        <tr><td>Longueur, largeur et hauteur de la batterie</td><td>Logement et trappe</td><td>À relever</td></tr>
-        <tr><td>Hauteur des lames de la base de recharge par rapport au sol</td><td>Position des contacts</td><td>À relever</td></tr>
-        <tr><td>Dimensions de la caméra et longueur de sa nappe</td><td>Fenêtre et support dans le capot</td><td>À relever</td></tr>
-        <tr><td>Volume d'impression de l'imprimante</td><td>Découpe de la coque en pièces imprimables</td><td>À relever</td></tr>
+        <tr><td>Longueur, largeur et hauteur de la batterie</td><td>Logement et trappe</td><td>110 × 80 × 70 mm</td></tr>
+        <tr><td>Hauteur des lames de la base de recharge par rapport au sol</td><td>Position des contacts</td><td>34 mm</td></tr>
+        <tr><td>Dimensions des deux caméras et longueur de la nappe</td><td>Tête du mât et ouverture du nez</td><td>25 × 24 mm pour la principale</td></tr>
+        <tr><td>Dimensions des capteurs de vide et de proximité</td><td>Logements et fenêtres</td><td>À relever</td></tr>
+        <tr><td>Volume d'impression de l'imprimante</td><td>Découpe de la coque en pièces imprimables</td><td>Plateau de 220 × 220 mm</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Les fichiers à imprimer seront ajoutés au dépôt quand la coque sera dessinée. D'ici là, le robot se monte et s'essaie à nu, ce qui facilite de toute façon les réglages.</p>
+  <p>D'ici là, le robot se monte et s'essaie à nu, ce qui facilite de toute façon les réglages.</p>
 </section>
 
 <section id="montage">
@@ -470,7 +463,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <div class="body"><p>Poser le robot sur une cale pour que les chenilles ne touchent rien. Pousser le joystick vers l'avant : les deux chenilles doivent avancer. Si un côté tourne à l'envers, inverser ses deux fils sur le bornier. Lâcher le joystick, puis couper le Wi-Fi de la tablette : les moteurs doivent s'arrêter dans la demi-seconde.</p></div>
     </li>
     <li>
-      <div class="head"><strong>Loger le tout dans le carénage</strong><span class="chip todo">À concevoir</span></div>
+      <div class="head"><strong>Loger le tout dans le carénage</strong><span class="chip todo">Concept</span></div>
       <div class="body">
         <p>Une fois le robot validé à nu, tout se range dans le <a href="#carenage">carénage</a> :</p>
         <ul>
@@ -554,6 +547,7 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
     <li>Arrêt automatique après une demi-seconde sans ordre.</li>
     <li>Puissance limitée à 70 % d'origine.</li>
     <li>Premier essai toujours chenilles dans le vide.</li>
+    <li>Rien n'arrête encore les moteurs si une chenille se coince, et rien ne détecte un escalier : des capteurs de vide et de proximité sont prévus dans le carénage, pas encore câblés ni programmés.</li>
   </ul>
   <h3>La batterie au lithium</h3>
   <ul>
@@ -569,7 +563,13 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
 <section id="recharge">
   <h2>Recharge <span class="chip todo">À valider</span></h2>
   <p>L'idée est de réutiliser la base du Dyson : le robot vient s'y poser, deux contacts sous le châssis touchent les lames de la base, et la batterie se recharge.</p>
-  <p>Ce que le démontage a montré : dans le robot d'origine, le fil venant de la base arrivait directement sur deux des quatre lames de la batterie, sans passer par la carte mère. La batterie gère donc probablement elle-même sa charge, alimentée par l'adaptateur de 17,8 V.</p>
+  <p>Ce que le démontage a montré : dans le robot d'origine, le fil venant de la base arrivait directement sur deux des quatre lames de la batterie, sans passer par la carte mère. Cela ne suffit pas à conclure que la batterie gère elle-même sa charge.</p>
+  <div class="note"><strong>Risque de surcharge.</strong> 17,8 V sur une batterie de quatre cellules en série, c'est 4,45 V par cellule, pour une limite à 4,20 V. La protection interne de la batterie est une coupure de dernier recours, pas un chargeur. Tant qu'une mesure n'a pas montré que la charge s'arrête d'elle-même à 16,8 V, prévoir une carte de charge pour quatre cellules (16,8 V, 1 à 2 A) entre les contacts et la batterie.</div>
+  <ul>
+    <li><strong>Diode en série</strong> sur les contacts, pour qu'ils ne soient pas sous tension hors de la base : sans elle, un objet métallique ou un sol mouillé peut mettre la batterie en court-circuit.</li>
+    <li><strong>Fusible</strong> à quelques centimètres de la batterie, avant toute dérivation, fil de charge compris.</li>
+    <li><strong>Base posée sur un sol dur</strong> qui ne brûle pas, loin des rideaux et des canapés, avec un détecteur de fumée dans la pièce.</li>
+  </ul>
   <div class="note"><strong>Pas encore confirmé.</strong> Sortie du robot, la batterie a coupé sa sortie, et il reste à vérifier qu'une remise en charge sur la base la réveille. Cette section sera complétée après l'essai. Avec une autre batterie, utiliser le chargeur prévu pour elle.</div>
   <figure>
     <img src="{{IMG:cartes-dyson}}" alt="Intérieur du Dyson 360 Eye : deux cartes électroniques vertes autour de la caméra à dôme">

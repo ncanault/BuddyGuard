@@ -35,10 +35,18 @@ module relais et un kit de capteurs (température pour la V2).
 - **Rôle des quatre broches.** Dans le robot, J1 portait un fil rouge, J2 un
   fil violet (signal), J3 un fil noir réservé au moteur d'aspiration, J4 un
   fil noir et un jaune. Le fil de la base de recharge arrivait directement
-  sur J1 et J4, ce qui laisse penser que la batterie gère elle-même sa
-  charge. À confirmer par la mesure avant tout branchement définitif.
+  sur J1 et J4. Cela ne prouve pas que la batterie gère elle-même sa
+  charge : 17,8 V sur quatre cellules en série, c'est 4,45 V par cellule
+  pour une limite à 4,20 V. Tant qu'une mesure n'a pas montré que la charge
+  s'arrête à 16,8 V, prévoir une carte de charge 4S (16,8 V, 1 à 2 A) et
+  une diode en série sur les contacts.
 - **Tenue de la batterie sur le châssis.** Son logement est moulé dans le
   corps du Dyson : il faut le découper, ou la maintenir par des sangles.
+- **À ajouter à la liste de courses** pour le carénage : ventilateur
+  40 × 40 × 10 mm en 5 V et son transistor de commande, petite caméra USB
+  pour l'avant, carte de charge 4S, diode, visserie M3, filament PETG
+  ignifugé V-0. Capteurs de vide et de proximité : à récupérer sur le Dyson
+  si leur brochage le permet, sinon à acheter.
 - **Hauteur des contacts de recharge** par rapport aux lames de la base, à
   ajuster sur le nouveau châssis.
 
