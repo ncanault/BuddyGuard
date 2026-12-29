@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide de montage BuddyPiGuard</title>
+<meta name="claude:search" content="Guide de montage et documentation de BuddyPiGuard, un robot à chenilles piloté à distance par un Raspberry Pi pour surveiller sa maison. La page liste le matériel, montre une vue éclatée, le schéma du circuit, les étapes de montage, l'installation du logiciel et la conception de l'interface web. Tutoriel de robot de télésurveillance à construire soi-même.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Mise en page : sommaire fixe à gauche sur grand écran, une seule colonne sur téléphone. */
+:root {
+  --bg: #f1f3ee;
+  --card: #ffffff;
+  --text: #17201b;
+  --muted: #56605a;
+  --line: #c9cec6;
+  --accent: #1f6f50;
+  --accent-soft: #dcebe2;
+  --warn: #7a5200;
+  --warn-soft: #f5e9cc;
+  --plus: #b93a1c;
+  --font-body: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a17; --card: #1d2521; --text: #e6ebe6; --muted: #a3ada6; --line: #36413b;
+    --accent: #5cc49a; --accent-soft: #1f3a2e; --warn: #e3b95a; --warn-soft: #3a3018; --plus: #f0836a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a17; --card: #1d2521; --text: #e6ebe6; --muted: #a3ada6; --line: #36413b;
+  --accent: #5cc49a; --accent-soft: #1f3a2e; --warn: #e3b95a; --warn-soft: #3a3018; --plus: #f0836a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 var(--font-body);
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.page { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+nav.toc .brand { font-weight: 700; font-size: 16px; margin-bottom: 16px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; counter-reset: toc; }
+nav.toc li { counter-increment: toc; }
+nav.toc a { display: flex; gap: 10px; padding: 6px 10px; border-radius: 10px; color: var(--muted); text-decoration: none; font-weight: 600; }
+nav.toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-mono); font-size: 12px; color: var(--line); padding-top: 2px; }
+nav.toc a:hover { background: var(--card); color: var(--text); }
+@media (max-width: 860px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 20px; }
+  nav.toc { position: static; background: var(--card); border-radius: 20px; padding: 16px; }
+  nav.toc ol { flex-direction: row; flex-wrap: wrap; }
+}
+
+main { min-width: 0; display: flex; flex-direction: column; gap: 56px; }
+section { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 24px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+h2 { margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+h3 { margin: 8px 0 0; font-size: 18px; line-height: 1.3; }
+p, ul, ol { margin: 0; max-width: 68ch; }
+ul, ol { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.lead { font-size: 19px; color: var(--muted); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--card); padding: 2px 6px; border-radius: 6px; }
+pre { margin: 0; background: var(--card); border-radius: 16px; padding: 16px 18px; overflow-x: auto; font: 13.5px/1.6 var(--font-mono); }
+pre code { background: none; padding: 0; font-size: inherit; }
+
+.chip { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 12.5px; font-weight: 700; white-space: nowrap; background: var(--accent-soft); color: var(--accent); }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.chip.todo { background: var(--warn-soft); color: var(--warn); }
+.chip.todo::before { border-radius: 1px; }
+
+.card { background: var(--card); border-radius: 20px; padding: 20px; }
+.note { background: var(--warn-soft); color: var(--text); border-radius: 16px; padding: 14px 18px; max-width: 68ch; }
+.note strong { color: var(--warn); }
+.status { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.status .card { display: flex; flex-direction: column; gap: 10px; }
+.status ul { font-size: 15px; }
+
+.scroll { overflow-x: auto; border-radius: 20px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; font-family: var(--font-mono); font-size: 13px; }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+figure .frame { background: var(--card); border-radius: 20px; padding: 16px; overflow-x: auto; }
+figure svg { display: block; width: 100%; min-width: 620px; height: auto; color: var(--text); font-family: var(--font-body); }
+figure img { display: block; max-width: 100%; height: auto; border-radius: 16px; }
+figcaption { font-size: 14px; color: var(--muted); max-width: 68ch; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: start; }
+.shots .wide { grid-column: 1 / -1; }
+
+/* Schémas : traits dans la couleur du texte, le rouge est réservé au pôle plus, le vert aux signaux. */
+.bx { fill: var(--card); stroke: currentColor; stroke-width: 1.5; }
+.bx-soft { fill: var(--bg); stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.w { fill: none; stroke: currentColor; stroke-width: 2; }
+.w-plus { fill: none; stroke: var(--plus); stroke-width: 2.5; }
+.w-sig { fill: none; stroke: var(--accent); stroke-width: 2; }
+.t { fill: currentColor; font-size: 12px; }
+.t-b { fill: currentColor; font-size: 13px; font-weight: 700; }
+.t-s { fill: var(--muted); font-size: 10.5px; }
+.t-plus { fill: var(--plus); font-size: 11px; font-weight: 700; }
+.t-sig { fill: var(--accent); font-size: 11px; font-weight: 700; }
+.dot { fill: currentColor; }
+.dot-plus { fill: var(--plus); }
+.f-top { fill: var(--card); stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
+.f-l { fill: var(--line); stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
+.f-r { fill: var(--bg); stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
+.f-acc { fill: var(--accent-soft); stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
+.axis { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 5; }
+.lead-l { stroke: var(--muted); stroke-width: 1; }
+.badge { fill: var(--accent); }
+.badge-t { fill: var(--card); font-size: 12px; font-weight: 700; }
+
+.steps { list-style: none; padding: 0; gap: 12px; max-width: none; counter-reset: step; }
+.steps > li { counter-increment: step; background: var(--card); border-radius: 20px; padding: 18px 20px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 14px; }
+.steps > li::before { content: counter(step); grid-row: 1 / span 3; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--card); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.steps .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.steps .head strong { font-size: 17px; }
+.steps .body { grid-column: 2; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.swatch { background: var(--card); border-radius: 16px; overflow: hidden; font-size: 13px; }
+.swatch i { display: block; height: 56px; border-bottom: 1px solid var(--line); }
+.swatch span { display: block; padding: 8px 12px 0; font-weight: 700; }
+.swatch code { display: block; padding: 0 12px 10px; background: none; color: var(--muted); }
+footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="toc" aria-label="Sommaire">
+  <div class="brand">BuddyPiGuard</div>
+  <ol>
+    <li><a href="#projet">Le projet</a></li>
+    <li><a href="#fonctionnement">Fonctionnement</a></li>
+    <li><a href="#materiel">Matériel</a></li>
+    <li><a href="#vue-eclatee">Vue éclatée</a></li>
+    <li><a href="#circuit">Circuit</a></li>
+    <li><a href="#montage">Montage</a></li>
+    <li><a href="#logiciel">Logiciel</a></li>
+    <li><a href="#interface">Interface</a></li>
+    <li><a href="#securite">Sécurité</a></li>
+    <li><a href="#recharge">Recharge</a></li>
+    <li><a href="#depannage">Dépannage</a></li>
+    <li><a href="#suite">La suite</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="projet">
+  <span class="eyebrow">Guide de montage · version du 29 décembre 2026</span>
+  <h1>Un robot pour faire le tour de la maison quand on n'y est pas</h1>
+  <p class="lead">BuddyPiGuard est un petit robot à chenilles, construit autour d'un Raspberry Pi, que l'on pilote depuis un navigateur pour vérifier une lumière, une fenêtre ou le chauffage à distance.</p>
+  <p>Ce guide réunit tout ce qu'il faut pour le reproduire : la liste des pièces, le circuit, les étapes de montage, l'installation du logiciel et les choix de conception de l'interface. Le code est libre, sur <a href="https://github.com/ncanault/BuddyGuard">github.com/ncanault/BuddyGuard</a>.</p>
+
+  <div class="note"><strong>Prototype en cours de construction.</strong> Chaque étape porte une étiquette. « Validé » veut dire essayé sur le prototype. « À valider » veut dire conçu et documenté, mais pas encore essayé sur le matériel réel : à suivre avec prudence.</div>
+
+  <div class="status">
+    <div class="card">
+      <span class="chip">Validé</span>
+      <ul>
+        <li>Installation du logiciel sur un Raspberry Pi 4 par le script fourni</li>
+        <li>Interface web sur iPad, pilotage simulé au joystick et au clavier</li>
+        <li>Gestion de plusieurs robots depuis une seule interface</li>
+        <li>Arrêt automatique en cas de perte de liaison (testé en simulation)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="chip todo">À valider</span>
+      <ul>
+        <li>Flux vidéo avec la caméra</li>
+        <li>Moteurs réels, câblage du L298N</li>
+        <li>Alimentation par la batterie unique</li>
+        <li>Recharge sur la base</li>
+        <li>Accès depuis l'extérieur de la maison</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="fonctionnement">
+  <h2>Fonctionnement</h2>
+  <p>Deux programmes indépendants tournent sur le Raspberry Pi. Le premier sert l'interface et reçoit les ordres de pilotage. Le second diffuse la caméra. Si la vidéo tombe, le pilotage et surtout l'arrêt continuent de fonctionner.</p>
+  <figure>
+    <div class="frame">
+      <svg viewBox="0 0 860 330" role="img" aria-label="Le navigateur envoie les commandes au programme buddyguard par WebSocket et reçoit la vidéo de MediaMTX par WebRTC. buddyguard pilote la carte moteur par les broches du Pi, MediaMTX lit la caméra.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker>
+        </defs>
+        <rect class="bx" x="20" y="70" width="170" height="200" rx="14"/>
+        <text class="t-b" x="105" y="160" text-anchor="middle">Navigateur</text>
+        <text class="t-s" x="105" y="180" text-anchor="middle">iPad, téléphone,</text>
+        <text class="t-s" x="105" y="194" text-anchor="middle">ordinateur</text>
+
+        <rect class="bx-soft" x="330" y="24" width="270" height="286" rx="14"/>
+        <text class="t-s" x="346" y="46">Raspberry Pi 4</text>
+        <rect class="bx" x="355" y="70" width="220" height="70" rx="12"/>
+        <text class="t-b" x="465" y="100" text-anchor="middle">buddyguard</text>
+        <text class="t-s" x="465" y="120" text-anchor="middle">interface et pilotage · port 8080</text>
+        <rect class="bx" x="355" y="200" width="220" height="70" rx="12"/>
+        <text class="t-b" x="465" y="230" text-anchor="middle">MediaMTX</text>
+        <text class="t-s" x="465" y="250" text-anchor="middle">diffusion vidéo · port 8889</text>
+
+        <rect class="bx" x="690" y="70" width="150" height="70" rx="12"/>
+        <text class="t-b" x="765" y="100" text-anchor="middle">Carte moteur</text>
+        <text class="t-s" x="765" y="120" text-anchor="middle">L298N, deux chenilles</text>
+        <rect class="bx" x="690" y="200" width="150" height="70" rx="12"/>
+        <text class="t-b" x="765" y="230" text-anchor="middle">Caméra</text>
+        <text class="t-s" x="765" y="250" text-anchor="middle">port CSI du Pi</text>
+
+        <line class="w" x1="190" y1="105" x2="353" y2="105" marker-end="url(#arr)"/>
+        <text class="t" x="272" y="92" text-anchor="middle">joystick, stop</text>
+        <text class="t-s" x="272" y="122" text-anchor="middle">WebSocket, 10 fois/s</text>
+        <line class="w" x1="355" y1="235" x2="192" y2="235" marker-end="url(#arr)"/>
+        <text class="t" x="272" y="222" text-anchor="middle">image en direct</text>
+        <text class="t-s" x="272" y="252" text-anchor="middle">WebRTC</text>
+        <line class="w" x1="575" y1="105" x2="688" y2="105" marker-end="url(#arr)"/>
+        <text class="t" x="632" y="92" text-anchor="middle">4 broches</text>
+        <line class="w" x1="690" y1="235" x2="577" y2="235" marker-end="url(#arr)"/>
+        <text class="t" x="632" y="222" text-anchor="middle">nappe</text>
+      </svg>
+    </div>
+    <figcaption>Les commandes et la vidéo empruntent deux chemins séparés : une panne de la vidéo n'empêche jamais d'arrêter le robot.</figcaption>
+  </figure>
+  <p>Le joystick renvoie sa position dix fois par seconde. Si le robot ne reçoit plus rien pendant une demi-seconde, il coupe les moteurs de lui-même. C'est la règle de sécurité centrale du projet.</p>
+</section>
+
+<section id="materiel">
+  <h2>Matériel</h2>
+  <p>La batterie et la base de recharge de ce prototype viennent d'un aspirateur robot Dyson 360 Eye hors d'usage. Ce n'est pas indispensable : la dernière ligne du tableau donne une solution de remplacement pour qui n'a pas ce robot sous la main.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Pièce</th><th>Modèle utilisé</th><th>Rôle</th><th>Où la trouver</th></tr></thead>
+      <tbody>
+        <tr><td>Ordinateur</td><td>Raspberry Pi 4 et carte microSD de 32 Go</td><td>Cerveau du robot</td><td>Revendeurs Raspberry Pi</td></tr>
+        <tr><td>Caméra</td><td>Module caméra pour port CSI</td><td>Vidéo en direct</td><td>Revendeurs Raspberry Pi</td></tr>
+        <tr><td>Châssis</td><td>DFRobot Black Gladiator (ROB0153), deux moteurs 12 V, base en aluminium</td><td>Propulsion à chenilles</td><td><a href="https://www.bastelgarage.ch/black-gladiator-gelandegangiges-kettenfahrwerk-fur-raupenroboter">Bastelgarage</a></td></tr>
+        <tr><td>Carte moteur</td><td>L298N</td><td>Pilote les deux moteurs</td><td>Boutiques d'électronique</td></tr>
+        <tr><td>Alimentation du Pi</td><td>Convertisseur abaisseur 5 V / 5 A à sortie USB, type XY-3606, entrée 20 V ou plus</td><td>Fournit le 5 V depuis la batterie</td><td>Boutiques d'électronique</td></tr>
+        <tr><td>Protection</td><td>Porte-fusible en ligne et fusible plat 5 A</td><td>Protège le câblage</td><td>Rayon automobile</td></tr>
+        <tr><td>Câble</td><td>USB-A vers USB-C, 30 cm, 3 A</td><td>Convertisseur vers Pi</td><td>Partout</td></tr>
+        <tr><td>Fixations</td><td>Sangles auto-agrippantes, entretoises et vis M2,5 et M3</td><td>Tenue de la batterie et des cartes</td><td>Quincaillerie</td></tr>
+        <tr><td>Batterie</td><td>Dyson RB01, 14,8 V, 5300 mAh, 78 Wh, avec sa prise à quatre lames</td><td>Énergie des moteurs et du Pi</td><td>Récupération. Sinon : batterie Li-ion 3S ou 4S protégée, 11 à 16 V, avec son chargeur</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Outils : tournevis, fer à souder, multimètre. Le multimètre n'est pas facultatif : chaque tension et chaque polarité se vérifient avant de brancher le Pi ou la batterie.</p>
+  <div class="gallery">
+    <figure><img src="{{IMG:batterie}}" alt="Batterie Dyson RB01, étiquette indiquant 14,8 V, 5300 mAh, 78,44 Wh"><figcaption>La batterie récupérée : 12 cellules, 78 Wh à l'état neuf.</figcaption></figure>
+    <figure><img src="{{IMG:prise-batterie}}" alt="Petite carte verte portant quatre lames métalliques marquées J1 à J4, tenue devant le logement vide de la batterie"><figcaption>Sa prise d'origine : quatre lames, J1 à J4, sur une petite carte que l'on réutilise telle quelle.</figcaption></figure>
+    <figure><img src="{{IMG:contacts-recharge}}" alt="Barrette à deux contacts ronds avec un fil rouge et un fil noir, posée sur une table"><figcaption>La barrette de contacts qui touche les lames de la base de recharge.</figcaption></figure>
+  </div>
+</section>
+
+<section id="vue-eclatee">
+  <h2>Vue éclatée</h2>
+  <p>Le robot s'empile en couches. La batterie, pièce la plus lourde, est placée le plus bas possible pour la stabilité. La caméra est en haut et à l'avant pour voir au-dessus des obstacles.</p>
+  <figure>
+    <div class="frame">{{SVG:eclate}}</div>
+    <figcaption>Schéma de principe, pas à l'échelle. La disposition exacte sera ajustée à la réception du châssis, et cette figure mise à jour avec des photos du montage réel.</figcaption>
+  </figure>
+</section>
+
+<section id="circuit">
+  <h2>Circuit</h2>
+  <p>Une seule batterie alimente tout. Son pôle plus passe d'abord par le fusible, puis se sépare en deux : vers la carte moteur, qui reçoit la tension de la batterie, et vers le convertisseur, qui fabrique le 5 V du Pi.</p>
+  <figure>
+    <div class="frame">
+      <svg viewBox="0 0 870 450" role="img" aria-label="Schéma de câblage : la batterie alimente la carte L298N et le convertisseur 5 volts à travers un fusible de 5 ampères. Le convertisseur alimente le Pi en USB. Quatre broches du Pi commandent le L298N, qui alimente les deux moteurs.">
+        <rect class="bx" x="20" y="55" width="130" height="100" rx="12"/>
+        <text class="t-b" x="85" y="100" text-anchor="middle">Batterie</text>
+        <text class="t-s" x="85" y="118" text-anchor="middle">14,8 V</text>
+        <text class="t-plus" x="142" y="80" text-anchor="end">+</text>
+        <text class="t" x="142" y="134" text-anchor="end">−</text>
+
+        <rect class="bx" x="190" y="70" width="74" height="30" rx="8"/>
+        <text class="t" x="227" y="89" text-anchor="middle">Fusible 5 A</text>
+
+        <rect class="bx" x="520" y="40" width="150" height="190" rx="12"/>
+        <text class="t-b" x="595" y="128" text-anchor="middle">L298N</text>
+        <text class="t-s" x="528" y="89">+12V</text>
+        <text class="t-s" x="528" y="134">GND</text>
+        <text class="t-s" x="662" y="74" text-anchor="end">OUT1</text>
+        <text class="t-s" x="662" y="94" text-anchor="end">OUT2</text>
+        <text class="t-s" x="662" y="169" text-anchor="end">OUT3</text>
+        <text class="t-s" x="662" y="189" text-anchor="end">OUT4</text>
+        <text class="t-s" x="536" y="222" text-anchor="middle">GND</text>
+        <text class="t-s" x="562" y="222" text-anchor="middle">IN1</text>
+        <text class="t-s" x="584" y="222" text-anchor="middle">IN2</text>
+        <text class="t-s" x="606" y="222" text-anchor="middle">IN3</text>
+        <text class="t-s" x="628" y="222" text-anchor="middle">IN4</text>
+        <text class="t-s" x="654" y="222" text-anchor="middle">+5V</text>
+
+        <rect class="bx" x="330" y="250" width="140" height="70" rx="12"/>
+        <text class="t-b" x="400" y="280" text-anchor="middle">Convertisseur</text>
+        <text class="t-s" x="400" y="298" text-anchor="middle">16 V vers 5 V</text>
+
+        <rect class="bx" x="520" y="300" width="150" height="130" rx="12"/>
+        <text class="t-b" x="595" y="378" text-anchor="middle">Raspberry Pi 4</text>
+        <text class="t-s" x="536" y="318" text-anchor="middle">GND</text>
+        <text class="t-s" x="562" y="318" text-anchor="middle">17</text>
+        <text class="t-s" x="584" y="318" text-anchor="middle">27</text>
+        <text class="t-s" x="606" y="318" text-anchor="middle">22</text>
+        <text class="t-s" x="628" y="318" text-anchor="middle">23</text>
+        <text class="t-s" x="654" y="318" text-anchor="middle">5V</text>
+        <text class="t-s" x="528" y="344">USB-C</text>
+
+        <rect class="bx" x="740" y="55" width="110" height="50" rx="12"/>
+        <text class="t" x="795" y="85" text-anchor="middle">Moteur gauche</text>
+        <rect class="bx" x="740" y="150" width="110" height="50" rx="12"/>
+        <text class="t" x="795" y="180" text-anchor="middle">Moteur droit</text>
+        <rect class="bx" x="740" y="340" width="110" height="50" rx="12"/>
+        <text class="t" x="795" y="370" text-anchor="middle">Caméra</text>
+
+        <path class="w-plus" d="M150 85H190M264 85H520M300 85V270H330"/>
+        <circle class="dot-plus" cx="300" cy="85" r="4"/>
+        <text class="t-plus" x="410" y="76" text-anchor="middle">tension batterie</text>
+
+        <path class="w" d="M150 130H520M270 130V300H330"/>
+        <circle class="dot" cx="270" cy="130" r="4"/>
+        <text class="t-s" x="410" y="148" text-anchor="middle">masse commune</text>
+
+        <path class="w-plus" d="M470 285H495V340H520"/>
+        <text class="t-plus" x="490" y="358" text-anchor="end">5 V par USB</text>
+
+        <path class="w" d="M536 230V300"/>
+        <path class="w-sig" d="M562 230V300M584 230V300M606 230V300M628 230V300"/>
+        <path class="w-plus" d="M654 230V300"/>
+        <text class="t-sig" x="666" y="270">commande</text>
+
+        <path class="w" d="M670 70H740M670 90H740M670 165H740M670 185H740"/>
+        <path class="w" d="M670 365H740"/>
+        <text class="t-s" x="705" y="357" text-anchor="middle">nappe</text>
+      </svg>
+    </div>
+    <figcaption>En rouge, les fils du pôle plus. En vert, les quatre fils de commande. Le trait noir est la masse, commune à la batterie, au convertisseur, à la carte moteur et au Pi.</figcaption>
+  </figure>
+
+  <h3>Correspondance des broches</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>L298N</th><th>Relié à</th><th>Broche du Pi</th></tr></thead>
+      <tbody>
+        <tr><td class="num">IN1</td><td>GPIO 17</td><td class="num">11</td></tr>
+        <tr><td class="num">IN2</td><td>GPIO 27</td><td class="num">13</td></tr>
+        <tr><td class="num">IN3</td><td>GPIO 22</td><td class="num">15</td></tr>
+        <tr><td class="num">IN4</td><td>GPIO 23</td><td class="num">16</td></tr>
+        <tr><td class="num">GND</td><td>Moins de la batterie et masse du Pi</td><td class="num">6</td></tr>
+        <tr><td class="num">+5V</td><td>5 V du Pi, cavalier du régulateur retiré</td><td class="num">2</td></tr>
+        <tr><td class="num">+12V</td><td>Plus de la batterie, après le fusible</td><td class="num">aucune</td></tr>
+        <tr><td class="num">ENA, ENB</td><td>Cavaliers laissés en place</td><td class="num">aucune</td></tr>
+        <tr><td class="num">OUT1, OUT2</td><td>Moteur gauche</td><td class="num">aucune</td></tr>
+        <tr><td class="num">OUT3, OUT4</td><td>Moteur droit</td><td class="num">aucune</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Trois points à ne pas rater</h3>
+  <ul>
+    <li><strong>Retirer le cavalier du régulateur 5 V du L298N</strong>, souvent marqué « 5V EN ». Au-dessus de 12 V ce régulateur surchauffe. Sans lui, la carte reçoit son 5 V du Pi par le bornier +5V.</li>
+    <li><strong>Mesurer la sortie du convertisseur avant d'y brancher le Pi.</strong> Elle doit être entre 5,0 et 5,2 V.</li>
+    <li><strong>Ne pas dépasser 85 % de puissance</strong> dans le réglage du logiciel. Les moteurs sont prévus pour 12 V et la batterie en fournit 16 : la limite d'origine, à 70 %, ramène la tension moyenne autour de 10 V.</li>
+  </ul>
+</section>
+
+<section id="montage">
+  <h2>Montage</h2>
+  <p>L'ordre compte : on fait fonctionner le Pi et le logiciel d'abord, sur son alimentation secteur, puis on ajoute une pièce à la fois en vérifiant chacune.</p>
+  <ol class="steps">
+    <li>
+      <div class="head"><strong>Préparer le Raspberry Pi</strong><span class="chip">Validé</span></div>
+      <div class="body"><p>Avec Raspberry Pi Imager, écrire Raspberry Pi OS Lite 64 bits sur la carte microSD. Dans les réglages de l'outil, donner un nom à la machine, créer un utilisateur, renseigner le Wi-Fi et activer SSH. Insérer la carte, alimenter le Pi, puis s'y connecter en SSH.</p></div>
+    </li>
+    <li>
+      <div class="head"><strong>Installer le logiciel</strong><span class="chip">Validé</span></div>
+      <div class="body"><p>Trois commandes, détaillées dans la section <a href="#logiciel">Logiciel</a>. À la fin, l'interface répond sur <code>http://nom-du-pi.local:8080</code> et les moteurs sont simulés tant que rien n'est câblé.</p></div>
+    </li>
+    <li>
+      <div class="head"><strong>Brancher la caméra</strong><span class="chip todo">À valider</span></div>
+      <div class="body"><p>Pi éteint, glisser la nappe dans le port CSI, contacts du bon côté, et refermer le verrou. Au redémarrage, <code>rpicam-hello --list-cameras</code> doit lister la caméra et l'image apparaître dans l'interface.</p></div>
+    </li>
+    <li>
+      <div class="head"><strong>Assembler le châssis</strong><span class="chip todo">À valider</span></div>
+      <div class="body"><p>Suivre la notice du fabricant : moteurs, roues, chenilles, plateau. Repérer les deux fils de chaque moteur avant de refermer.</p></div>
+    </li>
+    <li>
+      <div class="head"><strong>Préparer l'alimentation</strong><span class="chip todo">À valider</span></div>
+      <div class="body"><p>Souder le porte-fusible sur le fil plus, au plus près de la batterie. Relier le convertisseur, puis mesurer sa sortie au multimètre avant tout branchement du Pi.</p></div>
+    </li>
+    <li>
+      <div class="head"><strong>Câbler la carte moteur</strong><span class="chip todo">À valider</span></div>
+      <div class="body"><p>Suivre le schéma de la section <a href="#circuit">Circuit</a>. Retirer le cavalier du régulateur 5 V. Vérifier une dernière fois les polarités, batterie débranchée.</p></div>
+    </li>
+    <li>
+      <div class="head"><strong>Premier essai, chenilles dans le vide</strong><span class="chip todo">À valider</span></div>
+      <div class="body"><p>Poser le robot sur une cale pour que les chenilles ne touchent rien. Pousser le joystick vers l'avant : les deux chenilles doivent avancer. Si un côté tourne à l'envers, inverser ses deux fils sur le bornier. Lâcher le joystick, puis couper le Wi-Fi de la tablette : les moteurs doivent s'arrêter dans la demi-seconde.</p></div>
+    </li>
+    <li>
+      <div class="head"><strong>Fixer la batterie et les cartes</strong><span class="chip todo">À valider</span></div>
+      <div class="body"><p>Batterie au centre et en bas, tenue par des sangles ou par son logement d'origine découpé. Cartes sur entretoises, fils attachés, rien qui puisse toucher les chenilles.</p></div>
+    </li>
+    <li>
+      <div class="head"><strong>Ouvrir l'accès à distance</strong><span class="chip todo">À valider</span></div>
+      <div class="body"><p>Installer Tailscale sur le Pi et sur le téléphone. Le robot devient joignable de partout sans ouvrir de port sur la box. Sans cela, l'interface n'est accessible que depuis le Wi-Fi de la maison.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section id="logiciel">
+  <h2>Logiciel</h2>
+  <p>Sur le Pi, connecté en SSH :</p>
+  <pre><code>sudo apt update && sudo apt install -y git
+git clone -b claude/determined-goodall-o0xhys https://github.com/ncanault/BuddyGuard.git ~/BuddyGuard
+bash ~/BuddyGuard/deploy/install.sh</code></pre>
+  <p>Le script installe le programme de pilotage, MediaMTX pour la vidéo, et deux services qui démarrent avec le Pi. Il se relance sans risque après une mise à jour :</p>
+  <pre><code>cd ~/BuddyGuard && git pull && bash deploy/install.sh</code></pre>
+
+  <h3>Réglages</h3>
+  <p>Ils se modifient dans le fichier <code>/etc/systemd/system/buddyguard.service</code>, suivis d'un redémarrage du service.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Variable</th><th>Valeur d'origine</th><th>Effet</th></tr></thead>
+      <tbody>
+        <tr><td class="num">BUDDYGUARD_NAME</td><td>Nom de la machine</td><td>Nom affiché dans l'interface</td></tr>
+        <tr><td class="num">BUDDYGUARD_MAX_SPEED</td><td class="num">0.7</td><td>Limite de puissance des moteurs, de 0 à 1</td></tr>
+        <tr><td class="num">BUDDYGUARD_DEADMAN_SECONDS</td><td class="num">0.5</td><td>Délai sans ordre avant l'arrêt automatique</td></tr>
+        <tr><td class="num">BUDDYGUARD_DRIVER</td><td class="num">gpio</td><td><code>mock</code> simule les moteurs, pour essayer sans matériel</td></tr>
+        <tr><td class="num">BUDDYGUARD_PORT</td><td class="num">8080</td><td>Port de l'interface</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Ajouter un deuxième robot</h3>
+  <p>Chaque robot fait tourner le même logiciel. Depuis l'interface de l'un, le bouton « Ajouter un robot » enregistre l'adresse d'un autre. Le navigateur se connecte ensuite directement au robot choisi, pour un étage ou une dépendance par exemple.</p>
+</section>
+
+<section id="interface">
+  <h2>Conception de l'interface</h2>
+  <p>L'interface est une page web plutôt qu'une application à installer : elle fonctionne sur iPad, téléphone et ordinateur sans passer par un magasin d'applications. Elle ne charge rien depuis Internet, donc elle s'affiche même si le Pi est seul sur le réseau.</p>
+
+  <div class="shots">
+    <figure><img src="{{IMG:ui-accueil}}" alt="Écran d'accueil : titre « Tous vos robots sont en ligne », deux cartes de robots avec un bouton Piloter"><figcaption>Accueil : l'état de chaque robot, relu toutes les dix secondes.</figcaption></figure>
+    <figure><img src="{{IMG:ui-pilotage}}" alt="Écran de pilotage vertical : zone vidéo, joystick rond à gauche, bouton Stop rouge à droite"><figcaption>Pilotage, tablette tenue verticalement.</figcaption></figure>
+    <figure class="wide"><img src="{{IMG:ui-paysage}}" alt="Écran de pilotage horizontal : la vidéo occupe tout l'écran, joystick en bas à gauche, Stop en bas à droite"><figcaption>Pilotage à l'horizontale : la vidéo prend tout l'écran, un pouce sur le joystick, l'autre sur Stop. Captures faites avec des robots simulés, sans caméra.</figcaption></figure>
+  </div>
+
+  <h3>Les règles suivies</h3>
+  <ul>
+    <li><strong>N'afficher que ce qui est vrai.</strong> Pas de jauge de batterie ni de température tant que le robot ne les mesure pas.</li>
+    <li><strong>Stop toujours sous le pouce</strong>, grand, rouge, au même endroit dans les deux orientations. La barre d'espace fait de même au clavier.</li>
+    <li><strong>L'état ne repose pas sur la seule couleur</strong> : rond vert pour « en ligne », carré rouge pour « hors ligne », et le mot écrit à côté.</li>
+    <li><strong>Le robot s'arrête si l'on quitte la page</strong>, si l'onglet passe en arrière-plan ou si la liaison tombe.</li>
+  </ul>
+
+  <h3>Palette</h3>
+  <div class="swatches">
+    <div class="swatch"><i style="background:#f1f3ee"></i><span>Fond</span><code>#F1F3EE</code></div>
+    <div class="swatch"><i style="background:#ffffff"></i><span>Cartes</span><code>#FFFFFF</code></div>
+    <div class="swatch"><i style="background:#17201b"></i><span>Texte</span><code>#17201B</code></div>
+    <div class="swatch"><i style="background:#1f6f50"></i><span>Action</span><code>#1F6F50</code></div>
+    <div class="swatch"><i style="background:#b93a1c"></i><span>Stop, alerte</span><code>#B93A1C</code></div>
+  </div>
+  <p>Formes rondes, cartes blanches sur fond gris-vert clair, une seule couleur d'action. Le rouge est réservé à l'arrêt et aux pannes. Au clavier : flèches ou ZQSD pour piloter, Espace pour arrêter.</p>
+</section>
+
+<section id="securite">
+  <h2>Sécurité</h2>
+  <h3>Le robot</h3>
+  <ul>
+    <li>Arrêt automatique après une demi-seconde sans ordre.</li>
+    <li>Puissance limitée à 70 % d'origine.</li>
+    <li>Premier essai toujours chenilles dans le vide.</li>
+  </ul>
+  <h3>La batterie au lithium</h3>
+  <ul>
+    <li>Ne jamais l'ouvrir ni souder dessus : on s'y connecte par sa prise.</li>
+    <li>Un fusible sur le fil plus, au plus près de la batterie.</li>
+    <li>Vérifier la polarité au multimètre avant chaque nouveau branchement.</li>
+    <li>Premiers essais de charge sous surveillance, sur une surface qui ne brûle pas. On arrête si elle chauffe ou gonfle.</li>
+  </ul>
+  <h3>Le réseau</h3>
+  <div class="note"><strong>L'interface n'a pas de mot de passe.</strong> Toute personne connectée au Wi-Fi de la maison peut l'ouvrir et piloter le robot. Ne jamais exposer le port 8080 directement sur Internet : passer par Tailscale ou un autre réseau privé.</div>
+</section>
+
+<section id="recharge">
+  <h2>Recharge <span class="chip todo">À valider</span></h2>
+  <p>L'idée est de réutiliser la base du Dyson : le robot vient s'y poser, deux contacts sous le châssis touchent les lames de la base, et la batterie se recharge.</p>
+  <p>Ce que le démontage a montré : dans le robot d'origine, le fil venant de la base arrivait directement sur deux des quatre lames de la batterie, sans passer par la carte mère. La batterie gère donc probablement elle-même sa charge, alimentée par l'adaptateur de 17,8 V.</p>
+  <div class="note"><strong>Pas encore confirmé.</strong> Sortie du robot, la batterie a coupé sa sortie, et il reste à vérifier qu'une remise en charge sur la base la réveille. Cette section sera complétée après l'essai. Avec une autre batterie, utiliser le chargeur prévu pour elle.</div>
+  <figure>
+    <img src="{{IMG:cartes-dyson}}" alt="Intérieur du Dyson 360 Eye : deux cartes électroniques vertes autour de la caméra à dôme">
+    <figcaption>L'intérieur du Dyson 360 Eye. Ses chenilles n'ont pas pu être réutilisées : leurs moteurs ne sont reliés que par une nappe à contacts fins, sans brochage connu. D'où le châssis du commerce.</figcaption>
+  </figure>
+</section>
+
+<section id="depannage">
+  <h2>Dépannage</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Symptôme</th><th>Cause probable</th><th>Quoi faire</th></tr></thead>
+      <tbody>
+        <tr><td>La page ne s'ouvre pas</td><td>Port oublié dans l'adresse, ou service arrêté</td><td>Taper l'adresse avec <code>:8080</code>, puis <code>systemctl status buddyguard</code></td></tr>
+        <tr><td>« Unit buddyguard.service could not be found »</td><td>L'installation n'a pas été lancée jusqu'au bout</td><td>Relancer <code>bash ~/BuddyGuard/deploy/install.sh</code></td></tr>
+        <tr><td>« Flux vidéo indisponible »</td><td>Caméra absente ou nappe mal enfoncée</td><td><code>rpicam-hello --list-cameras</code>, puis <code>journalctl -u mediamtx -n 30</code></td></tr>
+        <tr><td>« Hors ligne » dans l'interface</td><td>Pi éteint ou hors du Wi-Fi</td><td>Vérifier l'alimentation et le réseau</td></tr>
+        <tr><td>Un côté tourne à l'envers</td><td>Fils du moteur inversés</td><td>Échanger les deux fils sur le bornier</td></tr>
+        <tr><td>Le Pi redémarre quand les moteurs partent</td><td>Chute de tension</td><td>Vérifier le convertisseur et la section des fils</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="suite">
+  <h2>La suite</h2>
+  <ul>
+    <li><strong>Mode sentinelle</strong> : le robot se gare face à une porte, se met en veille, et envoie une notification s'il détecte un mouvement.</li>
+    <li><strong>Retour automatique à la base</strong>, en visant les damiers noir et blanc de la base Dyson.</li>
+    <li><strong>Mesures</strong> : niveau de batterie, température de la pièce.</li>
+    <li><strong>Installation en un clic</strong> : une image de carte microSD prête à l'emploi.</li>
+  </ul>
+  <footer>BuddyPiGuard · code et documentation sur <a href="https://github.com/ncanault/BuddyGuard">github.com/ncanault/BuddyGuard</a>. Ce guide évolue avec le prototype : les étapes « à valider » seront mises à jour au fil du montage.</footer>
+</section>
+
+</main>
+</div>
+</body>
+</html>

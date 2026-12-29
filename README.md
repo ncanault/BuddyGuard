@@ -7,6 +7,7 @@ distance : lumières restées allumées, fenêtres ouvertes, chauffage…
 vidéo en direct, accessible de partout via un VPN.
 
 - [Architecture](docs/architecture.md)
+- [Guide de montage illustré](docs/guide.html) : une page autonome à ouvrir dans un navigateur
 - [Liste de matériel et câblage](docs/materiel.md)
 
 ## Essayer sans robot
