@@ -674,6 +674,16 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
 
 <section id="suite">
   <h2>La suite</h2>
+  <h3>Étape 2 : cartographie et déplacements autonomes</h3>
+  <p>Une fois le robot roulant et piloté à la main, il apprendra à dresser la carte de la maison et à s'y repérer (SLAM), pour se rendre seul d'une pièce à l'autre.</p>
+  <ul>
+    <li><strong>Capteur</strong> : un lidar rotatif, qui mesure les distances sur 360°, posé au sommet du robot. Il voit les pieds des meubles, pas leur plateau : les zones (« fauteuil », « lit ») se nommeront à la main dans l'interface.</li>
+    <li><strong>Mesure du déplacement</strong> : des codeurs sur les moteurs ou une centrale inertielle.</li>
+    <li><strong>Logiciel</strong> : passage à ROS 2, avec <code>slam_toolbox</code> pour la carte et Nav2 pour la navigation.</li>
+    <li><strong>Carénage</strong> : le sommet est à revoir pour que le lidar voie tout autour sans être masqué par le mât.</li>
+    <li><strong>Interface</strong> : un écran avec la carte, la position du robot, et un point à toucher pour l'y envoyer.</li>
+  </ul>
+  <h3>Ce que la carte rendra possible</h3>
   <ul>
     <li><strong>Mode sentinelle</strong> : le robot se gare face à une porte, se met en veille, et envoie une notification s'il détecte un mouvement.</li>
     <li><strong>Retour automatique à la base</strong>, en visant les damiers noir et blanc de la base Dyson.</li>
