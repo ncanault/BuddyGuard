@@ -42,11 +42,8 @@ module relais et un kit de capteurs (température pour la V2).
   une diode en série sur les contacts.
 - **Tenue de la batterie sur le châssis.** Son logement est moulé dans le
   corps du Dyson : il faut le découper, ou la maintenir par des sangles.
-- **À ajouter à la liste de courses** pour le carénage : ventilateur
-  40 × 40 × 10 mm en 5 V et son transistor de commande, petite caméra USB
-  pour l'avant, carte de charge 4S, diode, visserie M3, filament PETG
-  ignifugé V-0. Capteurs de vide et de proximité : à récupérer sur le Dyson
-  si leur brochage le permet, sinon à acheter.
+- **Liste de courses complète**, avec les pièces du carénage, de la recharge
+  et l'imprimante : voir la section « Matériel » du guide (`docs/guide.html`).
 - **Hauteur des contacts de recharge** par rapport aux lames de la base, à
   ajuster sur le nouveau châssis.
 

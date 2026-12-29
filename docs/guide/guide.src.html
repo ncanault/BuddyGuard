@@ -245,23 +245,65 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 
 <section id="materiel">
   <h2>Matériel</h2>
-  <p>La batterie et la base de recharge de ce prototype viennent d'un aspirateur robot Dyson 360 Eye hors d'usage. Ce n'est pas indispensable : la dernière ligne du tableau donne une solution de remplacement pour qui n'a pas ce robot sous la main.</p>
+  <p>La batterie et la base de recharge de ce prototype viennent d'un aspirateur robot Dyson 360 Eye hors d'usage. Ce n'est pas indispensable : le premier tableau donne une solution de remplacement pour qui n'a pas ce robot sous la main.</p>
+  <p>Les prix sont des ordres de grandeur pour la Suisse, non vérifiés pièce par pièce sauf mention : à comparer avant de commander.</p>
+  <h3>Le robot de base</h3>
   <div class="scroll">
     <table>
-      <thead><tr><th>Pièce</th><th>Modèle utilisé</th><th>Rôle</th><th>Où la trouver</th></tr></thead>
+      <thead><tr><th>Pièce</th><th>Modèle</th><th>Rôle</th><th>Où la trouver</th><th>Prix indicatif</th><th>État</th></tr></thead>
       <tbody>
-        <tr><td>Ordinateur</td><td>Raspberry Pi 4 et carte microSD de 32 Go</td><td>Cerveau du robot</td><td>Revendeurs Raspberry Pi</td></tr>
-        <tr><td>Caméra</td><td>Module caméra pour port CSI</td><td>Vidéo en direct</td><td>Revendeurs Raspberry Pi</td></tr>
-        <tr><td>Châssis</td><td>DFRobot Black Gladiator (ROB0153), deux moteurs 12 V, base en aluminium</td><td>Propulsion à chenilles</td><td><a href="https://www.bastelgarage.ch/black-gladiator-gelandegangiges-kettenfahrwerk-fur-raupenroboter">Bastelgarage</a></td></tr>
-        <tr><td>Carte moteur</td><td>L298N</td><td>Pilote les deux moteurs</td><td>Boutiques d'électronique</td></tr>
-        <tr><td>Alimentation du Pi</td><td>Convertisseur abaisseur 5 V / 5 A à sortie USB, type XY-3606, entrée 20 V ou plus</td><td>Fournit le 5 V depuis la batterie</td><td>Boutiques d'électronique</td></tr>
-        <tr><td>Protection</td><td>Porte-fusible en ligne et fusible plat 5 A</td><td>Protège le câblage</td><td>Rayon automobile</td></tr>
-        <tr><td>Câble</td><td>USB-A vers USB-C, 30 cm, 3 A</td><td>Convertisseur vers Pi</td><td>Partout</td></tr>
-        <tr><td>Fixations</td><td>Sangles auto-agrippantes, entretoises et vis M2,5 et M3</td><td>Tenue de la batterie et des cartes</td><td>Quincaillerie</td></tr>
-        <tr><td>Batterie</td><td>Dyson RB01, 14,8 V, 5300 mAh, 78 Wh, avec sa prise à quatre lames</td><td>Énergie des moteurs et du Pi</td><td>Récupération. Sinon : batterie Li-ion 3S ou 4S protégée, 11 à 16 V, avec son chargeur</td></tr>
+        <tr><td>Ordinateur</td><td>Raspberry Pi 4 et carte microSD de 32 Go</td><td>Cerveau du robot</td><td>Revendeurs Raspberry Pi</td><td>60 à 90 CHF</td><td>Déjà là</td></tr>
+        <tr><td>Caméra principale</td><td>Module caméra pour port CSI, avec sa nappe</td><td>Vidéo en direct, dans le mât</td><td>Revendeurs Raspberry Pi</td><td>15 à 35 CHF</td><td>Commandée</td></tr>
+        <tr><td>Châssis</td><td>DFRobot Black Gladiator (ROB0153), deux moteurs 12 V, base en aluminium</td><td>Propulsion à chenilles</td><td><a href="https://www.bastelgarage.ch/black-gladiator-gelandegangiges-kettenfahrwerk-fur-raupenroboter">Bastelgarage</a></td><td>60 à 80 CHF</td><td>Commandé</td></tr>
+        <tr><td>Carte moteur</td><td>L298N</td><td>Pilote les deux moteurs</td><td>Boutiques d'électronique</td><td>5 à 10 CHF</td><td>Commandée</td></tr>
+        <tr><td>Alimentation du Pi</td><td>Convertisseur abaisseur 5 V / 5 A à sortie USB, type XY-3606, entrée 20 V ou plus</td><td>Fournit le 5 V depuis la batterie</td><td>Boutiques d'électronique</td><td>5 à 12 CHF</td><td>Commandé</td></tr>
+        <tr><td>Protection</td><td>Porte-fusible en ligne et fusible plat 5 A</td><td>Protège le câblage</td><td>Rayon automobile</td><td>5 CHF</td><td>Commandé</td></tr>
+        <tr><td>Câble</td><td>USB-A vers USB-C, 30 cm, 3 A</td><td>Convertisseur vers Pi</td><td>Partout</td><td>5 à 10 CHF</td><td>Commandé</td></tr>
+        <tr><td>Fixations</td><td>Sangles auto-agrippantes, entretoises et vis M2,5 et M3</td><td>Tenue de la batterie et des cartes</td><td>Quincaillerie</td><td>10 CHF</td><td>Commandées</td></tr>
+        <tr><td>Batterie</td><td>Dyson RB01, 14,8 V, 5300 mAh, 78 Wh, avec sa prise à quatre lames</td><td>Énergie des moteurs et du Pi</td><td>Récupération. Sinon : batterie Li-ion 4S protégée, 14,8 V, avec son chargeur</td><td>0, ou 50 à 90 CHF</td><td>Récupérée, à valider</td></tr>
+        <tr><td>Base de recharge</td><td>Base Dyson, adaptateur 17,8 V / 3 A, barrette de contacts</td><td>Recharge du robot posé</td><td>Récupération</td><td>0 CHF</td><td>Récupérée, à valider</td></tr>
       </tbody>
     </table>
   </div>
+  <h3>La recharge sur la base</h3>
+  <p>Ces deux pièces s'ajoutent tant qu'une mesure n'a pas montré que la batterie arrête seule sa charge : voir <a href="#recharge">Recharge</a>.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Pièce</th><th>Modèle</th><th>Rôle</th><th>Où la trouver</th><th>Prix indicatif</th><th>État</th></tr></thead>
+      <tbody>
+        <tr><td>Carte de charge</td><td>Module de charge Li-ion 4S, 16,8 V, 1 à 2 A, à courant puis tension constants</td><td>Arrête la charge à 16,8 V</td><td>Boutiques d'électronique</td><td>8 à 20 CHF</td><td>À acheter</td></tr>
+        <tr><td>Diode</td><td>Diode Schottky 5 A ou plus, 40 V, ou module « diode idéale »</td><td>Rend les contacts inactifs hors de la base</td><td>Boutiques d'électronique</td><td>2 à 8 CHF</td><td>À acheter</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Le carénage et ses équipements</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Pièce</th><th>Modèle</th><th>Rôle</th><th>Où la trouver</th><th>Prix indicatif</th><th>État</th></tr></thead>
+      <tbody>
+        <tr><td>Ventilateur</td><td>40 × 40 × 10 mm, 5 V</td><td>Extrait la chaleur de la baie avant</td><td>Boutiques d'électronique</td><td>5 à 20 CHF</td><td>À acheter</td></tr>
+        <tr><td>Commande du ventilateur</td><td>Transistor NPN (2N2222 ou équivalent), résistance de 1 kΩ, diode 1N4148</td><td>Le Pi ne l'allume que quand ça chauffe</td><td>Boutiques d'électronique</td><td>2 CHF</td><td>À acheter</td></tr>
+        <tr><td>Seconde caméra</td><td>Petite caméra USB, objectif de 8 mm de diamètre environ</td><td>Vue basse à l'avant, alignement sur la base</td><td>Boutiques d'électronique</td><td>15 à 30 CHF</td><td>À acheter</td></tr>
+        <tr><td>Capteurs de vide</td><td>Quatre capteurs infrarouges à réflexion tournés vers le sol</td><td>Détecter une marche</td><td>Récupération sur le Dyson si le brochage le permet, sinon boutiques d'électronique</td><td>0, ou 10 à 20 CHF</td><td>À vérifier</td></tr>
+        <tr><td>Capteurs de proximité</td><td>Deux capteurs de distance infrarouges ou à temps de vol</td><td>Détecter un obstacle devant</td><td>Idem</td><td>0, ou 10 à 25 CHF</td><td>À vérifier</td></tr>
+        <tr><td>Visserie de la coque</td><td>Vis M3 de 8 à 16 mm, écrous M3 : une vingtaine</td><td>Capot, bac, caissons, ventilateur</td><td>Quincaillerie</td><td>5 à 10 CHF</td><td>À acheter</td></tr>
+        <tr><td>Mousse</td><td>Mousse adhésive de 6 mm</td><td>Cale la batterie sous le toit</td><td>Quincaillerie</td><td>5 CHF</td><td>À acheter</td></tr>
+        <tr><td>Filament</td><td>PETG ignifugé classé V-0, 1 kg gris et un peu d'orange</td><td>Coque autour de la batterie</td><td>Revendeurs d'impression 3D</td><td>40 à 70 CHF</td><td>À acheter</td></tr>
+        <tr><td>Éclairage (facultatif)</td><td>Deux LED blanches et deux LED orange de 5 mm, avec leurs résistances</td><td>Phares et gyrophares</td><td>Boutiques d'électronique</td><td>3 CHF</td><td>Facultatif</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Pour imprimer la coque</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Pièce</th><th>Modèle</th><th>Rôle</th><th>Où la trouver</th><th>Prix indicatif</th><th>État</th></tr></thead>
+      <tbody>
+        <tr><td>Imprimante 3D</td><td>Bambu Lab P2S, fermée, volume de 256 mm de côté</td><td>Imprimer la coque et les supports</td><td><a href="https://www.toppreise.ch/produktserie/P2S-pc-s91657">Comparateur Toppreise</a></td><td>418 à 445 CHF (relevé fin décembre 2026)</td><td>À décider</td></tr>
+        <tr><td>Ou service d'impression</td><td>Envoi des fichiers à un service en ligne ou à un fablab</td><td>Même usage, sans achat</td><td>Craftcloud, JLC3DP, fablab local</td><td>Selon devis</td><td>À décider</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Hors imprimante, et en comptant la batterie et la base comme récupérées, l'ensemble revient à environ 250 à 400 CHF, dont une bonne moitié pour le Pi et le châssis.</p>
   <p>Outils : tournevis, fer à souder, multimètre. Le multimètre n'est pas facultatif : chaque tension et chaque polarité se vérifient avant de brancher le Pi ou la batterie.</p>
   <div class="gallery">
     <figure><img src="{{IMG:batterie}}" alt="Batterie Dyson RB01, étiquette indiquant 14,8 V, 5300 mAh, 78,44 Wh"><figcaption>La batterie récupérée : 12 cellules, 78 Wh à l'état neuf.</figcaption></figure>
