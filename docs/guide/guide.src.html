@@ -277,6 +277,8 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <tbody>
         <tr><td>Carte de charge</td><td>Module de charge Li-ion 4S, 16,8 V, 1 à 2 A, à courant puis tension constants</td><td>Arrête la charge à 16,8 V</td><td>Boutiques d'électronique</td><td>8 à 20 CHF</td><td>À acheter</td></tr>
         <tr><td>Diode</td><td>Diode Schottky 5 A ou plus, 40 V, ou module « diode idéale »</td><td>Rend les contacts inactifs hors de la base</td><td>Boutiques d'électronique</td><td>2 à 8 CHF</td><td>À acheter</td></tr>
+        <tr><td>Mesure de tension</td><td>Module INA219 (I2C)</td><td>Détecte le contact avec la base et mesure le niveau de la batterie</td><td>Boutiques d'électronique</td><td>3 à 10 CHF</td><td>À acheter</td></tr>
+        <tr><td>Ressorts de contact</td><td>Deux petits ressorts de compression, ou contacts à ressort (« pogo ») de forte section</td><td>Plaquent les contacts sur les lames de la base</td><td>Boutiques d'électronique, quincaillerie</td><td>3 à 10 CHF</td><td>À choisir avec la base sous les yeux</td></tr>
       </tbody>
     </table>
   </div>
@@ -684,6 +686,19 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
     <li><strong>Base posée sur un sol dur</strong> qui ne brûle pas, loin des rideaux et des canapés, avec un détecteur de fumée dans la pièce.</li>
   </ul>
   <div class="note"><strong>Pas encore confirmé.</strong> Sortie du robot, la batterie a coupé sa sortie, et il reste à vérifier qu'une remise en charge sur la base la réveille. Cette section sera complétée après l'essai. Avec une autre batterie, utiliser le chargeur prévu pour elle.</div>
+  <h3>S'aligner sur la base</h3>
+  <p>Le principe retenu combine la visée à la caméra et une confirmation électrique :</p>
+  <ol>
+    <li><strong>Approche</strong> : le robot se présente face à la base, à la main à l'étape 1, puis seul grâce à la carte à l'étape 2.</li>
+    <li><strong>Visée</strong> : le bras bascule la caméra vers le sol. Un repère imprimé collé sur la base (un marqueur de type ArUco) donne l'écart latéral et l'angle, que le robot corrige en avançant lentement.</li>
+    <li><strong>Confirmation</strong> : le robot s'arrête dès qu'il mesure la tension de la base sur ses contacts. C'est la seule preuve que le contact est fait.</li>
+    <li><strong>Reprise</strong> : sans tension au bout de quelques secondes, il recule de vingt centimètres et recommence ; après trois échecs, il s'arrête et prévient.</li>
+  </ol>
+  <ul>
+    <li>Le Pi n'a pas d'entrée analogique : la détection de tension passe par un pont diviseur suivi d'un optocoupleur sur une broche, ou par un petit module de mesure (INA219), qui donnera aussi le niveau de la batterie.</li>
+    <li>Les contacts du robot doivent être montés sur ressort et descendre jusqu'aux lames de la base. Le concept de carénage ne le fait pas encore.</li>
+    <li>Rien de tout cela n'est programmé : à écrire quand la caméra, le bras et la base seront en place.</li>
+  </ul>
   <figure>
     <img src="{{IMG:cartes-dyson}}" alt="Intérieur du Dyson 360 Eye : deux cartes électroniques vertes autour de la caméra à dôme">
     <figcaption>L'intérieur du Dyson 360 Eye. Ses chenilles n'ont pas pu être réutilisées : leurs moteurs ne sont reliés que par une nappe à contacts fins, sans brochage connu. D'où le châssis du commerce.</figcaption>
