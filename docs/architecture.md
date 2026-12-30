@@ -175,7 +175,7 @@ l'interface sur un ordinateur, sans robot.
 - Lire les capteurs de vide et de proximité prévus dans le carénage, ni
   couper les moteurs sur une chenille bloquée : à écrire quand ils seront
   câblés.
-- Basculer le bras de la caméra (servomoteur) et piloter le ventilateur.
+- Piloter le ventilateur.
 - Cartographie, déplacements autonomes, retour à la base : étape 2, avec un
   lidar et ROS 2.
 - HTTPS sur le réseau local, son, capteurs de température et de gaz.

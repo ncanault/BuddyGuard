@@ -106,7 +106,7 @@ Variables d'environnement, à placer dans `deploy/buddyguard.service` :
 
 - **Étape 1** *(en cours)* : pilotage à distance avec vidéo, double
   authentification, recharge sur la base, carénage imprimé avec ventilateur,
-  caméra sur bras articulé à l'avant, capteurs de vide et de proximité.
+  caméra fixe intégrée au capot, capteurs de vide et de proximité.
 - **Étape 2** : cartographie de la maison au lidar et déplacements autonomes
   (ROS 2), retour automatique à la base, ronde d'inspection, mode sentinelle.
 - **Plus tard** : capteurs de température et de gaz, HTTPS sur le réseau
