@@ -58,8 +58,8 @@ module relais et un kit de capteurs (température pour la V2).
 - **Contacts de recharge** : ils doivent se trouver au niveau du sol, face
   aux lames de la base. Le concept de carénage les place trop haut et mal
   orientés : à redessiner avec la base sous les yeux.
-- **Imprimante 3D** : pas encore choisie. Une Bambu Lab P2S conviendrait ;
-  sinon un service d'impression.
+- **Imprimante 3D** : Bambu Lab P2S Combo commandée (volume de 256 mm de
+  côté). Les grandes pièces de la coque y tiennent en un seul morceau.
 
 ## Pourquoi ces choix
 
