@@ -249,7 +249,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 
 <section id="materiel">
   <h2>Matériel</h2>
-  <p>La batterie et la base de recharge de ce prototype viennent d'un aspirateur robot Dyson 360 Eye hors d'usage. Ce n'est pas indispensable : le premier tableau donne une solution de remplacement pour qui n'a pas ce robot sous la main.</p>
+  <p>Le projet est parti d'un aspirateur robot Dyson 360 Eye hors d'usage. Sa batterie et sa base se sont révélées inutilisables sans sa carte mère : voir <a href="#recharge">Recharge</a>. Il n'en reste que l'adaptateur secteur, qui alimente la nouvelle base.</p>
   <p>Les prix sont des ordres de grandeur pour la Suisse, non vérifiés pièce par pièce sauf mention : à comparer avant de commander.</p>
   <h3>Le robot de base</h3>
   <div class="scroll">
@@ -264,21 +264,22 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <tr><td>Protection</td><td>Porte-fusible en ligne et fusible plat 5 A</td><td>Protège le câblage</td><td>Rayon automobile</td><td>5 CHF</td><td>Commandé</td></tr>
         <tr><td>Câble</td><td>USB-A vers USB-C, 30 cm, 3 A</td><td>Convertisseur vers Pi</td><td>Partout</td><td>5 à 10 CHF</td><td>Commandé</td></tr>
         <tr><td>Fixations</td><td>Sangles auto-agrippantes, entretoises et vis M2,5 et M3</td><td>Tenue de la batterie et des cartes</td><td>Quincaillerie</td><td>10 CHF</td><td>Commandées</td></tr>
-        <tr><td>Batterie</td><td>Dyson RB01, 14,8 V, 5300 mAh, 78 Wh, avec sa prise à quatre lames</td><td>Énergie des moteurs et du Pi</td><td>Récupération. Sinon : batterie Li-ion 4S protégée, 14,8 V, avec son chargeur</td><td>0, ou 50 à 90 CHF</td><td>Récupérée, à valider</td></tr>
-        <tr><td>Base de recharge</td><td>Base Dyson, adaptateur 17,8 V / 3 A, barrette de contacts</td><td>Recharge du robot posé</td><td>Récupération</td><td>0 CHF</td><td>Récupérée, à valider</td></tr>
+        <tr><td>Batterie</td><td>Eremit 12 V 4 Ah LiFePO4 (12,8 V, environ 50 Wh) avec protection intégrée et connecteur XT-60 ; 80 × 74 × 38 mm, 12 A en continu, charge à 2 A conseillés, 4 A au plus</td><td>Énergie des moteurs et du Pi</td><td><a href="https://www.accuswiss.ch/product_info.php?info=p25082_EREMIT-12V-4Ah-F2x4-LiFePo4-Akku-mit-BMS-XT-60-Stecker.html">accuswiss.ch</a>, <a href="https://www.akku-king.ch/akkus/lifepo4-akkus/12v-lifepo4/12v-4ah-lifepo4/13191/eremit-12v-4ah-f2x4-lifepo4-akku-mit-bms-ohne-stecker">akku-king.ch</a></td><td>60 à 75 CHF</td><td>Choisie</td></tr>
+        <tr><td>Connecteurs</td><td>Deux prises XT-60 femelles à souder</td><td>Brancher la batterie côté robot sans souder sur ses fils</td><td>Boutiques de modélisme</td><td>3 à 6 CHF</td><td>À acheter</td></tr>
+        <tr><td>Base de recharge</td><td>Base imprimée à deux plages de contact, alimentée par l'adaptateur secteur du Dyson (17,85 V / 3 A mesurés)</td><td>Recharge du robot posé</td><td>À imprimer ; adaptateur de récupération, sinon alimentation 15 à 19 V / 2 A ou plus</td><td>0 à 20 CHF</td><td>À concevoir</td></tr>
       </tbody>
     </table>
   </div>
   <h3>La recharge sur la base</h3>
-  <p>Ces deux pièces s'ajoutent tant qu'une mesure n'a pas montré que la batterie arrête seule sa charge : voir <a href="#recharge">Recharge</a>.</p>
+  <p>La batterie se charge dans le robot, par deux contacts : voir <a href="#recharge">Recharge</a>.</p>
   <div class="scroll">
     <table>
       <thead><tr><th>Pièce</th><th>Modèle</th><th>Rôle</th><th>Où la trouver</th><th>Prix indicatif</th><th>État</th></tr></thead>
       <tbody>
-        <tr><td>Carte de charge</td><td>Module de charge Li-ion 4S, 16,8 V, 1 à 2 A, à courant puis tension constants</td><td>Arrête la charge à 16,8 V</td><td>Boutiques d'électronique</td><td>8 à 20 CHF</td><td>À acheter</td></tr>
+        <tr><td>Module de charge</td><td>Abaisseur à courant et tension réglables (type XL4015, 5 A), réglé à 14,4 V et 2 A</td><td>Limite le courant et plafonne la tension de charge ; sert aussi à charger sur table</td><td>Boutiques d'électronique</td><td>5 à 15 CHF</td><td>À acheter</td></tr>
         <tr><td>Diode</td><td>Diode Schottky 5 A ou plus, 40 V, ou module « diode idéale »</td><td>Rend les contacts inactifs hors de la base</td><td>Boutiques d'électronique</td><td>2 à 8 CHF</td><td>À acheter</td></tr>
         <tr><td>Mesure de tension</td><td>Module INA219 (I2C)</td><td>Détecte le contact avec la base et mesure le niveau de la batterie</td><td>Boutiques d'électronique</td><td>3 à 10 CHF</td><td>À acheter</td></tr>
-        <tr><td>Ressorts de contact</td><td>Deux petits ressorts de compression, ou contacts à ressort (« pogo ») de forte section</td><td>Plaquent les contacts sur les lames de la base</td><td>Boutiques d'électronique, quincaillerie</td><td>3 à 10 CHF</td><td>À choisir avec la base sous les yeux</td></tr>
+        <tr><td>Ressorts de contact</td><td>Deux petits ressorts de compression, ou contacts à ressort (« pogo ») de forte section</td><td>Plaquent les contacts sur les plages de la base</td><td>Boutiques d'électronique, quincaillerie</td><td>3 à 10 CHF</td><td>À choisir en dessinant la base</td></tr>
       </tbody>
     </table>
   </div>
@@ -326,12 +327,10 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       </tbody>
     </table>
   </div>
-  <p>Hors imprimante et hors étape 2, et en comptant la batterie et la base comme récupérées, l'ensemble revient à environ 300 à 500 CHF, filament compris, dont une bonne moitié pour le Pi et le châssis.</p>
+  <p>Hors imprimante et hors étape 2, et l'ensemble revient à environ 300 à 500 CHF, filament compris, dont une bonne moitié pour le Pi et le châssis.</p>
   <p>Outils : tournevis, fer à souder, multimètre. Le multimètre n'est pas facultatif : chaque tension et chaque polarité se vérifient avant de brancher le Pi ou la batterie.</p>
   <div class="gallery">
-    <figure><img src="{{IMG:batterie}}" alt="Batterie Dyson RB01, étiquette indiquant 14,8 V, 5300 mAh, 78,44 Wh"><figcaption>La batterie récupérée : 12 cellules, 78 Wh à l'état neuf.</figcaption></figure>
-    <figure><img src="{{IMG:prise-batterie}}" alt="Petite carte verte portant quatre lames métalliques marquées J1 à J4, tenue devant le logement vide de la batterie"><figcaption>Sa prise d'origine : quatre lames, J1 à J4, sur une petite carte que l'on réutilise telle quelle.</figcaption></figure>
-    <figure><img src="{{IMG:contacts-recharge}}" alt="Barrette à deux contacts ronds avec un fil rouge et un fil noir, posée sur une table"><figcaption>La barrette de contacts qui touche les lames de la base de recharge.</figcaption></figure>
+    <figure><img src="{{IMG:contacts-recharge}}" alt="Barrette à deux contacts ronds avec un fil rouge et un fil noir, posée sur une table"><figcaption>La barrette de contacts récupérée sur le Dyson, réutilisable sous le robot.</figcaption></figure>
   </div>
 </section>
 
@@ -352,7 +351,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <svg viewBox="0 0 870 450" role="img" aria-label="Schéma de câblage : la batterie alimente la carte L298N et le convertisseur 5 volts à travers un fusible de 5 ampères. Le convertisseur alimente le Pi en USB. Quatre broches du Pi commandent le L298N, qui alimente les deux moteurs.">
         <rect class="bx" x="20" y="55" width="130" height="100" rx="12"/>
         <text class="t-b" x="85" y="100" text-anchor="middle">Batterie</text>
-        <text class="t-s" x="85" y="118" text-anchor="middle">14,8 V</text>
+        <text class="t-s" x="85" y="118" text-anchor="middle">12,8 V</text>
         <text class="t-plus" x="142" y="80" text-anchor="end">+</text>
         <text class="t" x="142" y="134" text-anchor="end">−</text>
 
@@ -376,7 +375,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 
         <rect class="bx" x="330" y="250" width="140" height="70" rx="12"/>
         <text class="t-b" x="400" y="280" text-anchor="middle">Convertisseur</text>
-        <text class="t-s" x="400" y="298" text-anchor="middle">16 V vers 5 V</text>
+        <text class="t-s" x="400" y="298" text-anchor="middle">12 V vers 5 V</text>
 
         <rect class="bx" x="520" y="300" width="150" height="130" rx="12"/>
         <text class="t-b" x="595" y="378" text-anchor="middle">Raspberry Pi 4</text>
@@ -440,9 +439,9 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 
   <h3>Trois points à ne pas rater</h3>
   <ul>
-    <li><strong>Retirer le cavalier du régulateur 5 V du L298N</strong>, souvent marqué « 5V EN ». Au-dessus de 12 V ce régulateur surchauffe. Sans lui, la carte reçoit son 5 V du Pi par le bornier +5V.</li>
+    <li><strong>Retirer le cavalier du régulateur 5 V du L298N</strong>, souvent marqué « 5V EN ». La batterie pleine dépasse 12 V, ce que ce régulateur supporte mal. Sans lui, la carte reçoit son 5 V du Pi par le bornier +5V.</li>
     <li><strong>Mesurer la sortie du convertisseur avant d'y brancher le Pi.</strong> Elle doit être entre 5,0 et 5,2 V.</li>
-    <li><strong>Ne pas dépasser 85 % de puissance</strong> dans le réglage du logiciel. Les moteurs sont prévus pour 12 V et la batterie en fournit 16 : la limite d'origine, à 70 %, ramène la tension moyenne autour de 10 V.</li>
+    <li><strong>Puissance des moteurs</strong> : avec la batterie de 12,8 V, les moteurs de 12 V peuvent recevoir toute la tension. La limite d'origine du logiciel, à 70 %, reste une bonne valeur de départ ; elle pourra monter après les premiers essais.</li>
   </ul>
 </section>
 
@@ -476,7 +475,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 
   <h3>Points encore ouverts</h3>
   <ul>
-    <li><strong>Contacts de recharge à reprendre</strong> : sur le concept ils sont mal orientés et trop hauts. Ils doivent se trouver au niveau du sol, là où la base du Dyson présente ses lames. À redessiner avec la base sous les yeux.</li>
+    <li><strong>Contacts de recharge à reprendre</strong> : sur le concept ils sont mal orientés et trop hauts. Ils seront redessinés avec la nouvelle base, à nos cotes.</li>
     <li><strong>Caméra</strong> : fixe, elle ne voit ni le sol juste devant le nez ni les contacts de recharge. La fixation de sa carte derrière la fenêtre n'est pas encore dessinée.</li>
     <li><strong>Ventilateur</strong> : le flanc n'accepte qu'un modèle de 30 mm, qui brasse moins d'air que celui de 40 mm prévu avant. Le refroidissement n'est pas calculé.</li>
     <li><strong>Stabilité</strong> : avec le lidar au sommet, le centre de gravité est estimé vers 73 mm de haut, soit un basculement latéral vers 50° d'inclinaison. C'est un calcul sur des masses supposées, pas un essai.</li>
@@ -496,8 +495,8 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <tr><td>Place sous la plaque</td><td>Contacts de recharge, capteurs de vide</td><td><strong>Mesuré sur photo</strong> : les moteurs pendent sous la plaque et laissent environ 20 mm jusqu'au sol</td></tr>
         <tr><td>Largeur et longueur hors tout, hauteur des chenilles</td><td>Gabarit extérieur de la coque, garde-boue</td><td>Estimé sur photo, à confirmer à la règle : environ 200 mm de large, 160 mm de long, chenilles de 60 mm de haut</td></tr>
         <tr><td>Position et diamètre des trous du plateau</td><td>Fixation du bac</td><td>À relever</td></tr>
-        <tr><td>Longueur, largeur et hauteur de la batterie</td><td>Logement et trappe</td><td>110 × 80 × 70 mm</td></tr>
-        <tr><td>Hauteur des lames de la base de recharge par rapport au sol</td><td>Position des contacts</td><td>34 mm</td></tr>
+        <tr><td>Longueur, largeur et hauteur de la batterie</td><td>Logement et trappe</td><td><strong>Donnée du fabricant</strong> : 80 × 74 × 38 mm (supposé avant : 110 × 80 × 70 mm)</td></tr>
+        <tr><td>Hauteur des plages de la base de recharge</td><td>Position des contacts</td><td>À fixer en dessinant la base (34 mm sur le concept)</td></tr>
         <tr><td>Dimensions de la caméra et longueur de sa nappe</td><td>Boîtier de la caméra sur le capot</td><td>25 × 24 mm</td></tr>
         <tr><td>Dimensions et perçages du lidar</td><td>Socle au sommet</td><td>56 × 56 × 41 mm (RPLIDAR C1)</td></tr>
         <tr><td>Dimensions des capteurs de vide et de proximité</td><td>Logements et fenêtres</td><td>À relever</td></tr>
@@ -676,9 +675,9 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
     <li>Premier essai toujours chenilles dans le vide.</li>
     <li>Rien n'arrête encore les moteurs si une chenille se coince, et rien ne détecte un escalier : des capteurs de vide et de proximité sont prévus dans le carénage, pas encore câblés ni programmés.</li>
   </ul>
-  <h3>La batterie au lithium</h3>
+  <h3>La batterie</h3>
   <ul>
-    <li>Ne jamais l'ouvrir ni souder dessus : on s'y connecte par sa prise.</li>
+    <li>Lithium fer phosphate : la chimie au lithium la moins sujette à l'emballement. Ne jamais l'ouvrir ni souder sur ses fils : on s'y connecte par sa prise XT-60.</li>
     <li>Un fusible sur le fil plus, au plus près de la batterie.</li>
     <li>Vérifier la polarité au multimètre avant chaque nouveau branchement.</li>
     <li>Premiers essais de charge sous surveillance, sur une surface qui ne brûle pas. On arrête si elle chauffe ou gonfle.</li>
@@ -702,15 +701,22 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
 
 <section id="recharge">
   <h2>Recharge <span class="chip todo">À valider</span></h2>
-  <p>L'idée est de réutiliser la base du Dyson : le robot vient s'y poser, deux contacts sous le châssis touchent les lames de la base, et la batterie se recharge.</p>
-  <p>Ce que le démontage a montré : dans le robot d'origine, le fil venant de la base arrivait directement sur deux des quatre lames de la batterie, sans passer par la carte mère. Cela ne suffit pas à conclure que la batterie gère elle-même sa charge.</p>
-  <div class="note"><strong>Risque de surcharge.</strong> 17,8 V sur une batterie de quatre cellules en série, c'est 4,45 V par cellule, pour une limite à 4,20 V. La protection interne de la batterie est une coupure de dernier recours, pas un chargeur. Tant qu'une mesure n'a pas montré que la charge s'arrête d'elle-même à 16,8 V, prévoir une carte de charge pour quatre cellules (16,8 V, 1 à 2 A) entre les contacts et la batterie.</div>
+  <p>Le robot se recharge seul en se posant sur une base : deux contacts sous son avant touchent deux plages de la base. Le montage n'a besoin d'aucun logiciel pour charger.</p>
   <ul>
-    <li><strong>Diode en série</strong> sur les contacts, pour qu'ils ne soient pas sous tension hors de la base : sans elle, un objet métallique ou un sol mouillé peut mettre la batterie en court-circuit.</li>
-    <li><strong>Fusible</strong> à quelques centimètres de la batterie, avant toute dérivation, fil de charge compris.</li>
-    <li><strong>Base posée sur un sol dur</strong> qui ne brûle pas, loin des rideaux et des canapés, avec un détecteur de fumée dans la pièce.</li>
+    <li><strong>Sur la base</strong> : une pièce imprimée à deux plages de contact, reliées à l'adaptateur secteur du Dyson (17,85 V, 3 A), avec un fusible.</li>
+    <li><strong>Dans le robot</strong> : les contacts, une diode, puis un module abaisseur réglé à 14,4 V et 2 A, relié à la batterie. Le fabricant de la batterie indique qu'elle accepte tout chargeur de 14 à 30 V, avec 2 A conseillés et 4 A au plus ; sa protection intégrée équilibre les cellules et coupe en cas de surcharge.</li>
+    <li><strong>Robot allumé ou éteint</strong>, la charge se déroule de la même façon : le module maintient sa tension, la batterie prend ce qu'il lui faut.</li>
   </ul>
-  <div class="note"><strong>Pas encore confirmé.</strong> Sortie du robot, la batterie a coupé sa sortie, et il reste à vérifier qu'une remise en charge sur la base la réveille. Cette section sera complétée après l'essai. Avec une autre batterie, utiliser le chargeur prévu pour elle.</div>
+  <div class="note"><strong>Plages sous tension.</strong> Les plages de la base sont alimentées en permanence. Elles doivent être en retrait, sous un rebord, hors de portée d'un doigt ou d'un objet posé au sol. Plus tard, un interrupteur magnétique dans la base et un aimant sous le robot pourront ne les alimenter qu'en présence du robot.</div>
+  <ul>
+    <li><strong>Diode en série</strong> sur les contacts du robot, pour qu'ils ne soient pas sous tension hors de la base.</li>
+    <li><strong>Fusible</strong> à quelques centimètres de la batterie, avant toute dérivation, fil de charge compris.</li>
+    <li><strong>Régler le module avant de brancher la batterie</strong> : tension à vide à 14,4 V au multimètre, puis courant à 2 A.</li>
+    <li><strong>Base posée sur un sol dur</strong>, loin des rideaux et des canapés, avec un détecteur de fumée dans la pièce.</li>
+  </ul>
+  <p><strong>Pas encore essayé.</strong> Rien de ce montage n'est construit : la batterie est choisie, la base reste à dessiner.</p>
+  <h3>Pourquoi pas la batterie et la base du Dyson</h3>
+  <p>Sortie du robot, la batterie du Dyson a coupé sa sortie. Sa base ne met pas ses lames sous tension : elle envoie de brèves impulsions d'environ 0,5 V pour détecter le robot et attend une réponse, qui venait de la carte mère. L'adaptateur, lui, fournit bien 17,85 V. Plutôt que de chercher ce dialogue sans documentation, le projet passe à une batterie du commerce et à sa propre base.</p>
   <h3>S'aligner sur la base</h3>
   <p>Le principe retenu combine la visée à la caméra et une confirmation électrique :</p>
   <ol>
@@ -761,7 +767,7 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
   <h3>Ce que la carte rendra possible</h3>
   <ul>
     <li><strong>Mode sentinelle</strong> : le robot se gare face à une porte, se met en veille, et envoie une notification s'il détecte un mouvement.</li>
-    <li><strong>Retour automatique à la base</strong>, en visant les damiers noir et blanc de la base Dyson.</li>
+    <li><strong>Retour automatique à la base</strong>, en visant un repère imprimé sur la base.</li>
     <li><strong>Mesures</strong> : niveau de batterie, température de la pièce.</li>
     <li><strong>Installation en un clic</strong> : une image de carte microSD prête à l'emploi.</li>
   </ul>

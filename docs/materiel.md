@@ -5,9 +5,9 @@ dans le guide (`docs/guide.html`, section « Matériel »). Cette page suit l'é
 du prototype et son câblage.
 
 Le robot roule sur un châssis à chenilles du commerce et tire toute son
-énergie d'une seule batterie. La batterie et la base de recharge proviennent
-d'un aspirateur robot Dyson 360 Eye hors d'usage ; ses chenilles n'ont pas pu
-être réutilisées (voir plus bas).
+énergie d'une seule batterie LiFePO4 de 12,8 V, rechargée sur une base à
+contacts. Le projet est parti d'un aspirateur robot Dyson 360 Eye hors
+d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 
 ## Composants
 
@@ -21,13 +21,8 @@ d'un aspirateur robot Dyson 360 Eye hors d'usage ; ses chenilles n'ont pas pu
 | Alimentation du Pi | Convertisseur abaisseur 5 V / 5 A à sortie USB (type XY-3606), entrée 20 V ou plus | Fournit le 5 V depuis la batterie | Commandé |
 | Protection | Porte-fusible en ligne et fusible plat 5 A | Protège le câblage en sortie de batterie | Commandé |
 | Câble | USB-A vers USB-C, 30 cm | Relie le convertisseur au Pi | Commandé |
-| Batterie | Dyson RB01, 14,8 V, 5300 mAh, 78 Wh (12 cellules 18650) | Énergie des moteurs et du Pi | Récupérée, **à valider** |
-| Prise batterie | Petite carte à quatre lames (J1 à J4) du Dyson | Connexion à la batterie | Récupérée |
-| Recharge | Base Dyson, adaptateur 17,8 V / 3 A, barrette de contacts | Recharge du robot posé sur sa base | Récupérée, **à valider** |
-| Carte de charge | Module Li-ion 4S, 16,8 V, 1 à 2 A | Arrête la charge à 16,8 V | À acheter |
-| Diode | Schottky 5 A, 40 V | Contacts inactifs hors de la base | À acheter |
-| Ventilateur | 40 × 40 × 10 mm, 5 V, avec transistor de commande | Refroidit l'électronique dans le carénage | À acheter |
-| Servomoteur | SG90 | En réserve : la caméra est fixe pour l'instant | Disponible |
+| Batterie | Eremit 12 V 4 Ah LiFePO4 (12,8 V, ~50 Wh), protection intégrée, XT-60 ; 80 × 74 × 38 mm, 12 A continus, charge 2 A conseillés (4 A max) | Énergie des moteurs et du Pi | Choisie, à commander |
+| Recharge | Base imprimée à deux plages, adaptateur secteur du Dyson (17,85 V / 3 A mesurés) ; à bord : diode et module abaisseur réglé à 14,4 V / 2 A | Recharge du robot posé sur sa base | À concevoir |
 | Capteurs | Quatre de vide, deux de proximité | Marches et obstacles | À vérifier sur le Dyson, sinon à acheter |
 | Carénage | Coque imprimée en PETG ignifugé V-0, avec caméra fixe intégrée et socle de lidar au sommet | Habillage et protection | Concept, cotes à valider |
 | Lidar et centrale inertielle | Type RPLIDAR C1 ou LD19, MPU-6050 | Cartographie | Étape 2 |
@@ -38,26 +33,14 @@ module relais et un kit de capteurs (température pour la V2).
 
 ## Points encore ouverts
 
-- **La batterie a coupé sa sortie.** Elle délivrait 16,1 V à sa sortie du
-  robot, puis plus rien sur aucune paire de broches : son électronique
-  interne s'est mise en veille ou en sécurité. Reste à vérifier qu'une
-  remise en charge sur la base la réveille. Sinon, il faudra une batterie de
-  remplacement et son chargeur.
-- **Rôle des quatre broches.** Dans le robot, J1 portait un fil rouge, J2 un
-  fil violet (signal), J3 un fil noir réservé au moteur d'aspiration, J4 un
-  fil noir et un jaune. Le fil de la base de recharge arrivait directement
-  sur J1 et J4. Cela ne prouve pas que la batterie gère elle-même sa
-  charge : 17,8 V sur quatre cellules en série, c'est 4,45 V par cellule
-  pour une limite à 4,20 V. Tant qu'une mesure n'a pas montré que la charge
-  s'arrête à 16,8 V, prévoir une carte de charge 4S (16,8 V, 1 à 2 A) et
-  une diode en série sur les contacts.
-- **Tenue de la batterie sur le châssis.** Son logement est moulé dans le
-  corps du Dyson : il faut le découper, ou la maintenir par des sangles.
+- **Base de recharge à dessiner** : plages de contact en retrait, fusible,
+  repère de visée. Les plages sont sous tension en permanence tant qu'un
+  interrupteur magnétique n'est pas ajouté.
+- **Logement de la batterie** à redessiner pour le pack de 80 × 74 × 38 mm.
 - **Liste de courses complète**, avec les pièces du carénage, de la recharge
   et l'imprimante : voir la section « Matériel » du guide (`docs/guide.html`).
-- **Contacts de recharge** : ils doivent se trouver au niveau du sol, face
-  aux lames de la base. Le concept de carénage les place trop haut et mal
-  orientés : à redessiner avec la base sous les yeux.
+- **Contacts de recharge** : à redessiner avec la nouvelle base, montés sur
+  ressort.
 - **Imprimante 3D** : Bambu Lab P2S Combo commandée (volume de 256 mm de
   côté). Les grandes pièces de la coque y tiennent en un seul morceau.
 
@@ -67,12 +50,17 @@ module relais et un kit de capteurs (température pour la V2).
   Dyson ne sont reliés que par une nappe à contacts fins, sans brochage
   connu, signe d'une électronique intégrée que le L298N ne sait pas piloter.
   Le Black Gladiator a des moteurs classiques à deux fils.
-- **Une seule batterie** : 78 Wh à l'état neuf, soit plusieurs heures pour
-  un Pi 4 et deux petits moteurs, et une seule chose à recharger.
-- **Moteurs 12 V sur une batterie de 16 V** : le L298N perd environ 2 V, et
-  le logiciel limite la puissance à 70 % (`BUDDYGUARD_MAX_SPEED`), ce qui
-  ramène la tension moyenne des moteurs autour de 10 V. Ne pas dépasser
-  0.85.
+- **Batterie du commerce plutôt que celle du Dyson** : sortie du robot, la
+  batterie RB01 a coupé sa sortie, et la base ne met ses lames sous tension
+  qu'après un dialogue avec la carte mère (elle envoie des impulsions
+  d'environ 0,5 V et attend une réponse). L'adaptateur, lui, fournit
+  17,85 V en permanence : on le garde pour alimenter notre base.
+- **LiFePO4** : la chimie au lithium la moins sujette à l'emballement, pour
+  un robot qui se recharge seul. Le pack accepte tout chargeur de 14 à 30 V
+  d'après son fabricant ; le module à bord limite le courant à 2 A.
+- **Moteurs 12 V sur une batterie de 12,8 V** : plus besoin de les brider.
+  La limite logicielle de 70 % (`BUDDYGUARD_MAX_SPEED`) reste la valeur de
+  départ.
 - **Pi 4** : la nappe de la caméra s'y branche directement et il encode la
   vidéo en H.264 matériellement.
 
@@ -107,14 +95,14 @@ Commande :
 Points d'attention :
 
 - **Retirer le cavalier du régulateur 5 V du L298N** (souvent marqué `5V EN`,
-  près du bornier). Au-dessus de 12 V ce régulateur surchauffe ; sans le
+  près du bornier). La batterie pleine dépasse 12 V, ce que ce régulateur supporte mal ; sans le
   cavalier, la logique de la carte doit recevoir son 5 V par le bornier
   `+5V`, d'où la liaison vers le Pi.
 - Le fusible se place au plus près de la batterie, sur le fil du plus.
 - Régler et mesurer la sortie du convertisseur (5,0 à 5,2 V) avant d'y
   brancher le Pi.
 - La masse (`GND`) doit être commune entre le Pi, le L298N et la batterie.
-- Ne pas souder sur la batterie ni l'ouvrir : on s'y connecte par sa prise.
+- Ne pas souder sur les fils de la batterie ni l'ouvrir : on s'y connecte par sa prise XT-60.
 - Premier essai robot surélevé, chenilles dans le vide.
 - Si un côté tourne à l'envers, inverser ses deux fils sur le bornier (ou
   échanger les deux numéros de broche dans la configuration).
