@@ -22,6 +22,7 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Protection | Porte-fusible en ligne et fusible plat 5 A | Protège le câblage en sortie de batterie | Commandé |
 | Câble | USB-A vers USB-C, 30 cm | Relie le convertisseur au Pi | Commandé |
 | Batterie | Eremit 12 V 4 Ah LiFePO4 (12,8 V, ~50 Wh), protection intégrée, XT-60 ; 80 × 74 × 38 mm, 12 A continus, charge 2 A conseillés (4 A max) | Énergie des moteurs et du Pi | Choisie, à commander |
+| Chargeur | Chargeur secteur LiFePO4 12 V, 14,4–14,6 V, 2 A (4 A max) | Charge sur table, hors du robot | À acheter |
 | Recharge | Base imprimée à deux plages, adaptateur secteur du Dyson (17,85 V / 3 A mesurés) ; à bord : diode et module abaisseur réglé à 14,4 V / 2 A | Recharge du robot posé sur sa base | À concevoir |
 | Capteurs | Quatre de vide, deux de proximité | Marches et obstacles | À vérifier sur le Dyson, sinon à acheter |
 | Carénage | Coque imprimée en PETG ignifugé V-0, avec caméra fixe intégrée et socle de lidar au sommet | Habillage et protection | Concept, cotes à valider |
