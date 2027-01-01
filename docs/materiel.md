@@ -23,16 +23,16 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Câble | USB-A vers USB-C, 30 cm | Relie le convertisseur au Pi | Commandé |
 | Batterie | Eremit 12 V 4 Ah LiFePO4 (12,8 V, ~50 Wh), protection intégrée, prise Power Pole (akku-king.ch) ; 80 × 74 × 38 mm, 12 A continus, charge 2 A conseillés (4 A max) | Énergie des moteurs et du Pi | Commandée |
 | Chargeur | Chargeur secteur LiFePO4 12 V, 14,4–14,6 V, 2 A (4 A max) | Charge sur table, hors du robot | Commandé |
-| Recharge | Base imprimée à deux plages, adaptateur secteur du Dyson (17,85 V / 3 A mesurés) ; à bord : diode et module abaisseur réglé à 14,4 V / 2 A | Recharge du robot posé sur sa base | À concevoir |
+| Recharge | Base imprimée à deux plages sur ressort, languette entre les chenilles, panneau à repère, logement d'interrupteur magnétique ; adaptateur secteur du Dyson (17,85 V / 3 A mesurés) ; à bord : diode et module abaisseur réglé à 14,4 V / 2 A | Recharge du robot posé sur sa base | Dessinée en 3D ; partie électrique à concevoir |
 | Recharge à bord | Module abaisseur XL4015 à limitation de courant, diode Schottky 1N5822 | Charge la batterie depuis les contacts | Commandé |
 | Jauge de batterie | Module INA219 (I2C), sur le fil plus de la batterie | Niveau de la batterie, détection de la charge | Commandé ; logiciel écrit, pas encore essayé sur le robot |
 | Barre de niveau de batterie | Barrette de 8 LED adressables WS2812 RGB (Purecrea Neopixel Stick, 54 × 10 × 3,5 mm), 5 V, données sur la broche 19 (GPIO10) | Affiche le niveau de la batterie à l'arrière de la coque | Commandée ; logiciel à écrire |
 | Capteurs de vide | Quatre TCRT5000 | Marches | Commandés |
-| Capteurs de proximité | Deux, modèle à préciser | Obstacles | Déjà là |
-| Ventilateur | 5 V, 30 × 30 × 7 mm, commandé par un transistor | Refroidit la baie du Pi | Commandé |
+| Capteur de proximité | Ultrasons HC-SR04, à l'avant de la coque | Obstacles | Déjà là |
+| Ventilateur | 5 V, 30 × 30 × 7 mm, commandé par un transistor ; deux emplacements à l'arrière de la coque | Extrait l'air chaud par l'arrière | Un commandé |
 | Câblage | Fil silicone 18 AWG, bornes à levier Wago 221, connecteurs groupés au pas de 2,54 mm, gaine thermorétractable, colliers | Câblage propre dans la coque | Commandé |
 | Prises de batterie | Anderson Power Pole, côté robot | Relie la batterie au robot | À acheter, selon le contenu du colis de la batterie |
-| Carénage | Coque imprimée en PETG, avec caméra fixe intégrée et socle de lidar au sommet | Habillage et protection | En cours de reprise aux cotes mesurées |
+| Carénage | Coque imprimée en PETG, large et basse au-dessus des chenilles, sur quatre entretoises de 12 mm ; batterie et cartes à l'intérieur, capot amovible par quatre vis, lidar au centre du toit ; 180 × 176 × 160 mm avec lidar | Habillage et support de l'électronique | Concept V1 dessiné, pas prêt à imprimer |
 | Lidar et centrale inertielle | Type RPLIDAR C1 ou LD19, MPU-6050 | Cartographie | Étape 2 |
 
 Également disponibles pour la suite : un capteur à ultrasons HC-SR04
@@ -57,17 +57,18 @@ Relevées à la règle, robot posé sur ses chenilles.
 
 ## Points encore ouverts
 
-- **Base de recharge à dessiner** : plages de contact en retrait, fusible,
-  repère de visée. Les plages sont sous tension en permanence tant qu'un
-  interrupteur magnétique n'est pas ajouté.
-- **Carénage** : en cours de reprise aux cotes mesurées, avec le logement
-  de la batterie de 80 × 74 × 38 mm et des chemins de câbles.
+- **Base de recharge** : dessinée en 3D. Restent le circuit de
+  l'interrupteur magnétique (il doit commander un transistor ou un relais),
+  le porte-fusible et un moyen d'empêcher la base de glisser.
+- **Carénage** : concept V1 dessiné. Restent à mesurer la carte moteur, les
+  entretoises et la position des moteurs ; jeux serrés à reprendre ; pas de
+  poignées ; revue de sécurité à refaire.
+- **Capteurs d'ambiance** (température, humidité) : prévus plus tard, dans
+  une cage sous la plaque ; logiciel à écrire.
 - **Filament** : du PETG ordinaire est commandé avec l'imprimante. Une
   version en PETG ignifugé (V-0) reste à envisager pour la coque définitive.
 - **Liste de courses complète**, avec les pièces du carénage, de la recharge
   et l'imprimante : voir la section « Matériel » du guide (`docs/guide.html`).
-- **Contacts de recharge** : à redessiner avec la nouvelle base, montés sur
-  ressort.
 - **Imprimante 3D** : Bambu Lab P2S Combo commandée (volume de 256 mm de
   côté). Les grandes pièces de la coque y tiennent en un seul morceau.
 
@@ -95,7 +96,7 @@ Relevées à la règle, robot posé sur ses chenilles.
 
 Numéros de broches du connecteur 40 broches du Pi ; les GPIO sont en
 numérotation BCM (celle utilisée par le logiciel). Les inscriptions peuvent
-varier légèrement d'une carte L298N à l'autre.
+varier légèrement d'une carte à l'autre.
 
 La carte moteur est une DFRobot DRI0002. Elle n'a pas de bornes `IN1` à
 `IN4` : chaque moteur a une borne de sens (`M`) et une borne de vitesse (`E`).
@@ -115,7 +116,7 @@ Jauge de batterie (module INA219) :
 | Borne du module | Reliée à |
 |---|---|
 | `IN+` | Plus de la batterie, après le fusible |
-| `IN−` | Tout le reste : L298N, convertisseur, sortie du module de charge |
+| `IN−` | Tout le reste : carte moteur, convertisseur, sortie du module de charge |
 | `VCC` | 3,3 V du Pi (broche 1), jamais le 5 V |
 | `GND` | GND du Pi (broche 9) |
 | `SDA`, `SCL` | Broches 3 et 5 du Pi |

@@ -15,7 +15,7 @@ flowchart LR
         BG["buddyguard<br/>Python / aiohttp · :8080"]
         MTX["MediaMTX<br/>WebRTC · :8889"]
         CAM["Caméra"]
-        DRV["L298N"]
+        DRV["Carte moteur DRI0002"]
         M["Moteurs G / D"]
     end
 
