@@ -8,6 +8,7 @@ const $ = (id) => document.getElementById(id);
 const homeView = $("home");
 const pilotView = $("pilot");
 const statusPill = $("status");
+const batteryPill = $("battery");
 const video = $("video");
 const noVideo = $("no-video");
 const joystick = $("joystick");
@@ -126,6 +127,29 @@ $("logout").addEventListener("click", async () => {
 let robots = [];
 // id du robot -> true (en ligne), false (hors ligne), absent (vérification en cours)
 const online = new Map();
+// id du robot -> dernier état de batterie connu (absent : pas de jauge ou pas d'accès)
+const batteries = new Map();
+
+// « 62 % », « 62 % · en charge », « 8 % · à recharger »
+function batteryLabel(battery) {
+  if (battery.charging) return battery.percent >= 100 ? "100 % · chargé" : `${battery.percent} % · en charge`;
+  if (battery.low) return `${battery.percent} % · à recharger`;
+  return `${battery.percent} %`;
+}
+
+async function checkBattery(robot) {
+  try {
+    const response = await fetch(`${baseUrl(robot)}/api/battery`, {
+      headers: authHeaders(robot),
+      signal: AbortSignal.timeout(4000),
+    });
+    const battery = response.ok ? (await response.json()).battery : null;
+    if (battery) batteries.set(robot.id, battery);
+    else batteries.delete(robot.id);
+  } catch {
+    batteries.delete(robot.id);
+  }
+}
 
 async function loadRobots() {
   robots = await (await localFetch("/api/robots")).json();
@@ -144,6 +168,8 @@ async function checkRobot(robot) {
       online.set(robot.id, false);
     }
   }
+  if (online.get(robot.id)) await checkBattery(robot);
+  else batteries.delete(robot.id);
   renderHome();
 }
 
@@ -176,6 +202,8 @@ function robotCard(robot) {
   const status = document.createElement("span");
   status.className = "state";
   status.textContent = state === true ? "En ligne" : state === false ? "Hors ligne" : "Vérification…";
+  const battery = state === true && batteries.get(robot.id);
+  if (battery) status.textContent += ` · batterie ${batteryLabel(battery)}`;
   info.append(name, status);
 
   const side = document.createElement("div");
@@ -245,6 +273,7 @@ let pc = null;
 let linkUp = false;
 let videoUp = false;
 let latencyMs = null;
+let battery = null;
 
 async function startPiloting(robot) {
   stopPiloting();
@@ -274,11 +303,19 @@ function stopPiloting() {
   linkUp = false;
   videoUp = false;
   latencyMs = null;
+  battery = null;
   renderStatus();
 }
 
 function renderStatus() {
   noVideo.hidden = videoUp;
+  batteryPill.hidden = !linkUp || !battery;
+  if (linkUp && battery) {
+    batteryPill.textContent = `Batterie ${batteryLabel(battery)}`;
+    batteryPill.classList.toggle("low", battery.low);
+    const details = `${battery.volts.toFixed(1)} V, ${Math.abs(battery.amps).toFixed(1)} A`;
+    batteryPill.title = battery.minutesLeft === null ? details : `${details}, environ ${battery.minutesLeft} min restantes`;
+  }
   statusPill.classList.toggle("off", !linkUp);
   if (!linkUp) { statusPill.textContent = "Hors ligne"; return; }
   const label = videoUp ? "En direct" : "En ligne";
@@ -302,11 +339,16 @@ function connectControl(forSession) {
   socket.onopen = () => { opened = true; linkUp = true; renderStatus(); };
   socket.onmessage = (event) => {
     const msg = JSON.parse(event.data);
-    if (msg.t === "pong") { latencyMs = Math.round(performance.now() - msg.ts); renderStatus(); }
+    if (msg.t === "pong") {
+      latencyMs = Math.round(performance.now() - msg.ts);
+      battery = msg.battery || null;
+      renderStatus();
+    }
   };
   socket.onclose = () => {
     linkUp = false;
     latencyMs = null;
+    battery = null;
     renderStatus();
     setTimeout(async () => {
       if (forSession !== session) return;

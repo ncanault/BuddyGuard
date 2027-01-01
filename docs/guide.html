@@ -600,6 +600,9 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
         <tr><td class="num">BUDDYGUARD_DEADMAN_SECONDS</td><td class="num">0.5</td><td>Délai sans ordre avant l'arrêt automatique</td></tr>
         <tr><td class="num">BUDDYGUARD_DRIVER</td><td class="num">gpio</td><td><code>mock</code> simule les moteurs, pour essayer sans matériel</td></tr>
         <tr><td class="num">BUDDYGUARD_PORT</td><td class="num">8080</td><td>Port de l'interface</td></tr>
+        <tr><td class="num">BUDDYGUARD_BATTERY_CAPACITY_AH</td><td class="num">4.0</td><td>Capacité de la batterie, en ampères-heures</td></tr>
+        <tr><td class="num">BUDDYGUARD_BATTERY_SHUNT_OHMS</td><td class="num">0.01</td><td>Résistance de mesure du module de la jauge : 0.01 pour le Gravity INA219, 0.1 pour la plupart des autres cartes INA219</td></tr>
+        <tr><td class="num">BUDDYGUARD_BATTERY_INVERT</td><td class="num">0</td><td>Mettre 1 si la jauge annonce une décharge quand le robot est en charge</td></tr>
         <tr><td class="num">BUDDYGUARD_SESSION_DAYS</td><td class="num">30</td><td>Durée d'une session ouverte avec mot de passe et code</td></tr>
       </tbody>
     </table>
@@ -717,6 +720,30 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
   <p><strong>Pas encore essayé.</strong> Rien de ce montage n'est construit : la batterie est commandée, la base reste à dessiner.</p>
   <h3>Pourquoi pas la batterie et la base du Dyson</h3>
   <p>Sortie du robot, la batterie du Dyson a coupé sa sortie. Sa base ne met pas ses lames sous tension : elle envoie de brèves impulsions d'environ 0,5 V pour détecter le robot et attend une réponse, qui venait de la carte mère. L'adaptateur, lui, fournit bien 17,85 V. Plutôt que de chercher ce dialogue sans documentation, le projet passe à une batterie du commerce et à sa propre base.</p>
+  <h3>La jauge de batterie <span class="chip todo">Écrite, pas encore essayée sur le robot</span></h3>
+  <p>L'interface affiche le niveau de la batterie sur l'accueil et pendant le pilotage, avec « en charge » quand le robot est sur sa base et « à recharger » sous 20 %. Sans module de mesure branché, elle n'affiche rien et le reste fonctionne comme avant.</p>
+  <p>Le module INA219 se place sur le fil plus de la batterie, juste après le fusible :</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Borne du module</th><th>Se relie à</th></tr></thead>
+      <tbody>
+        <tr><td>IN+</td><td>Le plus de la batterie, après le fusible</td></tr>
+        <tr><td>IN−</td><td>Tout le reste : carte moteur, convertisseur 5 V et sortie du module de charge</td></tr>
+        <tr><td>VCC</td><td>Broche 1 du Pi (3,3 V)</td></tr>
+        <tr><td>GND</td><td>Broche 9 du Pi (masse)</td></tr>
+        <tr><td>SDA</td><td>Broche 3 du Pi</td></tr>
+        <tr><td>SCL</td><td>Broche 5 du Pi</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>La sortie du module de charge se branche côté IN−</strong>, pas directement sur la batterie : sinon le courant de charge ne traverse pas le module et la jauge ne voit pas la charge.</li>
+    <li><strong>VCC sur le 3,3 V, jamais sur le 5 V</strong> : les broches SDA et SCL du Pi ne supportent pas 5 V.</li>
+    <li><strong>Vérifier que le module répond</strong> : <code>sudo apt install -y i2c-tools && i2cdetect -y 1</code> doit afficher une case remplie, en général 40 ou 45.</li>
+  </ul>
+  <p><strong>Ce que vaut le pourcentage.</strong> La tension d'une batterie LiFePO4 ne bouge presque pas entre 20 et 90 % de charge. Au démarrage, le niveau est donc une estimation grossière tirée de la tension ; le programme compte ensuite le courant qui sort et qui entre, et se recale à 100 % en fin de charge. Le chiffre devient fiable après une première charge complète sur la base, et il est réestimé à chaque redémarrage du Pi. Le temps restant et les seuils sont à ajuster une fois la vraie batterie mesurée.</p>
+  <p><strong>Pas encore essayé.</strong> Le programme est vérifié par des tests automatiques et avec une batterie simulée ; il n'a encore jamais lu un vrai module.</p>
+
   <h3>S'aligner sur la base</h3>
   <p>Le principe retenu combine la visée à la caméra et une confirmation électrique :</p>
   <ol>

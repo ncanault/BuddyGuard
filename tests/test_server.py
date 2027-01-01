@@ -91,3 +91,28 @@ async def test_video_gate(client):
     assert (await client.post("/api/media-auth", json={**ask, "query": f"token={token}"})).status == 200
     publish = {**ask, "action": "publish", "query": f"token={token}"}
     assert (await client.post("/api/media-auth", json=publish)).status == 401
+
+
+async def test_battery_hidden_without_sensor(client):
+    assert (await (await client.get("/api/battery")).json()) == {"battery": None}
+    ws = await client.ws_connect("/ws")
+    await ws.send_json({"t": "ping", "ts": 1})
+    assert (await ws.receive_json())["battery"] is None
+    await ws.close()
+
+
+async def test_battery_reported_and_protected(aiohttp_client, tmp_path):
+    client = await aiohttp_client(
+        create_app(Config(driver="mock", battery="mock", data_dir=tmp_path))
+    )
+    battery = (await (await client.get("/api/battery")).json())["battery"]
+    assert battery["percent"] == 60 and battery["charging"] is False
+    ws = await client.ws_connect("/ws")
+    await ws.send_json({"t": "ping", "ts": 1})
+    assert (await ws.receive_json())["battery"]["volts"] == 13.1
+    await ws.close()
+
+    token = await protect(client)
+    assert (await client.get("/api/battery")).status == 401
+    response = await client.get("/api/battery", headers={"Authorization": f"Bearer {token}"})
+    assert response.status == 200

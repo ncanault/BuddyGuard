@@ -40,6 +40,19 @@ class Config:
     video_port: int = 8889
     video_path: str = "cam"
 
+    # Jauge de batterie (voir battery.py). "auto" : module INA219 s'il répond,
+    # sinon pas de jauge. "ina219", "mock" ou "none" pour forcer.
+    battery: str = "auto"
+    battery_capacity_ah: float = 4.0
+    # Résistance de mesure du module : 0,01 ohm sur le Gravity INA219 de
+    # DFRobot, 0,1 ohm sur la plupart des petites cartes INA219.
+    battery_shunt_ohms: float = 0.01
+    battery_bus: int = 1
+    # 0 : essaie les quatre adresses possibles d'un INA219 (0x40, 0x41, 0x44, 0x45).
+    battery_address: int = 0
+    # À activer si le module est câblé dans l'autre sens (charge lue en décharge).
+    battery_invert: bool = False
+
     # Durée d'une session ouverte avec mot de passe et code (voir auth.py).
     session_days: float = 30
 
@@ -60,5 +73,11 @@ class Config:
             deadman_seconds=float(_env("DEADMAN_SECONDS", str(d.deadman_seconds))),
             video_port=int(_env("VIDEO_PORT", str(d.video_port))),
             video_path=_env("VIDEO_PATH", d.video_path),
+            battery=_env("BATTERY", d.battery),
+            battery_capacity_ah=float(_env("BATTERY_CAPACITY_AH", str(d.battery_capacity_ah))),
+            battery_shunt_ohms=float(_env("BATTERY_SHUNT_OHMS", str(d.battery_shunt_ohms))),
+            battery_bus=int(_env("BATTERY_BUS", str(d.battery_bus))),
+            battery_address=int(_env("BATTERY_ADDRESS", str(d.battery_address)), 0),
+            battery_invert=_env("BATTERY_INVERT", "0").lower() in ("1", "true", "yes", "oui"),
             session_days=float(_env("SESSION_DAYS", str(d.session_days))),
         )

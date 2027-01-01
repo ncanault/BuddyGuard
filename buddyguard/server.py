@@ -12,6 +12,7 @@ from urllib.parse import parse_qs
 from aiohttp import WSMsgType, web
 
 from .auth import Auth, AuthError, LockedError
+from .battery import Battery, make_sensor
 from .config import Config
 from .motors import Drive, make_driver
 from .registry import Registry, RegistryError
@@ -23,10 +24,12 @@ CONFIG = web.AppKey("config", Config)
 DRIVE = web.AppKey("drive", Drive)
 REGISTRY = web.AppKey("registry", Registry)
 AUTH = web.AppKey("auth", Auth)
+# None tant qu'aucun module de mesure ne répond : l'interface n'affiche alors rien.
+BATTERY = web.AppKey("battery", Battery | None)
 
 # Appelés par l'interface d'un autre robot quand on pilote celui-ci depuis elle.
 # Aucun cookie n'est utilisé : le jeton de session voyage dans un en-tête.
-CORS_PATHS = {"/api/config", "/api/login", "/api/session", "/api/logout"}
+CORS_PATHS = {"/api/config", "/api/login", "/api/session", "/api/logout", "/api/battery"}
 CORS_HEADERS = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Headers": "Authorization, Content-Type",
@@ -105,6 +108,15 @@ async def api_logout(request: web.Request) -> web.Response:
     return web.Response(status=204)
 
 
+def _battery(app: web.Application) -> dict | None:
+    battery = app.get(BATTERY)
+    return battery.snapshot() if battery else None
+
+
+async def api_battery(request: web.Request) -> web.Response:
+    return web.json_response({"battery": _battery(request.app)})
+
+
 async def media_auth(request: web.Request) -> web.Response:
     """Interrogé par MediaMTX avant de servir la vidéo (voir deploy/mediamtx.yml)."""
     if request.remote not in LOOPBACK:
@@ -164,7 +176,9 @@ async def ws_control(request: web.Request) -> web.WebSocketResponse:
                 elif kind == "stop":
                     drive.stop()
                 elif kind == "ping":
-                    await ws.send_json({"t": "pong", "ts": data.get("ts")})
+                    await ws.send_json(
+                        {"t": "pong", "ts": data.get("ts"), "battery": _battery(request.app)}
+                    )
             except (ValueError, TypeError, KeyError, AttributeError):
                 log.debug("message ignoré : %r", msg.data)
     finally:
@@ -180,16 +194,32 @@ async def _deadman_loop(drive: Drive) -> None:
         drive.check_deadman()
 
 
+async def _battery_loop(battery: Battery) -> None:
+    while True:
+        # La lecture I2C est courte mais bloquante : hors de la boucle principale.
+        await asyncio.to_thread(battery.poll)
+        await asyncio.sleep(1)
+
+
 async def _lifecycle(app: web.Application):
     config = app[CONFIG]
     drive = Drive(make_driver(config), config.max_speed, config.deadman_seconds)
     app[DRIVE] = drive
-    task = asyncio.create_task(_deadman_loop(drive))
+    tasks = [asyncio.create_task(_deadman_loop(drive))]
+    sensor = make_sensor(config)
+    battery = Battery(sensor, config.battery_capacity_ah) if sensor else None
+    app[BATTERY] = battery
+    if battery:
+        battery.poll()
+        tasks.append(asyncio.create_task(_battery_loop(battery)))
     yield
-    task.cancel()
-    with contextlib.suppress(asyncio.CancelledError):
-        await task
+    for task in tasks:
+        task.cancel()
+        with contextlib.suppress(asyncio.CancelledError):
+            await task
     drive.close()
+    if battery:
+        battery.close()
 
 
 def create_app(config: Config) -> web.Application:
@@ -203,6 +233,7 @@ def create_app(config: Config) -> web.Application:
     app.router.add_post("/api/login", api_login)
     app.router.add_get("/api/session", api_session)
     app.router.add_post("/api/logout", api_logout)
+    app.router.add_get("/api/battery", api_battery)
     app.router.add_post("/api/media-auth", media_auth)
     app.router.add_get("/api/robots", robots_list)
     app.router.add_post("/api/robots", robots_add)

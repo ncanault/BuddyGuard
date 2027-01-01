@@ -155,6 +155,7 @@ buddyguard/
   motors.py     Mixage différentiel, pilote GPIO, simulateur, homme mort
   registry.py   Liste des autres robots (fichier JSON)
   auth.py       Mot de passe, codes TOTP, sessions, commande `auth`
+  battery.py    Jauge de batterie : lecture du module INA219, niveau estimé
   server.py     Routes HTTP et WebSocket, contrôle d'accès
   web/          Interface : index.html, app.js, style.css
 deploy/

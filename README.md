@@ -114,6 +114,11 @@ Variables d'environnement, à placer dans `deploy/buddyguard.service` :
 | `BUDDYGUARD_MAX_SPEED` | `0.7` | Bride de puissance des moteurs (0 à 1) |
 | `BUDDYGUARD_DEADMAN_SECONDS` | `0.5` | Délai sans commande avant arrêt de sécurité |
 | `BUDDYGUARD_LEFT_FORWARD_PIN` etc. | `17`, `27`, `22`, `23` | Broches BCM des moteurs |
+| `BUDDYGUARD_BATTERY` | `auto` | Jauge de batterie : `ina219`, `mock` (simulée), `none` ou `auto` (affichée si le module répond) |
+| `BUDDYGUARD_BATTERY_CAPACITY_AH` | `4.0` | Capacité de la batterie, en ampères-heures |
+| `BUDDYGUARD_BATTERY_SHUNT_OHMS` | `0.01` | Résistance de mesure du module (0,01 pour le Gravity INA219, 0,1 pour la plupart des autres) |
+| `BUDDYGUARD_BATTERY_ADDRESS` | `0` | Adresse I2C du module ; `0` essaie 0x40, 0x41, 0x44 et 0x45 |
+| `BUDDYGUARD_BATTERY_INVERT` | `0` | `1` si la charge est affichée comme une décharge (module câblé dans l'autre sens) |
 
 ## Feuille de route
 

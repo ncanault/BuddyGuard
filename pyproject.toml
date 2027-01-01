@@ -12,7 +12,7 @@ dependencies = ["aiohttp>=3.9"]
 
 [project.optional-dependencies]
 # À installer sur le Raspberry Pi uniquement (pilotage des GPIO).
-pi = ["gpiozero>=2.0", "lgpio>=0.2"]
+pi = ["gpiozero>=2.0", "lgpio>=0.2", "smbus2>=0.4"]
 dev = ["pytest>=8", "pytest-aiohttp>=1.0"]
 
 [project.scripts]

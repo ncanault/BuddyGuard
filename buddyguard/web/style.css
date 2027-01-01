@@ -197,6 +197,11 @@ html, body {
 
 /* ---------------------------------------------------------------- pilotage (paysage) */
 
+/* Jauge de batterie : pas de pastille, le texte porte l'information. */
+.pill.plain { background: var(--card); color: var(--text); }
+.pill.plain::before { content: none; }
+.pill.plain.low { background: var(--danger-soft); color: var(--danger-ink); }
+
 /* À l'horizontale, la vidéo prend tout l'écran et les commandes passent par-dessus. */
 @media (orientation: landscape) {
   #pilot { max-width: none; padding: 0; }
