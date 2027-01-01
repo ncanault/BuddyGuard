@@ -26,6 +26,7 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Recharge | Base imprimée à deux plages, adaptateur secteur du Dyson (17,85 V / 3 A mesurés) ; à bord : diode et module abaisseur réglé à 14,4 V / 2 A | Recharge du robot posé sur sa base | À concevoir |
 | Recharge à bord | Module abaisseur XL4015 à limitation de courant, diode Schottky 1N5822 | Charge la batterie depuis les contacts | Commandé |
 | Jauge de batterie | Module INA219 (I2C), sur le fil plus de la batterie | Niveau de la batterie, détection de la charge | Commandé ; logiciel écrit, pas encore essayé sur le robot |
+| Barre de niveau de batterie | Barrette de 8 LED adressables WS2812 RGB (Purecrea Neopixel Stick, 54 × 10 × 3,5 mm), 5 V, données sur la broche 19 (GPIO10) | Affiche le niveau de la batterie à l'arrière de la coque | Commandée ; logiciel à écrire |
 | Capteurs de vide | Quatre TCRT5000 | Marches | Commandés |
 | Capteurs de proximité | Deux, modèle à préciser | Obstacles | Déjà là |
 | Ventilateur | 5 V, 30 × 30 × 7 mm, commandé par un transistor | Refroidit la baie du Pi | Commandé |
