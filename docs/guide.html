@@ -689,6 +689,15 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
     <li>Même protégé, ne jamais exposer le port 8080 directement sur Internet : passer par Tailscale ou un autre réseau privé.</li>
     <li>Sur le Wi-Fi de la maison, la page est servie en HTTP : le mot de passe y circule en clair. Le code à usage unique limite ce qu'une personne à l'écoute peut en faire, mais seul un réseau chiffré comme Tailscale ferme cette porte.</li>
   </ul>
+  <h3>Le mot de passe du Raspberry Pi</h3>
+  <p>C'est celui du compte avec lequel on se connecte en SSH ; il sert aussi pour <code>sudo</code>. Il est distinct du mot de passe de l'interface, décrit dans <a href="#acces">Protéger l'accès</a>. Pour le changer, se connecter au Pi en SSH puis taper :</p>
+  <pre><code>passwd</code></pre>
+  <ul>
+    <li>Il demande l'ancien mot de passe, puis le nouveau deux fois. Rien ne s'affiche pendant la saisie, c'est normal.</li>
+    <li>Le changement vaut dès la connexion suivante ; la session en cours reste ouverte.</li>
+    <li>Si l'ancien est oublié, il n'y a pas de récupération à distance : il faut réécrire la carte microSD avec Raspberry Pi Imager, ou la modifier depuis un ordinateur.</li>
+    <li>Qui a ce mot de passe a la main sur tout le robot : en choisir un long, qui ne sert nulle part ailleurs.</li>
+  </ul>
 </section>
 
 <section id="recharge">

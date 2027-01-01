@@ -77,6 +77,19 @@ Prérequis : Raspberry Pi 3 ou plus récent (le prototype utilise un Pi 4), Rasp
 
    Le robot est alors accessible à `http://buddyguard:8080`.
 
+### Changer le mot de passe du Pi
+
+Le mot de passe du compte SSH (qui sert aussi pour `sudo`) se change depuis
+le Pi, une fois connecté :
+
+```bash
+passwd
+```
+
+Il demande l'ancien mot de passe, puis le nouveau deux fois, sans rien
+afficher pendant la saisie. Il est distinct du mot de passe de l'interface,
+qui se règle avec `python -m buddyguard auth setup`.
+
 ## Ajouter un robot
 
 Installer le nouveau robot comme le premier, en lui donnant un nom Tailscale
