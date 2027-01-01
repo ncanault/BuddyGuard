@@ -259,7 +259,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <tr><td>Ordinateur</td><td>Raspberry Pi 4 et carte microSD de 32 Go</td><td>Cerveau du robot</td><td>Revendeurs Raspberry Pi</td><td>60 à 90 CHF</td><td>Déjà là</td></tr>
         <tr><td>Caméra principale</td><td>Module caméra pour port CSI, avec sa nappe</td><td>Vidéo en direct, fixe, derrière une fenêtre du capot</td><td>Revendeurs Raspberry Pi</td><td>15 à 35 CHF</td><td>Commandée</td></tr>
         <tr><td>Châssis</td><td>DFRobot Black Gladiator (ROB0153), deux moteurs 12 V de 320 tr/min (33GB-520) sans codeur, base en aluminium</td><td>Propulsion à chenilles</td><td><a href="https://www.bastelgarage.ch/black-gladiator-gelandegangiges-kettenfahrwerk-fur-raupenroboter">Bastelgarage</a></td><td>60 à 80 CHF</td><td>Reçu, monté</td></tr>
-        <tr><td>Carte moteur</td><td>L298N</td><td>Pilote les deux moteurs</td><td>Boutiques d'électronique</td><td>5 à 10 CHF</td><td>Reçue</td></tr>
+        <tr><td>Carte moteur</td><td>DFRobot DRI0002 (L298, 2 A par moteur)</td><td>Pilote les deux moteurs</td><td>Boutiques d'électronique</td><td>5 à 10 CHF</td><td>Reçue</td></tr>
         <tr><td>Alimentation du Pi</td><td>Convertisseur abaisseur 5 V / 5 A à sortie USB, type XY-3606, entrée 20 V ou plus</td><td>Fournit le 5 V depuis la batterie</td><td>Boutiques d'électronique</td><td>5 à 12 CHF</td><td>Commandé</td></tr>
         <tr><td>Protection</td><td>Porte-fusible en ligne et fusible plat 5 A</td><td>Protège le câblage</td><td>Rayon automobile</td><td>5 CHF</td><td>Commandé</td></tr>
         <tr><td>Câble</td><td>USB-A vers USB-C, 30 cm, 3 A</td><td>Convertisseur vers Pi</td><td>Partout</td><td>5 à 10 CHF</td><td>Commandé</td></tr>
@@ -383,10 +383,10 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <text class="t-s" x="662" y="169" text-anchor="end">OUT3</text>
         <text class="t-s" x="662" y="189" text-anchor="end">OUT4</text>
         <text class="t-s" x="536" y="222" text-anchor="middle">GND</text>
-        <text class="t-s" x="562" y="222" text-anchor="middle">IN1</text>
-        <text class="t-s" x="584" y="222" text-anchor="middle">IN2</text>
-        <text class="t-s" x="606" y="222" text-anchor="middle">IN3</text>
-        <text class="t-s" x="628" y="222" text-anchor="middle">IN4</text>
+        <text class="t-s" x="562" y="222" text-anchor="middle">M1</text>
+        <text class="t-s" x="584" y="222" text-anchor="middle">E1</text>
+        <text class="t-s" x="606" y="222" text-anchor="middle">M2</text>
+        <text class="t-s" x="628" y="222" text-anchor="middle">E2</text>
         <text class="t-s" x="654" y="222" text-anchor="middle">+5V</text>
 
         <rect class="bx" x="330" y="250" width="140" height="70" rx="12"/>
@@ -436,30 +436,30 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 
   <h3>Correspondance des broches</h3>
   <figure>
-    <img src="{{IMG:broches-pi}}" alt="Les 40 broches du Raspberry Pi sur deux colonnes, numérotées de 1 à 40. Carte moteur : broche 2 (+5V), 6 (GND), 11 (IN1), 13 (IN2), 15 (IN3), 16 (IN4). Jauge de batterie : broche 1 (VCC), 3 (SDA), 5 (SCL), 9 (GND).">
+    <img src="{{IMG:broches-pi}}" alt="Les 40 broches du Raspberry Pi sur deux colonnes, numérotées de 1 à 40. Carte moteur : broche 6 (GND), 11 (M1), 13 (E1), 15 (M2), 16 (E2). Jauge de batterie : broche 1 (VCC), 3 (SDA), 5 (SCL), 9 (GND).">
     <figcaption>Carte SD en haut, prises USB en bas : le connecteur est sur le bord droit et la broche 1 en haut, côté intérieur. Le numéro de broche est une position ; le numéro GPIO est le nom utilisé par le logiciel. Pour câbler, seule la position compte.</figcaption>
   </figure>
   <div class="scroll">
     <table>
-      <thead><tr><th>L298N</th><th>Relié à</th><th>Broche du Pi</th></tr></thead>
+      <thead><tr><th>Carte moteur</th><th>Relié à</th><th>Broche du Pi</th></tr></thead>
       <tbody>
-        <tr><td class="num">IN1</td><td>GPIO 17</td><td class="num">11</td></tr>
-        <tr><td class="num">IN2</td><td>GPIO 27</td><td class="num">13</td></tr>
-        <tr><td class="num">IN3</td><td>GPIO 22</td><td class="num">15</td></tr>
-        <tr><td class="num">IN4</td><td>GPIO 23</td><td class="num">16</td></tr>
+        <tr><td class="num">M1</td><td>GPIO 17 : sens du moteur gauche</td><td class="num">11</td></tr>
+        <tr><td class="num">E1</td><td>GPIO 27 : vitesse du moteur gauche</td><td class="num">13</td></tr>
+        <tr><td class="num">M2</td><td>GPIO 22 : sens du moteur droit</td><td class="num">15</td></tr>
+        <tr><td class="num">E2</td><td>GPIO 23 : vitesse du moteur droit</td><td class="num">16</td></tr>
         <tr><td class="num">GND</td><td>Moins de la batterie et masse du Pi</td><td class="num">6</td></tr>
-        <tr><td class="num">+5V</td><td>5 V du Pi, cavalier du régulateur retiré</td><td class="num">2</td></tr>
-        <tr><td class="num">+12V</td><td>Plus de la batterie, après le fusible</td><td class="num">aucune</td></tr>
-        <tr><td class="num">ENA, ENB</td><td>Cavaliers laissés en place</td><td class="num">aucune</td></tr>
-        <tr><td class="num">OUT1, OUT2</td><td>Moteur gauche</td><td class="num">aucune</td></tr>
-        <tr><td class="num">OUT3, OUT4</td><td>Moteur droit</td><td class="num">aucune</td></tr>
+        <tr><td class="num">VS</td><td>Alimentation des moteurs : plus de la batterie, après le fusible</td><td class="num">aucune</td></tr>
+        <tr><td class="num">VD</td><td>Alimentation de la logique, 6,5 à 12 V (voir ci-dessous)</td><td class="num">aucune</td></tr>
+        <tr><td class="num">Bornier de gauche</td><td>Moteur gauche</td><td class="num">aucune</td></tr>
+        <tr><td class="num">Bornier de droite</td><td>Moteur droit</td><td class="num">aucune</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>Trois points à ne pas rater</h3>
+  <h3>Quatre points à ne pas rater</h3>
   <ul>
-    <li><strong>Retirer le cavalier du régulateur 5 V du L298N</strong>, souvent marqué « 5V EN ». La batterie pleine dépasse 12 V, ce que ce régulateur supporte mal. Sans lui, la carte reçoit son 5 V du Pi par le bornier +5V.</li>
+    <li><strong>La carte est une DFRobot DRI0002</strong> (puce L298) : elle n'a pas de bornes IN1 à IN4, mais une borne de sens (M) et une de vitesse (E) par moteur. Retirer les petits cavaliers posés sur E1, M1, E2 et M2, et brancher les fils du Pi sur la rangée marquée E et M, jamais sur la rangée marquée 5V.</li>
+    <li><strong>Cavalier VD=VS</strong> : il alimente la logique de la carte depuis l'alimentation des moteurs, et ne doit rester en place que jusqu'à 12 V. Au-delà (adaptateur de 17,85 V, batterie en charge à 14,4 V), le retirer et alimenter VD à part, entre 6,5 et 12 V.</li>
     <li><strong>Mesurer la sortie du convertisseur avant d'y brancher le Pi.</strong> Elle doit être entre 5,0 et 5,2 V.</li>
     <li><strong>Puissance des moteurs</strong> : avec la batterie de 12,8 V, les moteurs de 12 V peuvent recevoir toute la tension. La limite d'origine du logiciel, à 70 %, reste une bonne valeur de départ ; elle pourra monter après les premiers essais.</li>
   </ul>

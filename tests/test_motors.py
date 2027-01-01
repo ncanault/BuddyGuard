@@ -73,3 +73,35 @@ def test_deadman_is_reset_by_each_command():
     clock.now = 0.8
     assert drive.check_deadman() is False
     assert driver.left == 1
+
+
+def test_unknown_motor_board_is_refused():
+    from buddyguard.config import Config
+    from buddyguard.motors import make_driver
+
+    with pytest.raises(ValueError):
+        make_driver(Config(driver="auto", motor_board="autre"))
+
+
+def test_dir_pwm_board_uses_direction_and_speed_pins(monkeypatch):
+    import sys
+    import types
+
+    from buddyguard.config import Config
+    from buddyguard.motors import GpioDriver
+
+    made = []
+
+    class Phase:
+        def __init__(self, phase, enable, pwm):
+            made.append((phase, enable, pwm))
+            self.value = 0
+
+        def close(self):
+            pass
+
+    monkeypatch.setitem(sys.modules, "gpiozero", types.SimpleNamespace(Motor=None, PhaseEnableMotor=Phase))
+    driver = GpioDriver(Config(motor_board="dir_pwm"))
+    assert made == [(17, 27, True), (22, 23, True)]
+    driver.set(0.5, -0.25)
+    assert (driver._left.value, driver._right.value) == (0.5, -0.25)

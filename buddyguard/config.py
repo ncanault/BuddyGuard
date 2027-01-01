@@ -25,6 +25,13 @@ class Config:
     # "auto" : GPIO si disponible, sinon simulateur. "gpio" ou "mock" pour forcer.
     driver: str = "auto"
 
+    # Type de carte moteur :
+    # "in_in"   : deux entrées par moteur (IN1/IN2, IN3/IN4), carte L298N classique ;
+    # "dir_pwm" : une entrée de sens et une de vitesse par moteur (M1/E1, M2/E2),
+    #             carte DFRobot DRI0002. La broche « forward » va alors sur M,
+    #             la broche « backward » sur E.
+    motor_board: str = "in_in"
+
     # Broches BCM reliées au contrôleur de moteurs (voir docs/materiel.md).
     left_forward_pin: int = 17
     left_backward_pin: int = 27
@@ -65,6 +72,7 @@ class Config:
             name=_env("NAME", d.name),
             data_dir=Path(_env("DATA_DIR", str(d.data_dir))),
             driver=_env("DRIVER", d.driver),
+            motor_board=_env("MOTOR_BOARD", d.motor_board),
             left_forward_pin=int(_env("LEFT_FORWARD_PIN", str(d.left_forward_pin))),
             left_backward_pin=int(_env("LEFT_BACKWARD_PIN", str(d.left_backward_pin))),
             right_forward_pin=int(_env("RIGHT_FORWARD_PIN", str(d.right_forward_pin))),

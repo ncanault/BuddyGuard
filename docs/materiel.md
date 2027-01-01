@@ -16,7 +16,7 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Ordinateur | Raspberry Pi 4 | Cerveau du robot | Installé, logiciel en service |
 | Carte microSD | 32 Go | Système et logiciel | En place |
 | Caméra | Module pour port CSI | Vidéo | Commandée |
-| Contrôleur moteurs | L298N | Pilote les deux moteurs | Reçu |
+| Contrôleur moteurs | DFRobot DRI0002 (puce L298, 2 A par moteur), bornes E1, M1, E2, M2 | Pilote les deux moteurs | Reçu |
 | Châssis | DFRobot Black Gladiator (ROB0153) : chenilles, deux moteurs 12 V 320 tr/min (33GB-520) sans codeur, plaque de 139 × 76 × 2 mm, dessus à 52 mm du sol ; 200 × 175 mm hors tout, chenilles de 60 mm de haut | Propulsion | Reçu, monté, mesuré |
 | Alimentation du Pi | Convertisseur abaisseur 5 V / 5 A à sortie USB (type XY-3606), entrée 20 V ou plus | Fournit le 5 V depuis la batterie | Commandé |
 | Protection | Porte-fusible en ligne et fusible plat 5 A | Protège le câblage en sortie de batterie | Commandé |
@@ -96,14 +96,18 @@ Numéros de broches du connecteur 40 broches du Pi ; les GPIO sont en
 numérotation BCM (celle utilisée par le logiciel). Les inscriptions peuvent
 varier légèrement d'une carte L298N à l'autre.
 
+La carte moteur est une DFRobot DRI0002. Elle n'a pas de bornes `IN1` à
+`IN4` : chaque moteur a une borne de sens (`M`) et une borne de vitesse (`E`).
+Le service installé est réglé pour elle (`BUDDYGUARD_MOTOR_BOARD=dir_pwm`).
+
 Alimentation :
 
 | De | Vers |
 |---|---|
-| Plus de la batterie | Porte-fusible 5 A, puis bornier `+12V` (ou `VS`) du L298N **et** entrée + du convertisseur |
-| Moins de la batterie | Bornier `GND` du L298N **et** entrée − du convertisseur |
+| Plus de la batterie | Porte-fusible 5 A, puis borne `VS` de la carte moteur **et** entrée + du convertisseur |
+| Moins de la batterie | Borne `GND` de la carte moteur **et** entrée − du convertisseur |
 | Sortie USB du convertisseur | Prise USB-C du Pi |
-| Bornier `+5V` du L298N | Broche 5 V du Pi (broche 2), cavalier du régulateur retiré |
+| Borne `VD` de la carte moteur | Alimentation de la logique, 6,5 à 12 V (voir les points d'attention) |
 
 Jauge de batterie (module INA219) :
 
@@ -119,27 +123,30 @@ Le schéma de numérotation des broches est dans `docs/images/broches-pi.png`.
 
 Commande :
 
-| L298N | Relié à |
+| Carte moteur | Relié à |
 |---|---|
-| `IN1` | GPIO 17 (broche 11) |
-| `IN2` | GPIO 27 (broche 13) |
-| `IN3` | GPIO 22 (broche 15) |
-| `IN4` | GPIO 23 (broche 16) |
-| `ENA`, `ENB` | Laisser les cavaliers en place |
-| Bornier `GND` | GND du Pi (broche 6), en plus du moins de la batterie |
-| `OUT1`, `OUT2` | Moteur gauche |
-| `OUT3`, `OUT4` | Moteur droit |
+| `M1` (sens, moteur gauche) | GPIO 17 (broche 11) |
+| `E1` (vitesse, moteur gauche) | GPIO 27 (broche 13) |
+| `M2` (sens, moteur droit) | GPIO 22 (broche 15) |
+| `E2` (vitesse, moteur droit) | GPIO 23 (broche 16) |
+| Borne `GND` | GND du Pi (broche 6), en plus du moins de la batterie |
+| Bornier de gauche | Moteur gauche |
+| Bornier de droite | Moteur droit |
 
 Points d'attention :
 
-- **Retirer le cavalier du régulateur 5 V du L298N** (souvent marqué `5V EN`,
-  près du bornier). La batterie pleine dépasse 12 V, ce que ce régulateur supporte mal ; sans le
-  cavalier, la logique de la carte doit recevoir son 5 V par le bornier
-  `+5V`, d'où la liaison vers le Pi.
+- **Retirer les cavaliers posés sur `E1`, `M1`, `E2` et `M2`** et brancher
+  les fils du Pi sur la rangée marquée `E` et `M`, jamais sur la rangée
+  marquée `5V` : le Pi ne supporte que 3,3 V sur ses broches.
+- **Cavalier `VD=VS`** : en place, il alimente la logique de la carte depuis
+  l'alimentation des moteurs. Le fabricant ne l'autorise que jusqu'à 12 V.
+  Au-delà (adaptateur de 17,85 V, batterie en charge à 14,4 V), le retirer
+  et alimenter `VD` à part, entre 6,5 et 12 V. La solution à bord du robot
+  reste à choisir.
 - Le fusible se place au plus près de la batterie, sur le fil du plus.
 - Régler et mesurer la sortie du convertisseur (5,0 à 5,2 V) avant d'y
   brancher le Pi.
-- La masse (`GND`) doit être commune entre le Pi, le L298N et la batterie.
+- La masse (`GND`) doit être commune entre le Pi, la carte moteur et la batterie.
 - Ne pas souder sur les fils de la batterie ni l'ouvrir : on s'y connecte par sa prise Power Pole.
 - Premier essai robot surélevé, chenilles dans le vide.
 - Si un côté tourne à l'envers, inverser ses deux fils sur le bornier (ou

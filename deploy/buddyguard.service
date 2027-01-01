@@ -8,6 +8,8 @@ User=pi
 WorkingDirectory=/home/pi/BuddyGuard
 ExecStart=/home/pi/BuddyGuard/.venv/bin/python -m buddyguard
 Environment=BUDDYGUARD_DRIVER=gpio
+# Carte DFRobot DRI0002 (bornes E1, M1, E2, M2). Pour une carte L298N à IN1..IN4 : in_in
+Environment=BUDDYGUARD_MOTOR_BOARD=dir_pwm
 Environment="BUDDYGUARD_NAME=Rez-de-chaussée"
 Restart=always
 RestartSec=2

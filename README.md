@@ -125,6 +125,7 @@ Variables d'environnement, à placer dans `deploy/buddyguard.service` :
 | `BUDDYGUARD_DATA_DIR` | `~/.buddyguard` | Dossier de la liste des robots et de la protection d'accès |
 | `BUDDYGUARD_SESSION_DAYS` | `30` | Durée d'une session ouverte avec mot de passe et code |
 | `BUDDYGUARD_DRIVER` | `auto` | `gpio`, `mock` (simulateur) ou `auto` |
+| `BUDDYGUARD_MOTOR_BOARD` | `in_in` | Type de carte moteur : `in_in` (L298N à IN1..IN4) ou `dir_pwm` (DFRobot DRI0002 à E1, M1, E2, M2 ; c'est le réglage du service installé) |
 | `BUDDYGUARD_MAX_SPEED` | `0.7` | Bride de puissance des moteurs (0 à 1) |
 | `BUDDYGUARD_DEADMAN_SECONDS` | `0.5` | Délai sans commande avant arrêt de sécurité |
 | `BUDDYGUARD_LEFT_FORWARD_PIN` etc. | `17`, `27`, `22`, `23` | Broches BCM des moteurs |

@@ -36,13 +36,24 @@ class MockDriver:
 
 
 class GpioDriver:
-    """L298N ou DRV8833 : deux entrées PWM par côté, pilotées par gpiozero."""
+    """Carte moteur pilotée par gpiozero, selon son type (voir Config.motor_board)."""
 
     def __init__(self, config: Config) -> None:
-        from gpiozero import Motor  # import tardif : absent hors Raspberry Pi
+        # Import tardif : gpiozero est absent hors Raspberry Pi.
+        from gpiozero import Motor, PhaseEnableMotor
 
-        self._left = Motor(config.left_forward_pin, config.left_backward_pin, pwm=True)
-        self._right = Motor(config.right_forward_pin, config.right_backward_pin, pwm=True)
+        left = (config.left_forward_pin, config.left_backward_pin)
+        right = (config.right_forward_pin, config.right_backward_pin)
+        if config.motor_board == "in_in":
+            # L298N classique ou DRV8833 : deux entrées PWM par côté.
+            self._left = Motor(*left, pwm=True)
+            self._right = Motor(*right, pwm=True)
+        elif config.motor_board == "dir_pwm":
+            # DFRobot DRI0002 : M donne le sens (bas = avant), E la vitesse.
+            self._left = PhaseEnableMotor(phase=left[0], enable=left[1], pwm=True)
+            self._right = PhaseEnableMotor(phase=right[0], enable=right[1], pwm=True)
+        else:
+            raise ValueError(f"BUDDYGUARD_MOTOR_BOARD inconnu : {config.motor_board!r}")
 
     def set(self, left: float, right: float) -> None:
         self._left.value = left
@@ -58,6 +69,8 @@ def make_driver(config: Config) -> MotorDriver:
         return MockDriver()
     if config.driver not in ("auto", "gpio"):
         raise ValueError(f"BUDDYGUARD_DRIVER inconnu : {config.driver!r}")
+    if config.motor_board not in ("in_in", "dir_pwm"):
+        raise ValueError(f"BUDDYGUARD_MOTOR_BOARD inconnu : {config.motor_board!r}")
     try:
         return GpioDriver(config)
     except Exception as exc:
