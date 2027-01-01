@@ -21,7 +21,7 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Alimentation du Pi | Convertisseur abaisseur 5 V / 5 A à sortie USB (type XY-3606), entrée 20 V ou plus | Fournit le 5 V depuis la batterie | Commandé |
 | Protection | Porte-fusible en ligne et fusible plat 5 A | Protège le câblage en sortie de batterie | Commandé |
 | Câble | USB-A vers USB-C, 30 cm | Relie le convertisseur au Pi | Commandé |
-| Batterie | Eremit 12 V 4 Ah LiFePO4 (12,8 V, ~50 Wh), protection intégrée, XT-60 ; 80 × 74 × 38 mm, 12 A continus, charge 2 A conseillés (4 A max) | Énergie des moteurs et du Pi | Commandée |
+| Batterie | Eremit 12 V 4 Ah LiFePO4 (12,8 V, ~50 Wh), protection intégrée, prise Power Pole (akku-king.ch) ; 80 × 74 × 38 mm, 12 A continus, charge 2 A conseillés (4 A max) | Énergie des moteurs et du Pi | Commandée |
 | Chargeur | Chargeur secteur LiFePO4 12 V, 14,4–14,6 V, 2 A (4 A max) | Charge sur table, hors du robot | Commandé |
 | Recharge | Base imprimée à deux plages, adaptateur secteur du Dyson (17,85 V / 3 A mesurés) ; à bord : diode et module abaisseur réglé à 14,4 V / 2 A | Recharge du robot posé sur sa base | À concevoir |
 | Capteurs | Quatre de vide, deux de proximité | Marches et obstacles | À vérifier sur le Dyson, sinon à acheter |
@@ -103,7 +103,7 @@ Points d'attention :
 - Régler et mesurer la sortie du convertisseur (5,0 à 5,2 V) avant d'y
   brancher le Pi.
 - La masse (`GND`) doit être commune entre le Pi, le L298N et la batterie.
-- Ne pas souder sur les fils de la batterie ni l'ouvrir : on s'y connecte par sa prise XT-60.
+- Ne pas souder sur les fils de la batterie ni l'ouvrir : on s'y connecte par sa prise Power Pole.
 - Premier essai robot surélevé, chenilles dans le vide.
 - Si un côté tourne à l'envers, inverser ses deux fils sur le bornier (ou
   échanger les deux numéros de broche dans la configuration).
