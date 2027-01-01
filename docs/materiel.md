@@ -17,7 +17,7 @@ d'un aspirateur robot Dyson 360 Eye hors d'usage ; ses chenilles n'ont pas pu
 | Carte microSD | 32 Go | Système et logiciel | En place |
 | Caméra | Module pour port CSI | Vidéo | Commandée |
 | Contrôleur moteurs | L298N | Pilote les deux moteurs | Disponible |
-| Châssis | DFRobot Black Gladiator (ROB0153) : chenilles, deux moteurs 12 V, base en aluminium | Propulsion | Commandé |
+| Châssis | DFRobot Black Gladiator (ROB0153) : chenilles, deux moteurs 12 V 320 tr/min (33GB-520) sans codeur, plaque d'environ 139 × 76 mm à 50 mm du sol | Propulsion | Reçu, monté |
 | Alimentation du Pi | Convertisseur abaisseur 5 V / 5 A à sortie USB (type XY-3606), entrée 20 V ou plus | Fournit le 5 V depuis la batterie | Commandé |
 | Protection | Porte-fusible en ligne et fusible plat 5 A | Protège le câblage en sortie de batterie | Commandé |
 | Câble | USB-A vers USB-C, 30 cm | Relie le convertisseur au Pi | Commandé |
