@@ -524,7 +524,25 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
     </li>
     <li>
       <div class="head"><strong>Assembler le châssis</strong><span class="chip todo">À valider</span></div>
-      <div class="body"><p>Suivre la notice du fabricant : moteurs, roues, chenilles, plateau. Repérer les deux fils de chaque moteur avant de refermer.</p></div>
+      <div class="body">
+        <p>Le kit Black Gladiator arrive sans notice papier : elle n'existe qu'en ligne, avec une photo par étape, dans la <a href="https://media.digikey.com/pdf/Data%20Sheets/DFRobot%20PDFs/ROB0153_Web.pdf">notice du fabricant (PDF)</a>. Les étapes ci-dessous la résument ; elles ne sont pas encore essayées sur ce robot.</p>
+        <p>Dans le carton : une base en aluminium, deux moteurs, deux chenilles, deux roues porteuses (libres), deux roues motrices (crantées) et un sachet de visserie. À faire une fois par côté :</p>
+        <ol>
+          <li><strong>Axe de la roue porteuse</strong> : enfiler la longue vis M4 × 50 dans la roue porteuse et la bloquer de l'autre côté avec un écrou M4.</li>
+          <li><strong>Roue porteuse sur la base</strong> : poser une rondelle contre le support, passer l'axe dans le trou, remettre une rondelle de l'autre côté et fermer avec un écrou M4. Ne pas serrer fort : la roue doit tourner librement.</li>
+          <li><strong>Moteur</strong> : glisser le moteur dans son support et le fixer avec trois vis M3 × 6 à tête plate.</li>
+          <li><strong>Roue motrice</strong> : enfoncer le moyeu métallique dans la roue motrice, puis le verrouiller depuis l'autre face avec la vis M3 × 8 à six pans creux, à la clé Allen fournie.</li>
+          <li><strong>Roue motrice sur le moteur</strong> : glisser l'ensemble sur l'arbre du moteur et serrer la petite vis noire. Le trou du moyeu doit tomber en face du méplat de l'arbre, sinon la roue patinera.</li>
+          <li><strong>Longueur de la chenille</strong> : présenter la chenille autour des deux roues, repérer la longueur utile et retirer les maillons en trop.</li>
+          <li><strong>Fermer la chenille</strong> : réunir les deux bouts et enfoncer la goupille à la pince.</li>
+        </ol>
+        <ul>
+          <li>La chenille doit être tendue sans forcer, avec un léger mou quand on la pince au milieu. Trop tendue, elle freine les moteurs ; trop lâche, elle déraille en virage. Garder les maillons retirés pour ajuster.</li>
+          <li>Repérer gauche et droite sur les fils des moteurs avec un bout de ruban.</li>
+          <li>Avant de poser le robot au sol, faire tourner chaque roue à la main pour sentir un éventuel point dur.</li>
+          <li>Une fois monté, relever les cotes listées dans la section <a href="#carenage">Carénage</a>, et regarder si les moteurs portent un codeur, utile pour l'étape 2.</li>
+        </ul>
+      </div>
     </li>
     <li>
       <div class="head"><strong>Préparer l'alimentation</strong><span class="chip todo">À valider</span></div>
