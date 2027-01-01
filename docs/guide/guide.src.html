@@ -525,9 +525,9 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <div class="body"><p>Pi éteint, glisser la nappe dans le port CSI, contacts du bon côté, et refermer le verrou. Au redémarrage, <code>rpicam-hello --list-cameras</code> doit lister la caméra et l'image apparaître dans l'interface.</p></div>
     </li>
     <li>
-      <div class="head"><strong>Assembler le châssis</strong><span class="chip todo">À valider</span></div>
+      <div class="head"><strong>Assembler le châssis</strong><span class="chip">Validé</span></div>
       <div class="body">
-        <p>Le kit Black Gladiator arrive sans notice papier : elle n'existe qu'en ligne, avec une photo par étape, dans la <a href="https://media.digikey.com/pdf/Data%20Sheets/DFRobot%20PDFs/ROB0153_Web.pdf">notice du fabricant (PDF)</a>. Les étapes ci-dessous la résument ; elles ne sont pas encore essayées sur ce robot.</p>
+        <p>Le kit Black Gladiator arrive sans notice papier : elle n'existe qu'en ligne, avec une photo par étape, dans la <a href="https://media.digikey.com/pdf/Data%20Sheets/DFRobot%20PDFs/ROB0153_Web.pdf">notice du fabricant (PDF)</a>. Les étapes ci-dessous la résument.</p>
         <p>Dans le carton : une base en aluminium, deux moteurs, deux chenilles, deux roues porteuses (libres), deux roues motrices (crantées) et un sachet de visserie. À faire une fois par côté :</p>
         <ol>
           <li><strong>Axe de la roue porteuse</strong> : enfiler la longue vis M4 × 50 dans la roue porteuse et la bloquer de l'autre côté avec un écrou M4.</li>
@@ -606,7 +606,7 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
     </table>
   </div>
 
-  <h3 id="acces">Protéger l'accès</h3>
+  <h3 id="acces">Protéger l'accès <span class="chip">Validé sur le robot</span></h3>
   <p>Le robot peut exiger deux preuves avant de se laisser piloter : un mot de passe, et un code à six chiffres qui change toutes les trente secondes, donné par une application d'authentification (Mots de passe d'Apple, Google Authenticator, Aegis, 1Password…). Sur le Pi, en SSH :</p>
   <pre><code>~/BuddyGuard/.venv/bin/python -m buddyguard auth setup</code></pre>
   <ol>
