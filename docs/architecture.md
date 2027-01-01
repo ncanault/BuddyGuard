@@ -171,12 +171,24 @@ Le pilote moteur est interchangeable : sans GPIO, un simulateur prend le
 relais et affiche les commandes dans le terminal. On peut donc développer
 l'interface sur un ordinateur, sans robot.
 
+### Jauge de batterie
+
+`buddyguard/battery.py` lit un module INA219 en I2C, une fois par seconde,
+hors de la boucle principale. Le niveau part de la tension au repos (courbe
+LiFePO4 à quatre cellules), suit ensuite le courant mesuré, et se recale
+quand la batterie est manifestement pleine ou presque vide. Il n'est pas
+conservé d'un démarrage à l'autre. L'état est servi par `/api/battery` et
+joint à chaque réponse du WebSocket de commande. Sans module, ou après trois
+lectures ratées de suite, l'interface n'affiche rien.
+
 ## Ce que la V1 ne fait pas (encore)
 
 - Lire les capteurs de vide et de proximité prévus dans le carénage, ni
   couper les moteurs sur une chenille bloquée : à écrire quand ils seront
   câblés.
 - Piloter le ventilateur.
+- Revenir seul à la base quand la batterie est basse : la jauge ne fait
+  qu'afficher le niveau.
 - Cartographie, déplacements autonomes, retour à la base : étape 2, avec un
   lidar et ROS 2.
 - HTTPS sur le réseau local, son, capteurs de température et de gaz.

@@ -90,6 +90,20 @@ Il demande l'ancien mot de passe, puis le nouveau deux fois, sans rien
 afficher pendant la saisie. Il est distinct du mot de passe de l'interface,
 qui se règle avec `python -m buddyguard auth setup`.
 
+## Jauge de batterie
+
+Avec un module INA219 branché sur le bus I2C du Pi, l'interface affiche le
+niveau de la batterie sur l'accueil et pendant le pilotage, avec « en charge »
+sur la base et « à recharger » sous 20 %. Sans module, rien ne s'affiche et
+le reste fonctionne comme avant. Le branchement est décrit dans
+[`docs/materiel.md`](docs/materiel.md) ; le schéma des broches du Pi est dans
+[`docs/images/broches-pi.png`](docs/images/broches-pi.png).
+
+Le niveau part d'une estimation d'après la tension, suit ensuite le courant
+mesuré, et se recale à 100 % en fin de charge. Écrit et vérifié avec une
+batterie simulée (`BUDDYGUARD_BATTERY=mock`), pas encore essayé sur un vrai
+module.
+
 ## Ajouter un robot
 
 Installer le nouveau robot comme le premier, en lui donnant un nom Tailscale

@@ -16,28 +16,53 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Ordinateur | Raspberry Pi 4 | Cerveau du robot | Installé, logiciel en service |
 | Carte microSD | 32 Go | Système et logiciel | En place |
 | Caméra | Module pour port CSI | Vidéo | Commandée |
-| Contrôleur moteurs | L298N | Pilote les deux moteurs | Disponible |
-| Châssis | DFRobot Black Gladiator (ROB0153) : chenilles, deux moteurs 12 V 320 tr/min (33GB-520) sans codeur, plaque d'environ 139 × 76 × 2 mm, dessus à 52 mm du sol | Propulsion | Reçu, monté |
+| Contrôleur moteurs | L298N | Pilote les deux moteurs | Reçu |
+| Châssis | DFRobot Black Gladiator (ROB0153) : chenilles, deux moteurs 12 V 320 tr/min (33GB-520) sans codeur, plaque de 139 × 76 × 2 mm, dessus à 52 mm du sol ; 200 × 175 mm hors tout, chenilles de 60 mm de haut | Propulsion | Reçu, monté, mesuré |
 | Alimentation du Pi | Convertisseur abaisseur 5 V / 5 A à sortie USB (type XY-3606), entrée 20 V ou plus | Fournit le 5 V depuis la batterie | Commandé |
 | Protection | Porte-fusible en ligne et fusible plat 5 A | Protège le câblage en sortie de batterie | Commandé |
 | Câble | USB-A vers USB-C, 30 cm | Relie le convertisseur au Pi | Commandé |
 | Batterie | Eremit 12 V 4 Ah LiFePO4 (12,8 V, ~50 Wh), protection intégrée, prise Power Pole (akku-king.ch) ; 80 × 74 × 38 mm, 12 A continus, charge 2 A conseillés (4 A max) | Énergie des moteurs et du Pi | Commandée |
 | Chargeur | Chargeur secteur LiFePO4 12 V, 14,4–14,6 V, 2 A (4 A max) | Charge sur table, hors du robot | Commandé |
 | Recharge | Base imprimée à deux plages, adaptateur secteur du Dyson (17,85 V / 3 A mesurés) ; à bord : diode et module abaisseur réglé à 14,4 V / 2 A | Recharge du robot posé sur sa base | À concevoir |
-| Capteurs | Quatre de vide, deux de proximité | Marches et obstacles | À vérifier sur le Dyson, sinon à acheter |
-| Carénage | Coque imprimée en PETG ignifugé V-0, avec caméra fixe intégrée et socle de lidar au sommet | Habillage et protection | Concept, cotes à valider |
+| Recharge à bord | Module abaisseur XL4015 à limitation de courant, diode Schottky 1N5822 | Charge la batterie depuis les contacts | Commandé |
+| Jauge de batterie | Module INA219 (I2C), sur le fil plus de la batterie | Niveau de la batterie, détection de la charge | Commandé ; logiciel écrit, pas encore essayé sur le robot |
+| Capteurs de vide | Quatre TCRT5000 | Marches | Commandés |
+| Capteurs de proximité | Deux, modèle à préciser | Obstacles | Déjà là |
+| Ventilateur | 5 V, 30 × 30 × 7 mm, commandé par un transistor | Refroidit la baie du Pi | Commandé |
+| Câblage | Fil silicone 18 AWG, bornes à levier Wago 221, connecteurs groupés au pas de 2,54 mm, gaine thermorétractable, colliers | Câblage propre dans la coque | Commandé |
+| Prises de batterie | Anderson Power Pole, côté robot | Relie la batterie au robot | À acheter, selon le contenu du colis de la batterie |
+| Carénage | Coque imprimée en PETG, avec caméra fixe intégrée et socle de lidar au sommet | Habillage et protection | En cours de reprise aux cotes mesurées |
 | Lidar et centrale inertielle | Type RPLIDAR C1 ou LD19, MPU-6050 | Cartographie | Étape 2 |
 
 Également disponibles pour la suite : un capteur à ultrasons HC-SR04
 (détection d'obstacles), un servomoteur SG90 (inclinaison de la caméra), un
 module relais et un kit de capteurs (température pour la V2).
 
+## Cotes mesurées du châssis
+
+Relevées à la règle, robot posé sur ses chenilles.
+
+| Cote | Valeur |
+|---|---|
+| Largeur hors tout | 200 mm |
+| Longueur hors tout | 175 mm |
+| Chenille : hauteur, largeur | 60 mm, 45 mm |
+| Espace entre les chenilles | 110 mm |
+| Plaque | 139 × 76 mm, épaisse de 2 mm, dessus à 52 mm du sol |
+| Dépassement des chenilles devant et derrière la plaque | 19 mm de chaque côté |
+| Trous de la plaque | 4 mm, entraxe de 110 mm en longueur et 55 mm en largeur |
+| Point le plus haut | Le sommet des chenilles, 8 mm au-dessus de la plaque |
+| Place sous les moteurs | Environ 20 mm |
+
 ## Points encore ouverts
 
 - **Base de recharge à dessiner** : plages de contact en retrait, fusible,
   repère de visée. Les plages sont sous tension en permanence tant qu'un
   interrupteur magnétique n'est pas ajouté.
-- **Logement de la batterie** à redessiner pour le pack de 80 × 74 × 38 mm.
+- **Carénage** : en cours de reprise aux cotes mesurées, avec le logement
+  de la batterie de 80 × 74 × 38 mm et des chemins de câbles.
+- **Filament** : du PETG ordinaire est commandé avec l'imprimante. Une
+  version en PETG ignifugé (V-0) reste à envisager pour la coque définitive.
 - **Liste de courses complète**, avec les pièces du carénage, de la recharge
   et l'imprimante : voir la section « Matériel » du guide (`docs/guide.html`).
 - **Contacts de recharge** : à redessiner avec la nouvelle base, montés sur
@@ -80,6 +105,18 @@ Alimentation :
 | Sortie USB du convertisseur | Prise USB-C du Pi |
 | Bornier `+5V` du L298N | Broche 5 V du Pi (broche 2), cavalier du régulateur retiré |
 
+Jauge de batterie (module INA219) :
+
+| Borne du module | Reliée à |
+|---|---|
+| `IN+` | Plus de la batterie, après le fusible |
+| `IN−` | Tout le reste : L298N, convertisseur, sortie du module de charge |
+| `VCC` | 3,3 V du Pi (broche 1), jamais le 5 V |
+| `GND` | GND du Pi (broche 9) |
+| `SDA`, `SCL` | Broches 3 et 5 du Pi |
+
+Le schéma de numérotation des broches est dans `docs/images/broches-pi.png`.
+
 Commande :
 
 | L298N | Relié à |
@@ -108,6 +145,17 @@ Points d'attention :
 - Si un côté tourne à l'envers, inverser ses deux fils sur le bornier (ou
   échanger les deux numéros de broche dans la configuration).
 - La caméra se branche sur le port CSI du Pi avec sa nappe, Pi éteint.
+
+## Principes de câblage
+
+- Deux familles de fils sur deux chemins séparés : la puissance au fond du
+  bac le long d'un flanc, les signaux en hauteur le long de l'autre.
+- Un seul point de distribution du plus et de la masse, juste après la
+  jauge : batterie, fusible, jauge, distribution, modules.
+- Des nappes à connecteur groupé plutôt que des fils volants.
+- Une prise sur tout ce qui se démonte : batterie, moteurs.
+- Câblage en vrac sur la table pour valider, puis câblage propre une seule
+  fois, dans la coque définitive.
 
 ## Outils
 
