@@ -35,7 +35,7 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Câblage | Fil silicone 18 AWG, bornes à levier Wago 221, connecteurs groupés au pas de 2,54 mm, gaine thermorétractable, colliers | Câblage propre dans la coque | Commandé |
 | Interrupteur général | À bascule, pour courant continu (modèle à choisir), après le fusible | Coupe la batterie sans ouvrir la coque | À acheter |
 | Prises de batterie | Anderson Power Pole, côté robot | Relie la batterie au robot | À acheter, selon le contenu du colis de la batterie |
-| Carénage | Coque imprimée en PETG, large et basse au-dessus des chenilles, sur quatre entretoises de 12 mm ; batterie et cartes à l'intérieur, capot amovible par quatre vis, lidar au centre du toit ; interrupteur général à l'arrière, caméra entre deux lampes infrarouges dans un logement sur le nez, loge de microphone dans le nez ; 180 × 176 × 160 mm avec lidar | Habillage et support de l'électronique | Concept V1 dessiné, pas prêt à imprimer |
+| Carénage | Coque imprimée en PETG, large et basse au-dessus des chenilles, sur quatre pieds de 12 mm imprimés avec le plancher, tenus chacun par une vis M4 × 10 mm et un écrou M4 (à acheter : 4 vis, 4 écrous, 4 rondelles fines ; les entretoises M3 ne sont plus nécessaires, les entretoises M2 reçues servent à la caméra, aux lampes et à la jauge) ; batterie et cartes à l'intérieur, capot amovible par quatre vis, lidar au centre du toit ; interrupteur général à l'arrière, caméra entre deux lampes infrarouges dans un logement sur le nez, loge de microphone dans le nez ; 180 × 176 × 160 mm avec lidar | Habillage et support de l'électronique | Concept V1 dessiné, pas prêt à imprimer |
 | Lidar et centrale inertielle | Type RPLIDAR C1 ou LD19, MPU-6050 | Cartographie | Étape 2 |
 
 Également disponibles pour la suite : un capteur à ultrasons HC-SR04
@@ -63,8 +63,9 @@ Relevées à la règle, robot posé sur ses chenilles.
 - **Base de recharge** : dessinée en 3D. Restent le circuit de
   l'interrupteur magnétique (il doit commander un transistor ou un relais),
   le porte-fusible et un moyen d'empêcher la base de glisser.
-- **Carénage** : concept V1 dessiné. Restent à mesurer la carte moteur, les
-  entretoises et la position des moteurs ; jeux serrés à reprendre ; pas de
+- **Carénage** : concept V1 dessiné. Restent à mesurer l'entraxe des trous de
+  la carte moteur et la position des moteurs ; tenue des pieds imprimés ni
+  calculée ni essayée ; jeux serrés à reprendre ; pas de
   poignées ; revue de sécurité à refaire.
 - **Capteurs d'ambiance** (température, humidité) : prévus plus tard, dans
   une cage sous la plaque ; logiciel à écrire.
