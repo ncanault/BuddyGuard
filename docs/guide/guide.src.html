@@ -481,8 +481,11 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
   <ul>
     <li><strong>Plancher, nez et queue</strong> : fixés à la plaque du châssis par quatre entretoises de 12 mm (M3 supposé), sur les trous mesurés. Le plancher passe 4 mm au-dessus des chenilles.</li>
     <li><strong>Capot vert</strong> : il se soulève par le dessus après quatre vis M3 sur les épaules, avec le lidar dessus. C'est l'accès à la batterie et aux cartes.</li>
-    <li><strong>Batterie</strong> : à plat sur le plancher, sous la partie centrale, dans un rebord de 10 mm, calée par une mousse sous le toit.</li>
-    <li><strong>Cartes</strong> : toutes à plat dans la coque. Le Pi en travers à l'avant ; carte moteur, convertisseur et jauge sur l'épaule droite ; module de charge et centrale inertielle sur l'épaule gauche.</li>
+    <li><strong>Batterie</strong> : à plat sur le plancher, sous la partie centrale, décalée de 10 mm vers la gauche, dans un rebord de 10 mm. Une plaque isolante rigide de 1 mm est posée dessous, et une mousse souple de 5 mm, comprimée de moitié, la cale sous le toit. Les vis des entretoises sont à tête fraisée, à fleur du plancher.</li>
+    <li><strong>Interrupteur général</strong> : à l'arrière droit, sous le feu, accessible sans ouvrir la coque. Il coupe la batterie après le fusible. Le modèle n'est pas encore choisi : il doit supporter le courant continu de la batterie.</li>
+    <li><strong>Éclairage infrarouge</strong> : une barre de dix LED de 5 mm sous le nez, à 49 mm du sol, pour la vision de nuit de la caméra NoIR. LED et logiciel à venir.</li>
+    <li><strong>Microphone</strong> : une petite loge fermée par de la mousse contre la paroi avant, à droite du capteur à ultrasons, avec un trou d'écoute de 2 mm vers l'extérieur, à l'opposé des ventilateurs. Elle accepte une carte jusqu'à 17 × 13 × 3 mm. L'écoute est prévue robot à l'arrêt.</li>
+    <li><strong>Cartes</strong> : toutes à plat dans la coque. Le Pi en travers à l'avant ; carte moteur et convertisseur sur l'épaule droite, la carte moteur à 11 mm de la batterie ; jauge à l'avant droit ; module de charge et centrale inertielle sur l'épaule gauche.</li>
     <li><strong>Aération</strong> : l'air entre par des fentes du plancher et des flancs avant, longe la batterie et sort à l'arrière par deux emplacements de ventilateur de 30 mm, derrière des grilles étroites. Un emplacement sans ventilateur sert d'aération. Le débit n'est pas calculé.</li>
     <li><strong>Avant</strong> : caméra fixe sous une petite casquette, capteur à ultrasons HC-SR04 en dessous, un phare à chaque coin.</li>
     <li><strong>Lidar</strong> : au centre du toit, sur une collerette. Son faisceau passe vers 149 mm du sol (hauteur supposée) ; rien d'autre ne dépasse 114 mm.</li>
@@ -491,20 +494,21 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
     <li><strong>Capteurs de vide</strong> : sur deux pattes, à l'avant et à l'arrière, à 21 mm du sol.</li>
     <li><strong>Contacts de recharge</strong> : sous le nez, sur une patte imprimée, avec un petit aimant pour l'interrupteur de la base.</li>
     <li><strong>Matière</strong> : PETG ordinaire pour les essais. Un PETG ignifugé (V-0) reste à envisager pour la coque définitive, puisqu'elle entoure une batterie.</li>
-    <li><strong>Encombrement</strong> : 180 mm de large, 176 mm de long, 160 mm de haut avec le lidar (119 mm sans), environ 2 kg. Centre de gravité estimé à 5 mm derrière le milieu et 60 mm du sol.</li>
+    <li><strong>Encombrement</strong> : 180 mm de large, 176 mm de long, 160 mm de haut avec le lidar (119 mm sans), environ 2 kg. Centre de gravité estimé à 5 mm derrière le milieu, 1 mm à gauche et 61 mm du sol.</li>
   </ul>
 
   <h3>La base de recharge</h3>
   <ul>
     <li><strong>Forme</strong> : une languette qui passe entre les chenilles, un bloc creux qui fait butée, et un panneau vertical portant un repère de 60 mm à hauteur de caméra (96 mm). Environ 200 × 160 mm au sol.</li>
-    <li><strong>Contacts</strong> : deux plages sur ressort, entre deux nervures un peu plus hautes, pour qu'un objet métallique plat repose sur les nervures et non sur les plages.</li>
-    <li><strong>Interrupteur magnétique</strong> : un logement dans la base, pour que les plages ne soient alimentées qu'en présence du robot. Il ne peut pas couper lui-même les 2 A de la charge : il devra commander un transistor ou un relais. Ce circuit n'est pas conçu, et le porte-fusible n'est pas dessiné.</li>
+    <li><strong>Contacts</strong> : deux pastilles fixes écartées de 6 mm ; les ressorts sont sur les contacts du robot. Deux nervures latérales les dépassent de 2,6 mm et une nervure centrale de 1,2 mm, pour qu'un objet métallique posé là repose sur les nervures et non sur les pastilles.</li>
+    <li><strong>Interrupteur magnétique</strong> : un logement dans la base, pour que les plages ne soient alimentées qu'en présence du robot. Il ne peut pas couper lui-même les 2 A de la charge : il devra commander un transistor ou un relais. Le porte-fusible et la petite carte de commutation ont leur emplacement dans le bloc ; le circuit lui-même n'est pas conçu.</li>
   </ul>
 
   <h3>Points encore ouverts</h3>
   <ul>
     <li><strong>Cotes supposées</strong> : carte moteur, entretoises, lidar, caméra, capteur à ultrasons et position des moteurs sous la plaque. À mesurer avant toute impression.</li>
-    <li><strong>Jeux serrés</strong> : 4 mm au-dessus des chenilles, 1 mm autour de la carte moteur, 0,5 mm sous les ventilateurs, 3 mm entre le Pi et la batterie. Le Pi demande une prise USB-C coudée ou une alimentation par ses broches.</li>
+    <li><strong>Jeux serrés</strong> : 4 mm au-dessus des chenilles, 2 mm au-dessus de la carte moteur, 0,5 mm sous les ventilateurs, 1,5 mm entre le module de charge et le capot, 3 mm entre le Pi et la batterie. Le Pi sera alimenté par un câble USB-C coudé.</li>
+    <li><strong>Franchissement de la nervure de la base</strong> : le contact avant du robot doit se soulever de 1,2 mm de plus en se garant. Pas essayé.</li>
     <li><strong>Pas de poignées</strong> : le robot se porte par la coque, éteint, les doigts loin des chenilles.</li>
     <li><strong>Pattes des capteurs de vide</strong> : elles dépassent d'environ 22 mm devant et derrière les chenilles et toucheront un seuil haut avant elles.</li>
     <li><strong>Base</strong> : rien ne l'empêche encore de glisser quand le robot la pousse.</li>
@@ -703,9 +707,32 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
   <h3>Le robot</h3>
   <ul>
     <li>Arrêt automatique après une demi-seconde sans ordre.</li>
+    <li>Interrupteur général prévu à l'arrière de la coque, pour couper la batterie sans rien ouvrir.</li>
     <li>Puissance limitée à 70 % d'origine.</li>
     <li>Premier essai toujours chenilles dans le vide.</li>
     <li>Rien n'arrête encore les moteurs si une chenille se coince, et rien ne détecte un escalier : des capteurs de vide et de proximité sont prévus dans le carénage, pas encore câblés ni programmés.</li>
+  </ul>
+  <h3>Revue de sécurité du modèle 3D</h3>
+  <p>Une revue du modèle a relevé cinq défauts. Quatre ont donné lieu à des modifications du dessin, faites pour réduire le risque ; aucune n'est essayée. Cette revue peut passer à côté de certains défauts et ne remplace pas la vérification par une personne qualifiée.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Défaut relevé</th><th>Ce qui a été changé</th><th>Ce qui reste</th></tr></thead>
+      <tbody>
+        <tr><td>Batterie posée sur deux têtes de vis reliées par le châssis</td><td>Vis fraisées à fleur, plaque isolante de 1 mm, mousse comprimée</td><td>À vérifier au montage : aucune tête ne doit dépasser</td></tr>
+        <tr><td>Coque en PETG ordinaire autour de la batterie et des cartes</td><td>Rien dans le dessin</td><td>Imprimer plancher et capot en PETG ignifugé V-0 pour la version définitive</td></tr>
+        <tr><td>Carte moteur (L298) qui peut surchauffer près de la batterie</td><td>Éloignée à 11 mm de la batterie</td><td>2 mm seulement au-dessus d'elle ; arrêt logiciel sur blocage des moteurs à écrire</td></tr>
+        <tr><td>Pas de coupure de courant accessible</td><td>Interrupteur général à l'arrière</td><td>Blocage des moteurs quand on soulève le robot, à écrire</td></tr>
+        <tr><td>Plages de la base sous tension en permanence et trop exposées</td><td>Plages écartées, nervures plus hautes, emplacements du fusible et de la carte de commutation</td><td>Circuit de commutation à concevoir ; bloc ouvert par-dessous</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>Fusible à quelques centimètres de la batterie : le fil entre les deux n'est pas protégé.</li>
+    <li>La diode doit garantir que les contacts sous le nez ne portent jamais la tension de la batterie. À tester.</li>
+    <li>Pour un robot qui reste des semaines sur sa base, régler le module de charge vers 13,8 V plutôt que 14,4 V.</li>
+    <li>Les capteurs de vide sont trop près des chenilles pour arrêter le robot à pleine vitesse : limiter la vitesse près des marches.</li>
+    <li>La fixation du lidar n'est pas dessinée : ne pas soulever le robot par lui.</li>
+    <li>L'exposition des yeux à la barre infrarouge de très près n'a pas été évaluée : ne pas la fixer de près quand elle est allumée.</li>
   </ul>
   <h3>La batterie</h3>
   <ul>
@@ -820,6 +847,12 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
     <li><strong>Carénage</strong> : déjà prévu pour. Le lidar a sa collerette au centre du toit et la centrale inertielle sa place dans la coque.</li>
     <li><strong>Interface</strong> : un écran avec la carte, la position du robot, et un point à toucher pour l'y envoyer.</li>
   </ul>
+  <h3>Plusieurs robots : un hub commun</h3>
+  <p>Aujourd'hui chaque robot sert sa propre interface. Avec plusieurs robots, un hub prendra le relais : une seule adresse et une seule connexion, des robots qui s'annoncent eux-mêmes, les commandes qui passent par le hub et la vidéo qui reste en direct entre le navigateur et le robot. L'arrêt automatique sur perte de liaison reste dans chaque robot. Rien n'est écrit : ce sera fait quand un deuxième robot existera.</p>
+  <h3>Version extérieure</h3>
+  <p>Une version plus grande, pour l'extérieur, est envisagée comme station de télésurveillance mobile avec appel d'urgence. La V1 sert à valider les briques communes : pilotage, vidéo, recharge, lidar.</p>
+  <h3>Ordinateur de bord</h3>
+  <p>Le Raspberry Pi 4 est conservé. Un Pi Zero 2 W ferait gagner de la place et de la chaleur, mais sa mémoire de 512 Mo et son Wi-Fi limité au 2,4 GHz ne conviennent ni à la cartographie ni à une vidéo fiable. Il reste une option pour un petit robot sans lidar.</p>
   <h3>Ce que la carte rendra possible</h3>
   <ul>
     <li><strong>Mode sentinelle</strong> : le robot se gare face à une porte, se met en veille, et envoie une notification s'il détecte un mouvement.</li>

@@ -33,8 +33,9 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Capteur de proximité | Ultrasons HC-SR04, à l'avant de la coque | Obstacles | Déjà là |
 | Ventilateur | 5 V, 30 × 30 × 7 mm, commandé par un transistor ; deux emplacements à l'arrière de la coque | Extrait l'air chaud par l'arrière | Un commandé |
 | Câblage | Fil silicone 18 AWG, bornes à levier Wago 221, connecteurs groupés au pas de 2,54 mm, gaine thermorétractable, colliers | Câblage propre dans la coque | Commandé |
+| Interrupteur général | À bascule, pour courant continu (modèle à choisir), après le fusible | Coupe la batterie sans ouvrir la coque | À acheter |
 | Prises de batterie | Anderson Power Pole, côté robot | Relie la batterie au robot | À acheter, selon le contenu du colis de la batterie |
-| Carénage | Coque imprimée en PETG, large et basse au-dessus des chenilles, sur quatre entretoises de 12 mm ; batterie et cartes à l'intérieur, capot amovible par quatre vis, lidar au centre du toit ; 180 × 176 × 160 mm avec lidar | Habillage et support de l'électronique | Concept V1 dessiné, pas prêt à imprimer |
+| Carénage | Coque imprimée en PETG, large et basse au-dessus des chenilles, sur quatre entretoises de 12 mm ; batterie et cartes à l'intérieur, capot amovible par quatre vis, lidar au centre du toit ; interrupteur général à l'arrière, barre infrarouge sous le nez, loge de microphone dans le nez ; 180 × 176 × 160 mm avec lidar | Habillage et support de l'électronique | Concept V1 dessiné, pas prêt à imprimer |
 | Lidar et centrale inertielle | Type RPLIDAR C1 ou LD19, MPU-6050 | Cartographie | Étape 2 |
 
 Également disponibles pour la suite : un capteur à ultrasons HC-SR04
