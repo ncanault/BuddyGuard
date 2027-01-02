@@ -134,6 +134,9 @@ Variables d'environnement, à placer dans `deploy/buddyguard.service` :
 | `BUDDYGUARD_BATTERY_SHUNT_OHMS` | `0.01` | Résistance de mesure du module (0,01 pour le Gravity INA219, 0,1 pour la plupart des autres) |
 | `BUDDYGUARD_BATTERY_ADDRESS` | `0` | Adresse I2C du module ; `0` essaie 0x40, 0x41, 0x44 et 0x45 |
 | `BUDDYGUARD_BATTERY_INVERT` | `0` | `1` si la charge est affichée comme une décharge (module câblé dans l'autre sens) |
+| `BUDDYGUARD_LED_BAR` | `auto` | Barre de niveau de batterie (barrette WS2812 sur la broche 19) : `spi`, `mock`, `none` ou `auto` (utilisée si le bus SPI est disponible et qu'une jauge répond) |
+| `BUDDYGUARD_LED_BAR_COUNT` | `8` | Nombre de LED de la barrette |
+| `BUDDYGUARD_LED_BAR_BRIGHTNESS` | `0.2` | Luminosité de la barre, de 0 à 1 |
 
 ## Feuille de route
 

@@ -8,13 +8,15 @@ REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 echo "==> Paquets système"
 sudo apt-get update
-sudo apt-get install -y python3-venv python3-gpiozero python3-lgpio python3-smbus2 curl qrencode
+sudo apt-get install -y python3-venv python3-gpiozero python3-lgpio python3-smbus2 python3-spidev curl qrencode
 
-echo "==> Bus I2C (jauge de batterie)"
+echo "==> Bus I2C (jauge de batterie) et SPI (barre de LED)"
 # Sans effet ailleurs que sur un Raspberry Pi.
 if command -v raspi-config >/dev/null; then
   sudo raspi-config nonint do_i2c 0 || true
   sudo usermod -aG i2c "$USER" || true
+  sudo raspi-config nonint do_spi 0 || true
+  sudo usermod -aG spi "$USER" || true
 fi
 
 echo "==> Logiciel de pilotage"

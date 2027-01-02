@@ -26,7 +26,8 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Recharge | Base imprimée à deux plages sur ressort, languette entre les chenilles, panneau à repère, logement d'interrupteur magnétique ; adaptateur secteur du Dyson (17,85 V / 3 A mesurés) ; à bord : diode et module abaisseur réglé à 14,4 V / 2 A | Recharge du robot posé sur sa base | Dessinée en 3D ; partie électrique à concevoir |
 | Recharge à bord | Module abaisseur XL4015 à limitation de courant, diode Schottky 1N5822 | Charge la batterie depuis les contacts | Commandé |
 | Jauge de batterie | Module INA219 (I2C), sur le fil plus de la batterie | Niveau de la batterie, détection de la charge | Commandé ; logiciel écrit, pas encore essayé sur le robot |
-| Barre de niveau de batterie | Barrette de 8 LED adressables WS2812 RGB (Purecrea Neopixel Stick, 54 × 10 × 3,5 mm), 5 V, données sur la broche 19 (GPIO10) | Affiche le niveau de la batterie à l'arrière de la coque | Commandée ; logiciel à écrire |
+| Barre de niveau de batterie | Barrette de 8 LED adressables WS2812 RGB (Purecrea Neopixel Stick, 54 × 10 × 3,5 mm), 5 V, données sur la broche 19 (GPIO10) | Affiche le niveau de la batterie à l'arrière de la coque | Commandée ; logiciel écrit, essayé en simulation seulement |
+| Alimentation des lampes infrarouges | Convertisseur DFRobot DC-DC Multi-Output, sortie fixe 3,3 V (pastille à ponter), 3 A, entrée 7,5 à 30 V | Alimente les deux lampes infrarouges depuis la batterie, sans passer par le Pi | Commandé |
 | Microphone | Module SPH0645 (I2S), environ 17 × 13 mm : 3V sur 3,3 V, GND, BCLK broche 12 (GPIO18), LRCL broche 35 (GPIO19), DOUT broche 38 (GPIO20), SEL non branché | Capter les sons de la pièce, robot à l'arrêt | Reporté : introuvable en Suisse à prix raisonnable ; la loge reste prévue dans le nez |
 | Capteurs de vide | Quatre TCRT5000 | Marches | Commandés |
 | Capteur de proximité | Ultrasons HC-SR04, à l'avant de la coque | Obstacles | Déjà là |

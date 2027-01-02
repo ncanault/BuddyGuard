@@ -60,6 +60,13 @@ class Config:
     # À activer si le module est câblé dans l'autre sens (charge lue en décharge).
     battery_invert: bool = False
 
+    # Barre de niveau de batterie (voir ledbar.py) : barrette de LED WS2812 sur
+    # la broche 19 (GPIO10). "auto" : utilisée si le bus SPI est disponible.
+    # "spi", "mock" ou "none" pour forcer.
+    led_bar: str = "auto"
+    led_bar_count: int = 8
+    led_bar_brightness: float = 0.2
+
     # Durée d'une session ouverte avec mot de passe et code (voir auth.py).
     session_days: float = 30
 
@@ -87,5 +94,8 @@ class Config:
             battery_bus=int(_env("BATTERY_BUS", str(d.battery_bus))),
             battery_address=int(_env("BATTERY_ADDRESS", str(d.battery_address)), 0),
             battery_invert=_env("BATTERY_INVERT", "0").lower() in ("1", "true", "yes", "oui"),
+            led_bar=_env("LED_BAR", d.led_bar),
+            led_bar_count=int(_env("LED_BAR_COUNT", str(d.led_bar_count))),
+            led_bar_brightness=float(_env("LED_BAR_BRIGHTNESS", str(d.led_bar_brightness))),
             session_days=float(_env("SESSION_DAYS", str(d.session_days))),
         )

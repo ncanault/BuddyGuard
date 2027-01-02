@@ -6,6 +6,7 @@ import asyncio
 import contextlib
 import json
 import logging
+import time
 from pathlib import Path
 from urllib.parse import parse_qs
 
@@ -14,6 +15,7 @@ from aiohttp import WSMsgType, web
 from .auth import Auth, AuthError, LockedError
 from .battery import Battery, make_sensor
 from .config import Config
+from .ledbar import LedBar, make_strip
 from .motors import Drive, make_driver
 from .registry import Registry, RegistryError
 
@@ -201,6 +203,12 @@ async def _battery_loop(battery: Battery) -> None:
         await asyncio.sleep(1)
 
 
+async def _ledbar_loop(bar: LedBar, battery: Battery) -> None:
+    while True:
+        await asyncio.to_thread(bar.update, battery.snapshot(), time.monotonic())
+        await asyncio.sleep(0.1)
+
+
 async def _lifecycle(app: web.Application):
     config = app[CONFIG]
     drive = Drive(make_driver(config), config.max_speed, config.deadman_seconds)
@@ -212,12 +220,19 @@ async def _lifecycle(app: web.Application):
     if battery:
         battery.poll()
         tasks.append(asyncio.create_task(_battery_loop(battery)))
+    # Sans jauge, la barre n'aurait rien à afficher : elle n'est pas ouverte.
+    strip = make_strip(config) if battery else None
+    bar = LedBar(strip, config.led_bar_count, config.led_bar_brightness) if strip else None
+    if bar and battery:
+        tasks.append(asyncio.create_task(_ledbar_loop(bar, battery)))
     yield
     for task in tasks:
         task.cancel()
         with contextlib.suppress(asyncio.CancelledError):
             await task
     drive.close()
+    if bar:
+        bar.close()
     if battery:
         battery.close()
 
