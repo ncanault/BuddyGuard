@@ -191,9 +191,11 @@ lectures ratées de suite, l'interface n'affiche rien.
 
 ## Ce que la V1 ne fait pas (encore)
 
-- Lire les capteurs de vide et de proximité prévus dans le carénage, ni
-  couper les moteurs sur une chenille bloquée : à écrire quand ils seront
-  câblés.
+- Détecter un escalier ou une marche : les capteurs de vide sont retirés du
+  carénage pour le moment. Le robot ne doit pas rouler près d'un escalier
+  tant qu'ils ne sont pas revenus ou qu'une autre protection n'existe pas.
+- Lire le capteur de proximité prévu à l'avant, ni couper les moteurs sur
+  une chenille bloquée : à écrire quand ce sera câblé.
 - Piloter le ventilateur, ni les lampes infrarouges (elles s'allument seules
   dans le noir).
 - Détecter que le robot est soulevé, ni plafonner la vitesse près des marches.
