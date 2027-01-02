@@ -28,7 +28,7 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Jauge de batterie | Module INA219 (I2C), sur le fil plus de la batterie | Niveau de la batterie, détection de la charge | Commandé ; logiciel écrit, pas encore essayé sur le robot |
 | Barre de niveau de batterie | Barrette de 8 LED adressables WS2812 RGB (Purecrea Neopixel Stick, 54 × 10 × 3,5 mm), 5 V, données sur la broche 19 (GPIO10) | Affiche le niveau de la batterie à l'arrière de la coque | Commandée ; logiciel à écrire |
 | Éclairage infrarouge | Neuf LED infrarouges de 5 mm, 850 nm, en barre sous le nez, commandées par un transistor | Éclairage de nuit pour la caméra NoIR | À acheter ; logiciel à écrire |
-| Microphone | Module SPH0645 (I2S), environ 17 × 13 mm : 3V sur 3,3 V, GND, BCLK broche 12 (GPIO18), LRCL broche 35 (GPIO19), DOUT broche 38 (GPIO20), SEL non branché | Capter les sons de la pièce, robot à l'arrêt | Modèle choisi ; logiciel à écrire |
+| Microphone | Module SPH0645 (I2S), environ 17 × 13 mm : 3V sur 3,3 V, GND, BCLK broche 12 (GPIO18), LRCL broche 35 (GPIO19), DOUT broche 38 (GPIO20), SEL non branché | Capter les sons de la pièce, robot à l'arrêt | Reporté : introuvable en Suisse à prix raisonnable ; la loge reste prévue dans le nez |
 | Capteurs de vide | Quatre TCRT5000 | Marches | Commandés |
 | Capteur de proximité | Ultrasons HC-SR04, à l'avant de la coque | Obstacles | Déjà là |
 | Ventilateur | 5 V, 30 × 30 × 7 mm, commandé par un transistor ; deux emplacements à l'arrière de la coque | Extrait l'air chaud par l'arrière | Un commandé |
