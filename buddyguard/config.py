@@ -71,6 +71,9 @@ class Config:
     # Câblé sur le contact normalement fermé, entre cette broche GPIO et la masse.
     stop_button_pin: int = 0
     stop_button: str = "gpio"  # "mock" pour les essais
+    # "nc" : contact normalement fermé (conseillé : un fil coupé arrête le
+    # robot). "no" : contact normalement ouvert, fermé quand on appuie.
+    stop_button_contact: str = "nc"
 
     # Durée d'une session ouverte avec mot de passe et code (voir auth.py).
     session_days: float = 30
@@ -104,5 +107,6 @@ class Config:
             led_bar_brightness=float(_env("LED_BAR_BRIGHTNESS", str(d.led_bar_brightness))),
             stop_button_pin=int(_env("STOP_BUTTON_PIN", str(d.stop_button_pin))),
             stop_button=_env("STOP_BUTTON", d.stop_button),
+            stop_button_contact=_env("STOP_BUTTON_CONTACT", d.stop_button_contact).lower(),
             session_days=float(_env("SESSION_DAYS", str(d.session_days))),
         )

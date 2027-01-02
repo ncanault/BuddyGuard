@@ -138,6 +138,7 @@ Variables d'environnement, à placer dans `deploy/buddyguard.service` :
 | `BUDDYGUARD_LED_BAR_COUNT` | `8` | Nombre de LED de la barrette |
 | `BUDDYGUARD_LED_BAR_BRIGHTNESS` | `0.2` | Luminosité de la barre, de 0 à 1 |
 | `BUDDYGUARD_STOP_BUTTON_PIN` | `0` | Broche GPIO du bouton STOP de la coque (`5` conseillé, broche 29, masse en broche 30) ; `0` : pas de bouton. Le bouton se câble par son contact normalement fermé : un fil coupé arrête aussi le robot |
+| `BUDDYGUARD_STOP_BUTTON_CONTACT` | `nc` | Contact utilisé sur le bouton STOP : `nc` (normalement fermé, conseillé) ou `no` (normalement ouvert) |
 
 ## Feuille de route
 
