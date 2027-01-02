@@ -41,15 +41,25 @@ echo "==> Caméra"
 sudo mkdir -p /etc/buddyguard
 case "${1:-}" in
   --noir)
+    # Nom du capteur tel que le Pi l'annonce, par exemple ov5647 ou imx708_wide_noir.
     sensor="$(rpicam-hello --list-cameras 2>/dev/null \
-      | grep -oE '(ov5647|imx219|imx477|imx708)' | head -1 || true)"
-    tuning="$(ls /usr/share/libcamera/ipa/rpi/vc4/"${sensor:-aucun}"_noir.json 2>/dev/null || true)"
-    if [ -n "$tuning" ]; then
-      echo "MTX_PATHS_CAM_RPICAMERATUNINGFILE=$tuning" | sudo tee /etc/buddyguard/camera.env >/dev/null
-      echo "Profil sans filtre infrarouge : $tuning"
-    else
-      echo "Capteur non reconnu ou sans profil NoIR (${sensor:-aucune caméra}) : réglage inchangé."
-    fi
+      | grep -oE '(ov5647|imx219|imx477|imx708)[a-z_]*' | head -1 || true)"
+    case "$sensor" in
+      *noir*)
+        # Le Pi reconnaît seul ces caméras et choisit déjà le bon profil.
+        sudo rm -f /etc/buddyguard/camera.env
+        echo "Caméra $sensor : profil sans filtre infrarouge déjà choisi automatiquement."
+        ;;
+      *)
+        tuning="$(ls /usr/share/libcamera/ipa/rpi/vc4/"${sensor:-aucun}"_noir.json 2>/dev/null || true)"
+        if [ -n "$tuning" ]; then
+          echo "MTX_PATHS_CAM_RPICAMERATUNINGFILE=$tuning" | sudo tee /etc/buddyguard/camera.env >/dev/null
+          echo "Profil sans filtre infrarouge : $tuning"
+        else
+          echo "Capteur non reconnu ou sans profil NoIR (${sensor:-aucune caméra}) : réglage inchangé."
+        fi
+        ;;
+    esac
     ;;
   --normal)
     sudo rm -f /etc/buddyguard/camera.env

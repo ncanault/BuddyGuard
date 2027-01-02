@@ -15,7 +15,7 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 |---|---|---|---|
 | Ordinateur | Raspberry Pi 4 | Cerveau du robot | Installé, logiciel en service |
 | Carte microSD | 32 Go | Système et logiciel | En place |
-| Caméra | Caméra grand angle « vision de nuit » pour port CSI (capteur OV5647 probable), sans filtre infrarouge, deux LED infrarouges à allumage automatique ; environ 75 mm de large | Vidéo de jour et de nuit | Retenue ; image en direct validée ; profil de couleurs à appliquer (`install.sh --noir`) ; une caméra NoIR simple reste en réserve |
+| Caméra | Raspberry Pi Camera Module 3 NoIR Wide : capteur Sony IMX708 de 12 mégapixels, mise au point automatique, champ de 120° en diagonale, sans filtre infrarouge ; carte de 25 × 24 mm | Vidéo de jour, et de nuit avec un éclairage infrarouge | Retenue ; image en direct validée, aucune sous-tension. Une caméra « vision de nuit » à capteur OV5647 a été essayée et écartée (sous-tension du Pi) ; ses deux LED infrarouges seront réutilisées, alimentées à part |
 | Contrôleur moteurs | DFRobot DRI0002 (puce L298, 2 A par moteur), bornes E1, M1, E2, M2 | Pilote les deux moteurs | Reçu |
 | Châssis | DFRobot Black Gladiator (ROB0153) : chenilles, deux moteurs 12 V 320 tr/min (33GB-520) sans codeur, plaque de 139 × 76 × 2 mm, dessus à 52 mm du sol ; 200 × 175 mm hors tout, chenilles de 60 mm de haut | Propulsion | Reçu, monté, mesuré |
 | Alimentation du Pi | Convertisseur abaisseur 5 V / 5 A à sortie USB (type XY-3606), entrée 20 V ou plus | Fournit le 5 V depuis la batterie | Commandé |
