@@ -257,7 +257,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       <thead><tr><th>Pièce</th><th>Modèle</th><th>Rôle</th><th>Où la trouver</th><th>Prix indicatif</th><th>État</th></tr></thead>
       <tbody>
         <tr><td>Ordinateur</td><td>Raspberry Pi 4 et carte microSD de 32 Go</td><td>Cerveau du robot</td><td>Revendeurs Raspberry Pi</td><td>60 à 90 CHF</td><td>Déjà là</td></tr>
-        <tr><td>Caméra principale</td><td>Raspberry Pi Camera Module 3 NoIR Wide : 12 mégapixels, mise au point automatique, champ de 120°, sans filtre infrarouge</td><td>Vidéo en direct, fixe, à l'avant de la coque</td><td>Revendeurs Raspberry Pi</td><td>15 à 35 CHF</td><td>Installée, vidéo validée sur le Pi</td></tr>
+        <tr><td>Caméra principale</td><td>Raspberry Pi Camera Module 3 NoIR Wide : 12 mégapixels, mise au point automatique, champ de 120°, sans filtre infrarouge</td><td>Vidéo en direct, fixe, à l'avant de la coque</td><td>Revendeurs Raspberry Pi</td><td>15 à 35 CHF</td><td>Retenue et installée : vidéo validée, mise au point automatique essayée, aucune sous-tension. La caméra « vision de nuit » essayée avant est écartée : elle mettait le Pi en sous-tension (code 0x50005 avec ses lampes, 0x50000 sans)</td></tr>
         <tr><td>Châssis</td><td>DFRobot Black Gladiator (ROB0153), deux moteurs 12 V de 320 tr/min (33GB-520) sans codeur, base en aluminium</td><td>Propulsion à chenilles</td><td><a href="https://www.bastelgarage.ch/black-gladiator-gelandegangiges-kettenfahrwerk-fur-raupenroboter">Bastelgarage</a></td><td>60 à 80 CHF</td><td>Reçu, monté</td></tr>
         <tr><td>Carte moteur</td><td>DFRobot DRI0002 (L298, 2 A par moteur) ; 47 × 53 mm, 26,6 mm de haut</td><td>Pilote les deux moteurs</td><td>Boutiques d'électronique</td><td>5 à 10 CHF</td><td>Reçue</td></tr>
         <tr><td>Alimentation du Pi</td><td>Convertisseur abaisseur 5 V / 5 A à sortie USB, type XY-3606, entrée 20 V ou plus</td><td>Fournit le 5 V depuis la batterie</td><td>Boutiques d'électronique</td><td>5 à 12 CHF</td><td>Commandé</td></tr>
@@ -296,7 +296,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <tr><td>Capteurs de vide</td><td>Quatre capteurs infrarouges à réflexion tournés vers le sol</td><td>Détecter une marche</td><td><a href="https://www.bastelgarage.ch/infrarot-sensor-tcrt5000-naherungsschalter-breakout-modul">Bastelgarage</a> (TCRT5000, portée 1 à 25 mm)</td><td>0, ou 10 à 20 CHF</td><td>Commandés</td></tr>
         <tr><td>Capteurs de proximité</td><td>Capteur à ultrasons HC-SR04 (prévu dans la coque)</td><td>Détecter un obstacle devant</td><td><a href="https://www.bastelgarage.ch/vl53l1x-tof-distance-sensor-up-to-4m">Bastelgarage</a> (VL53L1X)</td><td>0, ou 10 à 25 CHF</td><td>Déjà là</td></tr>
         <tr><td>Visserie de la coque</td><td>Vis M3 de 8 à 16 mm, écrous M3 : une vingtaine</td><td>Capot, plancher, ventilateurs</td><td><a href="https://www.bastelgarage.ch/m3-schraubensortiment-340stk-rostfrei-inox">Bastelgarage</a></td><td>5 à 10 CHF</td><td>Commandée</td></tr>
-        <tr><td>Mousse</td><td>Mousse adhésive de 6 mm</td><td>Cale la batterie sous le toit</td><td>Quincaillerie</td><td>5 CHF</td><td>Déjà là</td></tr>
+        <tr><td>Mousse</td><td>Mousse adhésive de 6 mm</td><td>Cale la batterie sous le toit (un morceau de 60 × 22 mm, à côté du passage du câble du lidar)</td><td>Quincaillerie</td><td>5 CHF</td><td>Déjà là</td></tr>
         <tr><td>Éclairage (facultatif)</td><td>Deux LED rouges de 5 mm, avec leurs résistances</td><td>Feux arrière (les phares avant sont remplacés par les deux lampes infrarouges)</td><td><a href="https://www.bastelgarage.ch/led-set-300-stuck-assortiert-3mm-5mm">Bastelgarage</a></td><td>3 CHF</td><td>Facultatif</td></tr>
       </tbody>
     </table>
@@ -310,9 +310,11 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <tr><td>Fil de puissance</td><td>Fil souple en silicone, 18 AWG (0,85 mm²), rouge et noir</td><td>Batterie, carte moteur, convertisseur, module de charge</td><td><a href="https://www.galaxus.ch/en/s5/product/pichler-silicone-cable-silicone-cable-awg18-085mm-pu-2m-rc-cables-plugs-21607250">Galaxus</a> (Pichler, 1 m rouge et 1 m noir : en prendre deux)</td><td>5 à 10 CHF pièce</td><td>Commandé</td></tr>
         <tr><td>Bornes de distribution</td><td>Bornes à levier Wago 221, deux à cinq entrées</td><td>Répartir le plus et la masse sans torsader les fils</td><td><a href="https://www.galaxus.ch/en/s4/product/wago-verbindungsklemmen-set-cable-joints-53702245">Galaxus</a> (assortiment Wago 221)</td><td>15 à 30 CHF</td><td>Commandées</td></tr>
         <tr><td>Fils de signal</td><td>Fils de prototypage de 20 cm, embouts femelle-femelle et mâle-femelle</td><td>Pi vers carte moteur, jauge, capteurs</td><td><a href="https://www.galaxus.ch/en/s1/product/purecrea-jumper-cable-cables-plugs-25475144">Galaxus</a> (Purecrea, 60 fils)</td><td>5 à 10 CHF</td><td>Commandés</td></tr>
-        <tr><td>Barre de niveau de batterie</td><td>Barrette de 8 LED adressables WS2812 (RGB), 54 × 10 × 3,5 mm, 5 V, à souder</td><td>Affichage lumineux du niveau de batterie à l'arrière de la coque (logiciel écrit, essayé en simulation seulement)</td><td><a href="https://www.galaxus.ch/en/s1/product/purecrea-neopixel-stick-8x-ws2812-rgb-led-active-electronic-components-36133359">Galaxus</a> (Purecrea Neopixel Stick)</td><td>Quelques CHF</td><td>Commandée</td></tr>
-        <tr><td>Alimentation des lampes infrarouges</td><td>Convertisseur DFRobot DC-DC Multi-Output, sortie fixe réglée sur 3,3 V par une pastille à ponter, 3 A, entrée 7,5 à 30 V</td><td>Alimente les deux lampes infrarouges depuis la batterie, sans passer par le Pi</td><td><a href="https://www.galaxus.ch/de/s1/product/dfrobot-dc-dc-multi-output-step-down-buck-converter-33v5v9v12v-entwicklungsboard-kit-24938044">Galaxus</a> (DFRobot)</td><td>Non vérifié</td><td>Commandé</td></tr>
-        <tr><td>Interrupteur général</td><td>Interrupteur à bascule pour courant continu, 12 V, 10 A ou plus, découpe d'environ 19 × 13 mm</td><td>Coupe la batterie sans ouvrir la coque</td><td>Boutiques d'électronique</td><td>3 à 8 CHF</td><td>À acheter</td></tr>
+        <tr><td>Barre de niveau de batterie</td><td>Barrette de 8 LED adressables WS2812 (RGB), 54 × 10 × 3,5 mm, 5 V, à souder</td><td>Affichage lumineux du niveau de batterie à l'arrière de la coque (logiciel écrit, essayé en simulation seulement ; l'installation active maintenant le bus SPI dont elle a besoin)</td><td><a href="https://www.galaxus.ch/en/s1/product/purecrea-neopixel-stick-8x-ws2812-rgb-led-active-electronic-components-36133359">Galaxus</a> (Purecrea Neopixel Stick)</td><td>Quelques CHF</td><td>Commandée</td></tr>
+        <tr><td>Alimentation des lampes infrarouges</td><td>Convertisseur DFRobot DC-DC Multi-Output, sortie fixe réglée sur 3,3 V par une pastille à ponter, 3 A, entrée 7,5 à 30 V</td><td>Alimente les deux lampes infrarouges depuis la batterie, sans passer par le Pi. Pas de commande par le logiciel en V1 : les lampes s'allument seules dans le noir ; aucun transistor adapté n'a encore été trouvé</td><td><a href="https://www.galaxus.ch/de/s1/product/dfrobot-dc-dc-multi-output-step-down-buck-converter-33v5v9v12v-entwicklungsboard-kit-24938044">Galaxus</a> (DFRobot)</td><td>Non vérifié</td><td>Commandé</td></tr>
+        <tr><td>Interrupteur général</td><td>Interrupteur à bascule pour courant continu, 12 V, 10 A ou plus, découpe d'environ 19 × 13 mm, 18 mm de profondeur au plus sans ses cosses</td><td>Arrêt complet : coupe la batterie. Logé sous la queue, bascule vers le bas, hors de vue</td><td>Boutiques d'électronique</td><td>3 à 8 CHF</td><td>À acheter</td></tr>
+        <tr><td>Microrupteur du panneau STOP</td><td>Goobay, inverseur unipolaire à long levier à galet, 250 V 5 A. Dimensions pas encore connues : à mesurer à l'arrivée</td><td>Contact du panneau STOP du dessus : borne C sur la broche 30 (masse), borne NC sur la broche 29 (GPIO 5)</td><td><a href="https://www.galaxus.ch/en/s1/product/goobay-mikroschalter-buttons-switches-14170082">Galaxus</a> (article 14170082)</td><td>Non vérifié</td><td>Commandé</td></tr>
+        <tr><td>Vis du microrupteur</td><td>2 vis de 12 mm et 2 écrous, au diamètre des trous du microrupteur (M2 ou M2,5 selon le modèle reçu)</td><td>Fixent le microrupteur sur son appui à fentes, sous le toit</td><td>Quincaillerie</td><td>Quelques CHF</td><td>À prévoir après mesure</td></tr>
         <tr><td>Microphone</td><td>Module microphone numérique SPH0645 (I2S), 50 Hz à 15 kHz, carte d'environ 17 × 13 mm, sur les broches du Pi</td><td>Capter les sons de la pièce, robot à l'arrêt (logiciel à écrire)</td><td>Boutiques d'électronique</td><td>5 à 15 CHF</td><td>Reporté (introuvable en Suisse à prix raisonnable) ; la loge reste prévue</td></tr>
         <tr><td>Connecteurs groupés</td><td>Boîtiers et contacts au pas de 2,54 mm, avec pince à sertir</td><td>Regrouper les fils en nappes qui ne se branchent que d'une façon</td><td><a href="https://www.digitec.ch/en/s1/product/purecrea-dupont-crimp-stecker-und-buchsen-set-620-stueck-cables-plugs-36133391">Digitec</a> (Purecrea, 620 pièces)</td><td>20 à 35 CHF</td><td>Commandés</td></tr>
         <tr><td>Gaine thermorétractable</td><td>Assortiment de diamètres</td><td>Isoler chaque soudure</td><td><a href="https://www.digitec.ch/en/s1/product/purecrea-schrumpfschlauch-set-320x-heat-shrink-tubing-46592683">Digitec</a> (Purecrea, 320 pièces)</td><td>5 à 10 CHF</td><td>Commandée</td></tr>
@@ -342,7 +344,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
     <table>
       <thead><tr><th>Pièce</th><th>Modèle</th><th>Rôle</th><th>Où la trouver</th><th>Prix indicatif</th><th>État</th></tr></thead>
       <tbody>
-        <tr><td>Lidar</td><td>Lidar rotatif 360° pour amateurs, type RPLIDAR C1 ou LD19, liaison USB</td><td>Mesure les distances autour du robot pour dresser la carte</td><td>Boutiques de robotique</td><td>70 à 120 CHF</td><td>Étape 2</td></tr>
+        <tr><td>Lidar</td><td>RPLIDAR C1 retenu (lidar rotatif 360°, liaison USB) ; solution de repli notée : Waveshare D500</td><td>Mesure les distances autour du robot pour dresser la carte</td><td>Boutiques de robotique</td><td>70 à 120 CHF</td><td>Étape 2 : en rupture de stock partout, on attend son retour ; pas nécessaire avant l'étape 2</td></tr>
         <tr><td>Mesure des rotations</td><td>Centrale inertielle, type MPU-6050 ou BNO055</td><td>Suit les rotations du robot entre deux mesures du lidar</td><td>Boutiques d'électronique</td><td>5 à 35 CHF</td><td>Étape 2</td></tr>
         <tr><td>Codeurs</td><td>Moteurs à codeur compatibles avec le châssis, ou codeurs à ajouter</td><td>Mesure la distance parcourue par chaque chenille</td><td>À choisir une fois le châssis en main</td><td>À chiffrer</td><td>Étape 2 : les moteurs livrés n'en ont pas</td></tr>
       </tbody>
@@ -460,6 +462,17 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
       </tbody>
     </table>
   </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Panneau STOP (microrupteur)</th><th>Relié à</th><th>Broche du Pi</th></tr></thead>
+      <tbody>
+        <tr><td class="num">NC</td><td>GPIO 5 : contact normalement fermé, conseillé (un fil coupé arrête aussi le robot)</td><td class="num">29</td></tr>
+        <tr><td class="num">C</td><td>Masse</td><td class="num">30</td></tr>
+        <tr><td class="num">NO</td><td>Non branché</td><td class="num">aucune</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Les deux fils du panneau STOP passent par une petite prise à deux broches près du Pi, pour que le capot se soulève toujours.</p>
 
   <h3>Quatre points à ne pas rater</h3>
   <ul>
@@ -477,27 +490,32 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
     <img src="{{IMG:carenage}}" alt="Modèle 3D du robot vu de l'avant, sans sa base : une coque vert olive large et basse au-dessus des chenilles, un lidar cylindrique au centre du toit, un petit logement de caméra sur le bord avant du nez, les deux yeux du capteur à ultrasons juste en dessous et une lampe infrarouge ronde à chaque coin bas">
     <figcaption>Le concept V1, vu de l'avant, sans la base de recharge. Plusieurs cotes sont encore supposées (lidar, convertisseur, moteurs sous la plaque).</figcaption>
   </figure>
+  <figure>
+    <img src="{{IMG:carenage-arriere}}" alt="Modèle 3D du robot vu de trois quarts arrière : derrière le lidar, un panneau orange affleurant le toit vert, entouré d'un jeu fin, avec le mot STOP incrusté en noir ; juste derrière, la fenêtre verte de la barre de niveau de batterie, puis la queue noire avec ses deux grilles de ventilateur et ses deux feux rouges">
+    <figcaption>Vu de l'arrière : le panneau STOP, qui fait partie du toit, puis la barre de niveau de batterie. L'interrupteur général est sous la queue et ne se voit pas d'ici.</figcaption>
+  </figure>
   <p>Le modèle 3D se consulte et se fait tourner en ligne. Les fichiers à imprimer seront ajoutés au dépôt quand les cotes seront validées.</p>
 
   <h3>Ce que la coque contient</h3>
   <ul>
     <li><strong>Plancher, nez et queue</strong> : le plancher porte quatre pieds imprimés avec lui, de 16 × 16 mm et 12 mm de haut, élargis à 22 mm là où ils rejoignent le plancher. Ils se posent sur la plaque du châssis, sur ses quatre trous mesurés. Chaque pied reçoit par-dessous une vis M4 de 10 mm, qui traverse la plaque et se visse dans un écrou M4 glissé dans une fente sur le côté du pied ; il reste 4,3 mm de plastique de chaque côté de l'écrou et 3 mm dessous. Le plancher passe toujours 4 mm au-dessus des chenilles. La tenue de ces pieds n'est ni calculée ni essayée : elle dépend du sens des couches à l'impression, et le plancher demandera des supports entre les pieds. Les entretoises en laiton M2 déjà reçues, trop fines pour porter la coque, servent à la caméra, aux lampes infrarouges et à la jauge.</li>
-    <li><strong>Capot vert</strong> : il se soulève par le dessus après quatre vis M3 sur les épaules, avec le lidar dessus. C'est l'accès à la batterie et aux cartes.</li>
-    <li><strong>Batterie</strong> : à plat sur le plancher, sous la partie centrale, décalée de 10 mm vers la gauche, dans un rebord de 10 mm. Une plaque isolante rigide de 1 mm est posée dessous, et une mousse souple de 5 mm, comprimée de moitié, la cale sous le toit. Plus aucune vis ne traverse le plancher sous la batterie : les vis des pieds s'arrêtent 6 mm sous le dessus du plancher.</li>
-    <li><strong>Interrupteur général</strong> : à l'arrière droit, sous le feu, accessible sans ouvrir la coque. Il coupe la batterie après le fusible. Le modèle n'est pas encore choisi : il doit supporter le courant continu de la batterie.</li>
+    <li><strong>Capot vert</strong> : il se soulève par le dessus après quatre vis M3 sur les épaules, avec le lidar, le panneau STOP et son microrupteur. C'est l'accès à la batterie et aux cartes.</li>
+    <li><strong>Batterie</strong> : à plat sur le plancher, sous la partie centrale, décalée de 10 mm vers la gauche, dans un rebord de 10 mm. Une plaque isolante rigide de 1 mm est posée dessous, et une mousse souple de 5 mm, comprimée de moitié, la cale sous le toit ; ce morceau de mousse a été avancé et raccourci (60 × 22 mm), parce que le toit de l'arrière est devenu le panneau STOP, qui bouge. Plus aucune vis ne traverse le plancher sous la batterie : les vis des pieds s'arrêtent 6 mm sous le dessus du plancher.</li>
+    <li><strong>Interrupteur général (arrêt complet)</strong> : sous la queue, hors de vue, bascule tournée vers le bas, dans un creux, comme sous le robot tondeuse qui a servi de modèle. Il est dans un petit logement imprimé avec le plancher, juste derrière la plaque du châssis, à côté de la patte arrière, du côté de la carte moteur. Un rebord sur trois côtés descend 2 mm plus bas que le cadre de l'interrupteur, et une petite rampe ferme l'arrière, là où le doigt arrive. Le cadre est à 41 mm du sol, le bas du logement à 39 mm. On l'atteint au toucher sans retourner le robot, en glissant un doigt par l'arrière, paume vers le haut, par-dessus la barre des capteurs de vide. Il se trouve entre les extrémités arrière des deux chenilles : le logement est à 19 mm de la face intérieure de la chenille la plus proche, et le doigt passe donc à environ 2 cm d'elle. Il ne s'utilise que robot arrêté ; ce n'est pas un arrêt d'urgence. L'accès est étroit : la barre des capteurs passe 6 mm derrière le logement et 10 mm plus bas. À l'intérieur, le corps de l'interrupteur s'arrête 6 mm sous le dessus du plancher, juste sous un ventilateur et à 5 mm derrière la batterie ; la place pour ses cosses et ses fils est donc comptée, et dépendra du modèle. Il coupe la batterie après le fusible. Le modèle n'est pas choisi : il doit supporter le courant continu de la batterie. L'ancienne découpe à l'arrière, sous le feu, est refermée. Rien de cela n'est essayé.</li>
+    <li><strong>Panneau STOP (arrêt du mouvement)</strong> : ce n'est pas une pièce posée sur la coque, c'est un panneau du toit lui-même, derrière le lidar. Il mesure 94,6 × 30,3 mm, affleure le toit, et un jeu régulier de 0,7 mm l'entoure sur trois côtés, comme un panneau de carrosserie ; rien ne dépasse. Il est orange, avec le mot STOP incrusté à fleur en noir (lettres de 14 mm, lisibles depuis l'arrière). Il garde 4 mm de marge avec la collerette du lidar, avec les arêtes de la partie centrale et avec le bord arrière du capot ; la fenêtre de la barre de batterie, 6 mm plus loin, lui est parallèle. La charnière est cachée : sur ses 4 mm avant, le panneau n'est qu'une peau de 0,8 mm, d'une pièce avec le toit, qui plie et sert aussi de ressort de rappel ; une fine rainure y prolonge le dessin du jeu. Quand on appuie, le bord arrière descend de 2,2 mm jusqu'à une butée du capot, et le dessous du panneau appuie directement sur le galet du microrupteur, qui descend d'environ 1,6 mm. Le microrupteur est vissé sous le toit du côté de la carte moteur, à 23 mm derrière la charnière et à 37 mm du milieu, sur un appui qui pend de la bande de toit arrière ; deux fentes verticales permettent de le monter ou de le descendre jusqu'à ce que le galet touche juste le panneau, puisque le modèle commandé n'est pas encore mesuré. Un appui près de la charnière ne fait presque rien : il faut appuyer sur la moitié arrière. La butée n'existe que du côté du microrupteur : un appui sur le coin arrière opposé, à 84 mm du galet, fait descendre le galet de la même course si le panneau reste rigide, mais le panneau peut se tordre et il ne reste alors que 0,8 mm au-dessus de la batterie ; ce n'est pas calculé. Le panneau est au-dessus de la batterie sur presque toute sa surface. Il est à 111 mm du sol, 38 mm sous le faisceau supposé du lidar. Impression : le panneau et ses lettres s'impriment en même temps que le capot, d'une seule pièce, par changement de couleur (l'imprimante commandée le permet) ; en une seule couleur, le mot STOP serait à peindre. Le toit du capot demande des supports à l'intérieur, la peau de la charnière aussi. La souplesse de cette peau, sa tenue dans le temps et le toucher ne sont ni calculés ni essayés.</li>
     <li><strong>Caméra</strong> : un petit logement posé sur le bord avant du nez, juste au-dessus des deux yeux du capteur à ultrasons. Il ne contient que la Camera Module 3 NoIR Wide, vissée sur deux plots par ses trous M2 ; sa nappe repart vers l'arrière par une fente. Le logement fait 32 mm de large et son sommet est à 118,5 mm du sol, soit 18,5 mm plus bas qu'avant ; l'objectif est à 100,5 mm du sol. Un rebord au-dessus et un en dessous dépassent de 3 mm devant l'objectif, pour qu'un bord de table les rencontre en premier ; ils restent hors du champ de 120°. La mise au point automatique a été essayée et fonctionne.</li>
     <li><strong>Éclairage infrarouge</strong> : les deux lampes récupérées sur la caméra « vision de nuit » prennent la place des phares, aux deux coins bas du nez, à environ 30 mm de la caméra. Elles ne sont ni fixées à la caméra ni en contact avec elle, et leurs fils ne passent pas par elle. Chaque lampe est couchée, ses deux pattes vers l'extérieur, parce que le nez n'est pas assez haut pour la loger debout ; elle se visse par deux vis M2 sur deux plots. Son ouverture laisse 1 mm d'air autour de la lentille, et une encoche laisse son capteur de luminosité voir la pièce. Les lampes étant identiques, le capteur est en haut à droite et en bas à gauche. Elles sont à alimenter à part du Pi, en 3,3 V (3,21 V mesurés entre les deux pattes, le plus sur la patte voisine du capteur de luminosité). Leurs dimensions sont relevées sur des photos au pied à coulisse, donc approximatives (lentille d'environ 20,5 mm, carte d'environ 23 mm de large, deux pattes sur 18,5 mm, un peu plus de 14 mm d'épaisseur). Il ne reste que 1 mm entre le dos des lampes et le Raspberry Pi tel qu'il est dessiné.</li>
     <li><strong>Microphone</strong> : les lampes ont pris sa place sur le nez. Sa loge est maintenant dans la jambe avant, sous le nez, hors de la coque et donc hors du flux d'air des ventilateurs. Elle s'ouvre sur le côté gauche de la jambe, se ferme par un bouchon de mousse, et écoute par un trou de 2 mm en façade, à environ 45 mm du sol. Elle accepte une carte jusqu'à 17 × 13 × 3 mm. Basse et proche des chenilles, elle sert à l'écoute robot à l'arrêt.</li>
     <li><strong>Cartes</strong> : toutes à plat dans la coque. Le Pi en travers à l'avant ; carte moteur et convertisseur sur l'épaule droite. La carte moteur (47 × 53 mm relevés sur photo, 26,6 mm de haut mesurés) repose sur quatre plots de 2 mm, à 8,5 mm de la batterie, ses ailettes tournées vers le ventilateur arrière droit ; le convertisseur a tourné d'un quart de tour pour lui laisser 12 mm d'air ; jauge à l'avant droit ; module de charge et centrale inertielle sur l'épaule gauche.</li>
     <li><strong>Aération</strong> : l'air entre par des fentes du plancher et des flancs avant, longe la batterie et sort à l'arrière par deux emplacements de ventilateur de 30 mm, derrière des grilles étroites. Un emplacement sans ventilateur sert d'aération. Le débit n'est pas calculé.</li>
     <li><strong>Avant</strong> : caméra fixe dans son petit logement, capteur à ultrasons HC-SR04 juste en dessous, une lampe infrarouge à chaque coin bas. Le capteur à ultrasons reste au milieu de la face avant : les biseaux noirs des coins font 32 mm de long et regardent à 39° sur le côté, alors que sa carte mesure 45 mm et doit viser droit devant.</li>
-    <li><strong>Lidar</strong> : au centre du toit, sur une collerette. Son faisceau passe vers 149 mm du sol (hauteur supposée) ; rien d'autre ne dépasse 114 mm.</li>
-    <li><strong>Barre de niveau de batterie</strong> : barrette de 8 LED sous le toit de la queue, visible de dessus et de derrière quand le robot est sur sa base. Barre verte fixe selon le niveau, orange sous 20 %, rouge clignotante sous 10 % ; en charge, elle se remplit en boucle, puis reste toute verte quand la batterie est pleine. Le logiciel est écrit, essayé en simulation seulement.</li>
+    <li><strong>Lidar</strong> : au centre du toit, sur une collerette. Son faisceau passe vers 149 mm du sol (hauteur supposée) ; rien d'autre ne dépasse 118,5 mm. Le modèle retenu est le RPLIDAR C1, pas encore acheté (en rupture de stock).</li>
+    <li><strong>Barre de niveau de batterie</strong> : barrette de 8 LED sous le toit de la queue, visible de dessus et de derrière quand le robot est sur sa base. Barre verte fixe selon le niveau, orange sous 20 %, rouge clignotante sous 10 % ; en charge, elle se remplit en boucle, puis reste toute verte quand la batterie est pleine. Le logiciel est écrit, essayé en simulation seulement ; l'installation active le bus SPI.</li>
     <li><strong>Capteurs d'ambiance</strong> (température, humidité, plus tard) : une petite cage ouverte sous la plaque, entre les moteurs.</li>
     <li><strong>Capteurs de vide</strong> : sur deux pattes, à l'avant et à l'arrière, à 21 mm du sol.</li>
     <li><strong>Contacts de recharge</strong> : sous le nez, sur une patte imprimée, avec un petit aimant pour l'interrupteur de la base.</li>
     <li><strong>Matière</strong> : PETG ordinaire pour les essais. Un PETG ignifugé (V-0) reste à envisager pour la coque définitive, puisqu'elle entoure une batterie.</li>
-    <li><strong>Encombrement</strong> : 180 mm de large, 176 mm de long, 160 mm de haut avec le lidar (118,5 mm au logement de la caméra), environ 2 kg. Centre de gravité estimé à 5 mm derrière le milieu, 1 mm à gauche et 61 mm du sol.</li>
+    <li><strong>Encombrement</strong> : 180 mm de large, 176 mm de long, 160 mm de haut avec le lidar (118,5 mm au logement de la caméra), environ 2,1 kg. Centre de gravité estimé à 5 mm derrière le milieu, 1 mm à gauche et 61 mm du sol.</li>
   </ul>
 
   <h3>La base de recharge</h3>
@@ -509,13 +527,15 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 
   <h3>Points encore ouverts</h3>
   <ul>
-    <li><strong>Cotes supposées</strong> : entraxe des trous de la carte moteur (40 × 46 mm supposés), convertisseur, lidar, capteur à ultrasons et position des moteurs sous la plaque. À mesurer avant toute impression.</li>
-    <li><strong>Jeux serrés</strong> : 4 mm au-dessus des chenilles, environ 3 mm entre les ailettes de la carte moteur et le toit, 2 mm entre le coin de cette carte et le flanc du capot, 1 mm entre le convertisseur et le capot comme entre le convertisseur et le Pi, 0,5 mm sous les ventilateurs, 1,5 mm entre le module de charge et le capot, 3 mm entre le Pi et la batterie. Le Pi sera alimenté par un câble USB-C coudé.</li>
+    <li><strong>Cotes supposées</strong> : entraxe des trous de la carte moteur (40 × 46 mm supposés), convertisseur, lidar, capteur à ultrasons, microrupteur du panneau STOP, interrupteur général et position des moteurs sous la plaque. À mesurer avant toute impression.</li>
+    <li><strong>Encore à mesurer par vous</strong> : l'entraxe des trous de la carte moteur ; le dessous du châssis, pour situer les moteurs par rapport aux quatre têtes de vis des pieds et au logement de l'interrupteur ; le microrupteur à son arrivée (corps, entraxe et diamètre des trous, hauteur du galet).</li>
+    <li><strong>Jeux serrés</strong> : 4 mm au-dessus des chenilles, environ 3 mm entre les ailettes de la carte moteur et le toit, 2 mm entre le coin de cette carte et le flanc du capot, 1 mm entre le convertisseur et le capot comme entre le convertisseur et le Pi, 0,5 mm sous les ventilateurs, 1,5 mm entre le module de charge et le capot, 3 mm entre le Pi et la batterie, 0,8 mm entre le panneau STOP enfoncé et la batterie, environ 1,5 mm entre les têtes de vis du microrupteur et les ailettes de la carte moteur, 0,3 mm entre le logement de l'interrupteur général et le bord de la plaque du châssis. Le Pi sera alimenté par un câble USB-C coudé.</li>
     <li><strong>Franchissement de la nervure de la base</strong> : le contact avant du robot doit se soulever de 1,2 mm de plus en se garant. Pas essayé.</li>
     <li><strong>Pas de poignées</strong> : le robot se porte par la coque, éteint, les doigts loin des chenilles.</li>
     <li><strong>Pattes des capteurs de vide</strong> : elles dépassent d'environ 22 mm devant et derrière les chenilles et toucheront un seuil haut avant elles.</li>
     <li><strong>Base</strong> : rien ne l'empêche encore de glisser quand le robot la pousse.</li>
-    <li><strong>Impression</strong> : le nez et la queue ont des porte-à-faux qui demandent des supports.</li>
+    <li><strong>Impression</strong> : le nez et la queue ont des porte-à-faux qui demandent des supports. L'appui du microrupteur et la butée pendent sous le toit du capot, qui demande déjà des supports à l'intérieur s'il est imprimé à l'endroit.</li>
+    <li><strong>Chaleur des lampes infrarouges</strong> : pas évaluée, dans un nez fermé à 1 mm du Pi.</li>
     <li>Rien ne prouve que les capteurs de vide arrêtent le robot à temps au bord d'une marche : à essayer sur le vrai robot, loin de l'escalier d'abord.</li>
     <li>Les flancs des chenilles restent ouverts : doigts, cheveux et animaux doivent en rester éloignés.</li>
     <li>La coque et la base n'ont été vérifiées par aucune personne qualifiée. C'est à faire avant de laisser le robot rouler ou se recharger seul.</li>
@@ -536,6 +556,10 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
         <tr><td>Dimensions de la caméra et longueur de sa nappe</td><td>Logement de la caméra dans le nez</td><td>25 × 24 mm</td></tr>
         <tr><td>Dimensions et perçages du lidar</td><td>Collerette au centre du toit</td><td>56 × 56 × 41 mm (RPLIDAR C1)</td></tr>
         <tr><td>Dimensions des capteurs de vide et de proximité</td><td>Logements et fenêtres</td><td>À relever</td></tr>
+        <tr><td>Microrupteur du panneau STOP</td><td>Appui sous le toit, hauteur du galet</td><td>Corps de 20 × 10 × 6,4 mm, deux trous à 9,5 mm, galet 3,5 mm au-dessus du corps : supposé, à mesurer à l'arrivée</td></tr>
+        <tr><td>Interrupteur général</td><td>Logement sous la queue</td><td>Découpe de 19 × 13 mm, 18 mm de profondeur : supposé, modèle à choisir</td></tr>
+        <tr><td>Entraxe des trous de la carte moteur</td><td>Plots de la carte</td><td>40 × 46 mm supposés : à mesurer</td></tr>
+        <tr><td>Dessous du châssis</td><td>Vis des pieds, logement de l'interrupteur</td><td>Position des moteurs par rapport aux quatre trous : à relever (photo du dessous)</td></tr>
         <tr><td>Volume d'impression de l'imprimante</td><td>Découpe de la coque en pièces imprimables</td><td>256 × 256 × 256 mm (Bambu Lab P2S) : connu</td></tr>
       </tbody>
     </table>
@@ -639,6 +663,9 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
         <tr><td class="num">BUDDYGUARD_BATTERY_CAPACITY_AH</td><td class="num">4.0</td><td>Capacité de la batterie, en ampères-heures</td></tr>
         <tr><td class="num">BUDDYGUARD_BATTERY_SHUNT_OHMS</td><td class="num">0.01</td><td>Résistance de mesure du module de la jauge : 0.01 pour le Gravity INA219, 0.1 pour la plupart des autres cartes INA219</td></tr>
         <tr><td class="num">BUDDYGUARD_BATTERY_INVERT</td><td class="num">0</td><td>Mettre 1 si la jauge annonce une décharge quand le robot est en charge</td></tr>
+        <tr><td class="num">BUDDYGUARD_LED_BAR</td><td class="num">auto</td><td>Barre de niveau de batterie : <code>spi</code>, <code>mock</code>, <code>none</code> ou <code>auto</code> (utilisée si le bus SPI est disponible et qu'une jauge répond). Écrit, essayé en simulation seulement</td></tr>
+        <tr><td class="num">BUDDYGUARD_STOP_BUTTON_PIN</td><td class="num">0</td><td>Numéro GPIO du panneau STOP : <code>5</code> pour l'activer (broche 29, masse en broche 30) ; <code>0</code> : pas de panneau. Écrit, essayé en simulation seulement</td></tr>
+        <tr><td class="num">BUDDYGUARD_STOP_BUTTON_CONTACT</td><td class="num">nc</td><td>Contact utilisé sur le microrupteur : <code>nc</code> (normalement fermé, conseillé) ou <code>no</code> (normalement ouvert)</td></tr>
         <tr><td class="num">BUDDYGUARD_SESSION_DAYS</td><td class="num">30</td><td>Durée d'une session ouverte avec mot de passe et code</td></tr>
       </tbody>
     </table>
@@ -710,7 +737,13 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
   <h3>Le robot</h3>
   <ul>
     <li>Arrêt automatique après une demi-seconde sans ordre.</li>
-    <li>Interrupteur général prévu à l'arrière de la coque, pour couper la batterie sans rien ouvrir.</li>
+    <li><strong>Deux niveaux d'arrêt</strong>, comme sur un robot tondeuse :
+      <ul>
+        <li><strong>Panneau STOP, sur le dessus</strong> : il n'arrête que le mouvement, et il passe par le logiciel du Pi. Un appui coupe les moteurs aussitôt ; le pilotage reste bloqué tant que le panneau n'est pas relâché <em>et</em> que « Réarmer » n'a pas été touché dans l'interface. Le reste du robot continue de fonctionner. Si le Pi est figé, il ne coupe rien. Logiciel écrit, essayé en simulation seulement ; désactivé d'origine (<code>BUDDYGUARD_STOP_BUTTON_PIN=5</code> pour l'activer).</li>
+        <li><strong>Interrupteur général, sous la queue</strong> : c'est l'arrêt complet, il coupe la batterie. Il s'utilise robot à l'arrêt : il faut passer un doigt sous la queue, à environ 2 cm d'une chenille. Ce n'est pas un arrêt d'urgence.</li>
+      </ul>
+    </li>
+    <li>Rien ne détecte encore que le robot est soulevé : si on le soulève pendant qu'il est piloté, les chenilles continuent de tourner. Appuyer d'abord sur le panneau STOP ou sur Stop dans l'interface.</li>
     <li>Puissance limitée à 70 % d'origine.</li>
     <li>Premier essai toujours chenilles dans le vide.</li>
     <li>Rien n'arrête encore les moteurs si une chenille se coince, et rien ne détecte un escalier : des capteurs de vide et de proximité sont prévus dans le carénage, pas encore câblés ni programmés.</li>
@@ -724,7 +757,7 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
         <tr><td>Batterie posée sur deux têtes de vis reliées par le châssis</td><td>Vis fraisées à fleur, plaque isolante de 1 mm, mousse comprimée</td><td>À vérifier au montage : aucune tête ne doit dépasser</td></tr>
         <tr><td>Coque en PETG ordinaire autour de la batterie et des cartes</td><td>Rien dans le dessin</td><td>Imprimer plancher et capot en PETG ignifugé V-0 pour la version définitive</td></tr>
         <tr><td>Carte moteur (L298) qui peut surchauffer près de la batterie</td><td>Éloignée à 8,5 mm de la batterie, sur plots, ailettes vers le ventilateur</td><td>Environ 3 mm seulement au-dessus de ses ailettes ; arrêt logiciel sur blocage des moteurs à écrire</td></tr>
-        <tr><td>Pas de coupure de courant accessible</td><td>Interrupteur général à l'arrière</td><td>Blocage des moteurs quand on soulève le robot, à écrire</td></tr>
+        <tr><td>Pas de coupure de courant accessible</td><td>Interrupteur général, d'abord à l'arrière, maintenant sous la queue ; panneau STOP sur le dessus pour le mouvement (ajoutés après la revue, pas revus)</td><td>Blocage des moteurs quand on soulève le robot, à écrire ; l'interrupteur sous la queue s'atteint près d'une chenille</td></tr>
         <tr><td>Plages de la base sous tension en permanence et trop exposées</td><td>Plages écartées, nervures plus hautes, emplacements du fusible et de la carte de commutation</td><td>Circuit de commutation à concevoir ; bloc ouvert par-dessous</td></tr>
       </tbody>
     </table>
@@ -735,7 +768,8 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
     <li>Pour un robot qui reste des semaines sur sa base, régler le module de charge vers 13,8 V plutôt que 14,4 V.</li>
     <li>Les capteurs de vide sont trop près des chenilles pour arrêter le robot à pleine vitesse : limiter la vitesse près des marches.</li>
     <li>La fixation du lidar n'est pas dessinée : ne pas soulever le robot par lui.</li>
-    <li>L'exposition des yeux aux lampes infrarouges de très près n'a pas été évaluée : ne pas les fixer de près quand elles sont allumées.</li>
+    <li>L'exposition des yeux aux lampes infrarouges de très près n'a pas été évaluée, leur échauffement non plus : ne pas les fixer de près quand elles sont allumées.</li>
+    <li>La revue de sécurité du modèle date d'avant le nouveau nez, les pieds imprimés, l'interrupteur sous la queue et le panneau STOP : elle est à refaire.</li>
   </ul>
   <h3>La batterie</h3>
   <ul>
@@ -834,6 +868,8 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
         <tr><td>« Flux vidéo indisponible »</td><td>Caméra absente ou nappe mal enfoncée</td><td><code>rpicam-hello --list-cameras</code>, puis <code>journalctl -u mediamtx -n 30</code></td></tr>
         <tr><td>« Hors ligne » dans l'interface</td><td>Pi éteint ou hors du Wi-Fi</td><td>Vérifier l'alimentation et le réseau</td></tr>
         <tr><td>Un côté tourne à l'envers</td><td>Fils du moteur inversés</td><td>Échanger les deux fils sur le bornier</td></tr>
+        <tr><td>Le Pi ne démarre pas sur un chargeur USB-C puissant (96 W essayé)</td><td>Particularité connue de la prise USB-C du Pi 4 avec les câbles à puce (« e-marked ») : le chargeur ne le reconnaît pas</td><td>Utiliser l'alimentation officielle du Pi, ou un câble USB-A vers USB-C</td></tr>
+        <tr><td><code>vcgencmd get_throttled</code> répond autre chose que <code>0x0</code></td><td>Sous-tension : relevé 0x50005 avec la caméra « vision de nuit » et ses lampes, 0x50000 sans les lampes, 0x0 avec la Camera Module 3</td><td>Ne rien alimenter de gourmand par le Pi ; les lampes infrarouges ont leur propre convertisseur 3,3 V</td></tr>
         <tr><td>Le Pi redémarre quand les moteurs partent</td><td>Chute de tension</td><td>Vérifier le convertisseur et la section des fils</td></tr>
       </tbody>
     </table>
@@ -850,6 +886,16 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
     <li><strong>Logiciel</strong> : passage à ROS 2, avec <code>slam_toolbox</code> pour la carte et Nav2 pour la navigation.</li>
     <li><strong>Carénage</strong> : déjà prévu pour. Le lidar a sa collerette au centre du toit et la centrale inertielle sa place dans la coque.</li>
     <li><strong>Interface</strong> : un écran avec la carte, la position du robot, et un point à toucher pour l'y envoyer.</li>
+  </ul>
+  <h3>Ce qui reste à écrire ou à vérifier pour la V1</h3>
+  <ul>
+    <li><strong>Détection du soulèvement</strong> : pas écrite. Les chenilles continuent de tourner si on soulève le robot pendant qu'il est piloté.</li>
+    <li><strong>Arrêt sur blocage</strong> d'une chenille : pas écrit.</li>
+    <li><strong>Plafond de vitesse</strong> près des marches et dans les pièces étroites : pas écrit.</li>
+    <li><strong>Panneau STOP et barre de batterie</strong> : logiciels écrits, essayés en simulation seulement ; à essayer sur le robot une fois câblés.</li>
+    <li><strong>Lampes infrarouges</strong> : échauffement et exposition des yeux non évalués ; pas de commande par le logiciel.</li>
+    <li><strong>Revue de sécurité du modèle 3D</strong> : à refaire, elle date d'avant les derniers changements.</li>
+    <li><strong>Lidar</strong> : RPLIDAR C1 retenu, en rupture de stock ; Waveshare D500 en solution de repli. Il ne sert qu'à l'étape 2.</li>
   </ul>
   <h3>Plusieurs robots : un hub commun</h3>
   <p>Aujourd'hui chaque robot sert sa propre interface. Avec plusieurs robots, un hub prendra le relais : une seule adresse et une seule connexion, des robots qui s'annoncent eux-mêmes, les commandes qui passent par le hub et la vidéo qui reste en direct entre le navigateur et le robot. L'arrêt automatique sur perte de liaison reste dans chaque robot. Rien n'est écrit : ce sera fait quand un deuxième robot existera.</p>

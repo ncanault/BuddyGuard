@@ -77,6 +77,14 @@ qui finit dans un meuble. Trois protections se cumulent :
 
 La puissance est aussi bridée à 70 % par défaut (`BUDDYGUARD_MAX_SPEED`).
 
+Un panneau STOP est prévu sur le dessus de la coque (`buddyguard/stopbutton.py`,
+écrit, essayé en simulation seulement, désactivé d'origine :
+`BUDDYGUARD_STOP_BUTTON_PIN=5`). Il n'arrête que le mouvement : les moteurs
+sont coupés aussitôt et le pilotage reste bloqué tant que le panneau n'est pas
+relâché et que « Réarmer » n'a pas été touché dans l'interface. Il passe
+par le logiciel : si le Pi est figé, il ne coupe rien. L'arrêt complet est
+l'interrupteur général sous la queue, qui coupe la batterie.
+
 ### Accès distant : Tailscale
 
 Le robot n'est jamais exposé sur Internet : aucun port à ouvrir sur la box.
@@ -186,7 +194,9 @@ lectures ratées de suite, l'interface n'affiche rien.
 - Lire les capteurs de vide et de proximité prévus dans le carénage, ni
   couper les moteurs sur une chenille bloquée : à écrire quand ils seront
   câblés.
-- Piloter le ventilateur.
+- Piloter le ventilateur, ni les lampes infrarouges (elles s'allument seules
+  dans le noir).
+- Détecter que le robot est soulevé, ni plafonner la vitesse près des marches.
 - Revenir seul à la base quand la batterie est basse : la jauge ne fait
   qu'afficher le niveau.
 - Cartographie, déplacements autonomes, retour à la base : étape 2, avec un

@@ -26,17 +26,18 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Recharge | Base imprimée à deux plages sur ressort, languette entre les chenilles, panneau à repère, logement d'interrupteur magnétique ; adaptateur secteur du Dyson (17,85 V / 3 A mesurés) ; à bord : diode et module abaisseur réglé à 14,4 V / 2 A | Recharge du robot posé sur sa base | Dessinée en 3D ; partie électrique à concevoir |
 | Recharge à bord | Module abaisseur XL4015 à limitation de courant, diode Schottky 1N5822 | Charge la batterie depuis les contacts | Commandé |
 | Jauge de batterie | Module INA219 (I2C), sur le fil plus de la batterie | Niveau de la batterie, détection de la charge | Commandé ; logiciel écrit, pas encore essayé sur le robot |
-| Barre de niveau de batterie | Barrette de 8 LED adressables WS2812 RGB (Purecrea Neopixel Stick, 54 × 10 × 3,5 mm), 5 V, données sur la broche 19 (GPIO10) | Affiche le niveau de la batterie à l'arrière de la coque | Commandée ; logiciel écrit, essayé en simulation seulement |
+| Barre de niveau de batterie | Barrette de 8 LED adressables WS2812 RGB (Purecrea Neopixel Stick, 54 × 10 × 3,5 mm), 5 V, données sur la broche 19 (GPIO10) | Affiche le niveau de la batterie à l'arrière de la coque | Commandée ; logiciel écrit, essayé en simulation seulement ; l'installation active le bus SPI |
 | Alimentation des lampes infrarouges | Convertisseur DFRobot DC-DC Multi-Output, sortie fixe 3,3 V (pastille à ponter), 3 A, entrée 7,5 à 30 V | Alimente les deux lampes infrarouges depuis la batterie, sans passer par le Pi | Commandé |
 | Microphone | Module SPH0645 (I2S), environ 17 × 13 mm : 3V sur 3,3 V, GND, BCLK broche 12 (GPIO18), LRCL broche 35 (GPIO19), DOUT broche 38 (GPIO20), SEL non branché | Capter les sons de la pièce, robot à l'arrêt | Reporté : introuvable en Suisse à prix raisonnable ; la loge est prévue dans la jambe avant, sous le nez |
 | Capteurs de vide | Quatre TCRT5000 | Marches | Commandés |
 | Capteur de proximité | Ultrasons HC-SR04, à l'avant de la coque | Obstacles | Déjà là |
 | Ventilateur | 5 V, 30 × 30 × 7 mm, commandé par un transistor ; deux emplacements à l'arrière de la coque | Extrait l'air chaud par l'arrière | Un commandé |
 | Câblage | Fil silicone 18 AWG, bornes à levier Wago 221, connecteurs groupés au pas de 2,54 mm, gaine thermorétractable, colliers | Câblage propre dans la coque | Commandé |
-| Interrupteur général | À bascule, pour courant continu (modèle à choisir), après le fusible | Coupe la batterie sans ouvrir la coque | À acheter |
+| Interrupteur général | À bascule, pour courant continu (modèle à choisir), après le fusible ; découpe d'environ 19 × 13 mm | Arrêt complet : coupe la batterie. Logé sous la queue, bascule vers le bas, hors de vue ; à utiliser robot arrêté | À acheter |
+| Panneau STOP | Panneau du toit de 94,6 × 30,3 mm derrière le lidar, affleurant, imprimé avec le capot, charnière cachée ; microrupteur Goobay à long levier à galet (Galaxus 14170082), borne C sur la broche 30 (masse), borne NC sur la broche 29 (GPIO5) ; 2 vis et 2 écrous à prévoir selon ses trous | Arrêt du mouvement seulement, par le logiciel du Pi ; pilotage bloqué jusqu'au relâchement et au réarmement dans l'interface | Microrupteur commandé, dimensions à mesurer à l'arrivée ; logiciel écrit, essayé en simulation seulement, désactivé d'origine (`BUDDYGUARD_STOP_BUTTON_PIN=5`) |
 | Prises de batterie | Anderson Power Pole, côté robot | Relie la batterie au robot | À acheter, selon le contenu du colis de la batterie |
-| Carénage | Coque imprimée en PETG, large et basse au-dessus des chenilles, sur quatre pieds de 12 mm imprimés avec le plancher, tenus chacun par une vis M4 × 10 mm et un écrou M4 (à acheter : 4 vis, 4 écrous, 4 rondelles fines ; les entretoises M3 ne sont plus nécessaires, les entretoises M2 reçues servent à la caméra, aux lampes et à la jauge) ; batterie et cartes à l'intérieur, capot amovible par quatre vis, lidar au centre du toit ; interrupteur général à l'arrière, caméra seule dans un petit logement sur le nez (sommet à 118,5 mm du sol, objectif à 100,5 mm), capteur à ultrasons juste en dessous, deux lampes infrarouges à la place des phares aux coins bas du nez, loge de microphone dans la jambe avant ; 180 × 176 × 160 mm avec lidar | Habillage et support de l'électronique | Concept V1 dessiné, pas prêt à imprimer |
-| Lidar et centrale inertielle | Type RPLIDAR C1 ou LD19, MPU-6050 | Cartographie | Étape 2 |
+| Carénage | Coque imprimée en PETG, large et basse au-dessus des chenilles, sur quatre pieds de 12 mm imprimés avec le plancher, tenus chacun par une vis M4 × 10 mm et un écrou M4 (à acheter : 4 vis, 4 écrous, 4 rondelles fines ; les entretoises M3 ne sont plus nécessaires, les entretoises M2 reçues servent à la caméra, aux lampes et à la jauge) ; batterie et cartes à l'intérieur, capot amovible par quatre vis, lidar au centre du toit, panneau STOP derrière lui ; interrupteur général sous la queue, caméra seule dans un petit logement sur le nez (sommet à 118,5 mm du sol, objectif à 100,5 mm), capteur à ultrasons juste en dessous, deux lampes infrarouges à la place des phares aux coins bas du nez, loge de microphone dans la jambe avant ; 180 × 176 × 160 mm avec lidar | Habillage et support de l'électronique | Concept V1 dessiné, pas prêt à imprimer |
+| Lidar et centrale inertielle | RPLIDAR C1 retenu (repli noté : Waveshare D500), MPU-6050 | Cartographie | Étape 2 ; lidar en rupture de stock, on attend son retour |
 
 Également disponibles pour la suite : un capteur à ultrasons HC-SR04
 (détection d'obstacles), un servomoteur SG90 (inclinaison de la caméra), un
@@ -64,9 +65,23 @@ Relevées à la règle, robot posé sur ses chenilles.
   l'interrupteur magnétique (il doit commander un transistor ou un relais),
   le porte-fusible et un moyen d'empêcher la base de glisser.
 - **Carénage** : concept V1 dessiné. Restent à mesurer l'entraxe des trous de
-  la carte moteur et la position des moteurs ; tenue des pieds imprimés ni
+  la carte moteur, le dessous du châssis (position des moteurs par rapport
+  aux quatre têtes de vis) et le microrupteur du panneau STOP à son
+  arrivée ; tenue des pieds imprimés ni
   calculée ni essayée ; jeux serrés à reprendre ; pas de
   poignées ; revue de sécurité à refaire.
+- **Deux niveaux d'arrêt** : le panneau STOP du dessus n'arrête que le
+  mouvement, par le logiciel (il ne coupe rien si le Pi est figé) ;
+  l'interrupteur sous la queue coupe tout, robot à l'arrêt. Ni l'un ni
+  l'autre n'est essayé.
+- **Logiciel encore à écrire** : détection du soulèvement (les chenilles
+  continuent de tourner si on soulève le robot piloté), arrêt sur blocage,
+  plafond de vitesse.
+- **Lampes infrarouges** : alimentées à part en 3,3 V, sans commande par le
+  logiciel en V1 (elles s'allument seules dans le noir) ; aucun transistor
+  adapté trouvé ; échauffement et exposition des yeux non évalués.
+- **Alimentation d'essai** : un chargeur USB-C de 96 W n'a pas démarré le
+  Pi (particularité connue du Pi 4 avec les câbles à puce).
 - **Capteurs d'ambiance** (température, humidité) : prévus plus tard, dans
   une cage sous la plaque ; logiciel à écrire.
 - **Filament** : du PETG ordinaire est commandé avec l'imprimante. Une
