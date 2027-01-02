@@ -15,7 +15,7 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 |---|---|---|---|
 | Ordinateur | Raspberry Pi 4 | Cerveau du robot | Installé, logiciel en service |
 | Carte microSD | 32 Go | Système et logiciel | En place |
-| Caméra | Deux modules sans filtre infrarouge pour port CSI : un NoIR simple, et un modèle grand angle « vision de nuit » à deux LED infrarouges et capteurs de luminosité (capteur OV5647 probable) | Vidéo | Les deux donnent une image en direct ; profil de couleurs NoIR ajouté à l'installation (`install.sh --noir`), pas encore essayé ; choix entre les deux à faire |
+| Caméra | Caméra grand angle « vision de nuit » pour port CSI (capteur OV5647 probable), sans filtre infrarouge, deux LED infrarouges à allumage automatique ; environ 75 mm de large | Vidéo de jour et de nuit | Retenue ; image en direct validée ; profil de couleurs à appliquer (`install.sh --noir`) ; une caméra NoIR simple reste en réserve |
 | Contrôleur moteurs | DFRobot DRI0002 (puce L298, 2 A par moteur), bornes E1, M1, E2, M2 | Pilote les deux moteurs | Reçu |
 | Châssis | DFRobot Black Gladiator (ROB0153) : chenilles, deux moteurs 12 V 320 tr/min (33GB-520) sans codeur, plaque de 139 × 76 × 2 mm, dessus à 52 mm du sol ; 200 × 175 mm hors tout, chenilles de 60 mm de haut | Propulsion | Reçu, monté, mesuré |
 | Alimentation du Pi | Convertisseur abaisseur 5 V / 5 A à sortie USB (type XY-3606), entrée 20 V ou plus | Fournit le 5 V depuis la batterie | Commandé |
@@ -27,7 +27,6 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Recharge à bord | Module abaisseur XL4015 à limitation de courant, diode Schottky 1N5822 | Charge la batterie depuis les contacts | Commandé |
 | Jauge de batterie | Module INA219 (I2C), sur le fil plus de la batterie | Niveau de la batterie, détection de la charge | Commandé ; logiciel écrit, pas encore essayé sur le robot |
 | Barre de niveau de batterie | Barrette de 8 LED adressables WS2812 RGB (Purecrea Neopixel Stick, 54 × 10 × 3,5 mm), 5 V, données sur la broche 19 (GPIO10) | Affiche le niveau de la batterie à l'arrière de la coque | Commandée ; logiciel à écrire |
-| Éclairage infrarouge | Dix LED infrarouges de 5 mm, 850 nm, 30°, 20 mA (TRU Components 1577326, Conrad), en barre sous le nez ; deux LED en série par résistance de 100 Ω sous 5 V, commandées par un transistor | Éclairage de nuit pour la caméra NoIR | À acheter ; logiciel à écrire |
 | Microphone | Module SPH0645 (I2S), environ 17 × 13 mm : 3V sur 3,3 V, GND, BCLK broche 12 (GPIO18), LRCL broche 35 (GPIO19), DOUT broche 38 (GPIO20), SEL non branché | Capter les sons de la pièce, robot à l'arrêt | Reporté : introuvable en Suisse à prix raisonnable ; la loge reste prévue dans le nez |
 | Capteurs de vide | Quatre TCRT5000 | Marches | Commandés |
 | Capteur de proximité | Ultrasons HC-SR04, à l'avant de la coque | Obstacles | Déjà là |
