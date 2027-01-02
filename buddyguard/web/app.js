@@ -274,6 +274,7 @@ let linkUp = false;
 let videoUp = false;
 let latencyMs = null;
 let battery = null;
+let stopped = false;
 
 async function startPiloting(robot) {
   stopPiloting();
@@ -304,11 +305,13 @@ function stopPiloting() {
   videoUp = false;
   latencyMs = null;
   battery = null;
+  stopped = false;
   renderStatus();
 }
 
 function renderStatus() {
   noVideo.hidden = videoUp;
+  $("stopped").hidden = !linkUp || !stopped;
   batteryPill.hidden = !linkUp || !battery;
   if (linkUp && battery) {
     batteryPill.textContent = `Batterie ${batteryLabel(battery)}`;
@@ -342,6 +345,7 @@ function connectControl(forSession) {
     if (msg.t === "pong") {
       latencyMs = Math.round(performance.now() - msg.ts);
       battery = msg.battery || null;
+      stopped = Boolean(msg.stopped);
       renderStatus();
     }
   };
@@ -358,6 +362,8 @@ function connectControl(forSession) {
     }, 1000);
   };
 }
+
+$("rearm").addEventListener("click", () => send({ t: "rearm" }));
 
 function send(message) {
   if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(message));

@@ -17,6 +17,7 @@ from .battery import Battery, make_sensor
 from .config import Config
 from .ledbar import LedBar, make_strip
 from .motors import Drive, make_driver
+from .stopbutton import StopButton, make_stop_button
 from .registry import Registry, RegistryError
 
 log = logging.getLogger(__name__)
@@ -28,6 +29,7 @@ REGISTRY = web.AppKey("registry", Registry)
 AUTH = web.AppKey("auth", Auth)
 # None tant qu'aucun module de mesure ne répond : l'interface n'affiche alors rien.
 BATTERY = web.AppKey("battery", Battery | None)
+STOP_BUTTON = web.AppKey("stop_button", StopButton | None)
 
 # Appelés par l'interface d'un autre robot quand on pilote celui-ci depuis elle.
 # Aucun cookie n'est utilisé : le jeton de session voyage dans un en-tête.
@@ -177,9 +179,19 @@ async def ws_control(request: web.Request) -> web.WebSocketResponse:
                     drive.command(float(data["x"]), float(data["y"]))
                 elif kind == "stop":
                     drive.stop()
+                elif kind == "rearm":
+                    # Refusé tant que le bouton est encore enfoncé.
+                    button = request.app.get(STOP_BUTTON)
+                    if not (button and button.pressed()):
+                        drive.unlock()
                 elif kind == "ping":
                     await ws.send_json(
-                        {"t": "pong", "ts": data.get("ts"), "battery": _battery(request.app)}
+                        {
+                            "t": "pong",
+                            "ts": data.get("ts"),
+                            "battery": _battery(request.app),
+                            "stopped": drive.locked,
+                        }
                     )
             except (ValueError, TypeError, KeyError, AttributeError):
                 log.debug("message ignoré : %r", msg.data)
@@ -194,6 +206,13 @@ async def _deadman_loop(drive: Drive) -> None:
     while True:
         await asyncio.sleep(0.1)
         drive.check_deadman()
+
+
+async def _stop_button_loop(button: StopButton, drive: Drive) -> None:
+    while True:
+        if button.pressed():
+            drive.lock()
+        await asyncio.sleep(0.02)
 
 
 async def _battery_loop(battery: Battery) -> None:
@@ -214,6 +233,10 @@ async def _lifecycle(app: web.Application):
     drive = Drive(make_driver(config), config.max_speed, config.deadman_seconds)
     app[DRIVE] = drive
     tasks = [asyncio.create_task(_deadman_loop(drive))]
+    button = make_stop_button(config)
+    app[STOP_BUTTON] = button
+    if button:
+        tasks.append(asyncio.create_task(_stop_button_loop(button, drive)))
     sensor = make_sensor(config)
     battery = Battery(sensor, config.battery_capacity_ah) if sensor else None
     app[BATTERY] = battery
@@ -231,6 +254,8 @@ async def _lifecycle(app: web.Application):
         with contextlib.suppress(asyncio.CancelledError):
             await task
     drive.close()
+    if button:
+        button.close()
     if bar:
         bar.close()
     if battery:

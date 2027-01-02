@@ -116,3 +116,35 @@ async def test_battery_reported_and_protected(aiohttp_client, tmp_path):
     assert (await client.get("/api/battery")).status == 401
     response = await client.get("/api/battery", headers={"Authorization": f"Bearer {token}"})
     assert response.status == 200
+
+
+async def test_stop_button_blocks_driving_until_released_and_rearmed(aiohttp_client, tmp_path):
+    import asyncio
+
+    from buddyguard.server import DRIVE, STOP_BUTTON
+
+    client = await aiohttp_client(
+        create_app(Config(driver="mock", stop_button="mock", data_dir=tmp_path))
+    )
+    button, drive = client.app[STOP_BUTTON], client.app[DRIVE]
+    ws = await client.ws_connect("/ws")
+
+    async def stopped():
+        await ws.send_json({"t": "ping", "ts": 1})
+        return (await ws.receive_json())["stopped"]
+
+    await ws.send_json({"t": "drive", "x": 0, "y": 1})
+    assert await stopped() is False and drive.moving
+    button.down = True
+    await asyncio.sleep(0.1)
+    assert await stopped() is True and not drive.moving
+    await ws.send_json({"t": "rearm"})  # refusé : bouton encore enfoncé
+    await ws.send_json({"t": "drive", "x": 0, "y": 1})
+    assert await stopped() is True and not drive.moving
+    button.down = False
+    await asyncio.sleep(0.1)
+    assert await stopped() is True  # relâcher ne suffit pas
+    await ws.send_json({"t": "rearm"})
+    await ws.send_json({"t": "drive", "x": 0, "y": 1})
+    assert await stopped() is False and drive.moving
+    await ws.close()

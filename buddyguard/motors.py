@@ -106,12 +106,32 @@ class Drive:
         self._deadman = deadman_seconds
         self._clock = clock
         self._last_command: float | None = None
+        self._locked = False
+
+    @property
+    def locked(self) -> bool:
+        """Vrai après un appui sur le bouton STOP, jusqu'au réarmement."""
+        return self._locked
+
+    def lock(self) -> None:
+        if not self._locked:
+            log.warning("bouton STOP : moteurs coupés, pilotage bloqué")
+        self._locked = True
+        self.stop()
+
+    def unlock(self) -> None:
+        if self._locked:
+            log.info("robot réarmé")
+        self._locked = False
 
     @property
     def moving(self) -> bool:
         return self._last_command is not None
 
     def command(self, x: float, y: float) -> None:
+        if self._locked:
+            self.stop()
+            return
         if not (math.isfinite(x) and math.isfinite(y)):
             self.stop()
             return

@@ -105,3 +105,16 @@ def test_dir_pwm_board_uses_direction_and_speed_pins(monkeypatch):
     assert made == [(17, 27, True), (22, 23, True)]
     driver.set(0.5, -0.25)
     assert (driver._left.value, driver._right.value) == (0.5, -0.25)
+
+
+def test_stop_button_locks_until_rearmed():
+    driver = MockDriver()
+    drive = Drive(driver, max_speed=1.0)
+    drive.command(0, 1)
+    drive.lock()
+    assert drive.locked and not drive.moving and driver.left == 0 and driver.right == 0
+    drive.command(0, 1)
+    assert not drive.moving and driver.left == 0
+    drive.unlock()
+    drive.command(0, 1)
+    assert drive.moving and driver.left == 1

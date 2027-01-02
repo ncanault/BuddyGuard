@@ -67,6 +67,11 @@ class Config:
     led_bar_count: int = 8
     led_bar_brightness: float = 0.2
 
+    # Bouton STOP sur la coque (voir stopbutton.py). 0 : pas de bouton.
+    # Câblé sur le contact normalement fermé, entre cette broche GPIO et la masse.
+    stop_button_pin: int = 0
+    stop_button: str = "gpio"  # "mock" pour les essais
+
     # Durée d'une session ouverte avec mot de passe et code (voir auth.py).
     session_days: float = 30
 
@@ -97,5 +102,7 @@ class Config:
             led_bar=_env("LED_BAR", d.led_bar),
             led_bar_count=int(_env("LED_BAR_COUNT", str(d.led_bar_count))),
             led_bar_brightness=float(_env("LED_BAR_BRIGHTNESS", str(d.led_bar_brightness))),
+            stop_button_pin=int(_env("STOP_BUTTON_PIN", str(d.stop_button_pin))),
+            stop_button=_env("STOP_BUTTON", d.stop_button),
             session_days=float(_env("SESSION_DAYS", str(d.session_days))),
         )

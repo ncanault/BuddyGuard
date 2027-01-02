@@ -275,3 +275,10 @@ dialog input {
 dialog input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 #add-error, #login-error { min-height: 1.4em; margin: 0 0 12px; color: var(--danger-ink); font-size: 13px; }
 .actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+#stopped {
+  margin: 12px 16px 0; padding: 12px 16px; border-radius: 12px;
+  background: var(--danger-soft); color: var(--danger-ink);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+#stopped[hidden] { display: none; }
