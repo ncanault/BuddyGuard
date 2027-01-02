@@ -15,7 +15,7 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 |---|---|---|---|
 | Ordinateur | Raspberry Pi 4 | Cerveau du robot | Installé, logiciel en service |
 | Carte microSD | 32 Go | Système et logiciel | En place |
-| Caméra | Module pour port CSI | Vidéo | Installée ; vidéo en direct validée dans l'interface (image légèrement violacée par endroits, modèle à préciser) |
+| Caméra | Module pour port CSI | Vidéo | Installée ; vidéo en direct validée dans l'interface ; modèle NoIR (sans filtre infrarouge) : couleurs un peu violacées de jour, vision de nuit possible avec un éclairage infrarouge |
 | Contrôleur moteurs | DFRobot DRI0002 (puce L298, 2 A par moteur), bornes E1, M1, E2, M2 | Pilote les deux moteurs | Reçu |
 | Châssis | DFRobot Black Gladiator (ROB0153) : chenilles, deux moteurs 12 V 320 tr/min (33GB-520) sans codeur, plaque de 139 × 76 × 2 mm, dessus à 52 mm du sol ; 200 × 175 mm hors tout, chenilles de 60 mm de haut | Propulsion | Reçu, monté, mesuré |
 | Alimentation du Pi | Convertisseur abaisseur 5 V / 5 A à sortie USB (type XY-3606), entrée 20 V ou plus | Fournit le 5 V depuis la batterie | Commandé |
