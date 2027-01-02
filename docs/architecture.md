@@ -192,3 +192,19 @@ lectures ratées de suite, l'interface n'affiche rien.
 - Cartographie, déplacements autonomes, retour à la base : étape 2, avec un
   lidar et ROS 2.
 - HTTPS sur le réseau local, son, capteurs de température et de gaz.
+
+## Plus tard : un hub commun à plusieurs robots
+
+Aujourd'hui chaque robot sert sa propre interface, et la liste des robots est
+tenue par le navigateur. Avec plusieurs robots, l'idée retenue est un hub :
+
+- un seul point d'entrée (interface, mot de passe et code à usage unique) ;
+- chaque robot ouvre lui-même une connexion sortante vers le hub et s'y
+  annonce (nom, état, batterie) ;
+- les commandes passent par le hub ; la vidéo reste si possible en direct
+  entre le navigateur et le robot (WebRTC), le hub ne faisant que la mise en
+  relation ;
+- l'arrêt automatique sur perte de liaison reste dans chaque robot.
+
+Rien de cela n'est écrit. Le hub peut tourner sur un Pi fixe à la maison ou
+sur l'un des robots.
