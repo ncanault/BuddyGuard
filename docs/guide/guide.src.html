@@ -828,6 +828,7 @@ bash ~/BuddyGuard/deploy/install.sh</code></pre>
       <tbody>
         <tr><td>La page ne s'ouvre pas</td><td>Port oublié dans l'adresse, ou service arrêté</td><td>Taper l'adresse avec <code>:8080</code>, puis <code>systemctl status buddyguard</code></td></tr>
         <tr><td>« Unit buddyguard.service could not be found »</td><td>L'installation n'a pas été lancée jusqu'au bout</td><td>Relancer <code>bash ~/BuddyGuard/deploy/install.sh</code></td></tr>
+        <tr><td>Image rose ou violacée</td><td>Caméra sans filtre infrarouge (NoIR ou « vision de nuit ») avec le profil de couleurs ordinaire</td><td><code>bash ~/BuddyGuard/deploy/install.sh --noir</code> ; pour revenir en arrière, <code>--normal</code></td></tr>
         <tr><td>« Flux vidéo indisponible »</td><td>Caméra absente ou nappe mal enfoncée</td><td><code>rpicam-hello --list-cameras</code>, puis <code>journalctl -u mediamtx -n 30</code></td></tr>
         <tr><td>« Hors ligne » dans l'interface</td><td>Pi éteint ou hors du Wi-Fi</td><td>Vérifier l'alimentation et le réseau</td></tr>
         <tr><td>Un côté tourne à l'envers</td><td>Fils du moteur inversés</td><td>Échanger les deux fils sur le bornier</td></tr>

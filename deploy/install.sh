@@ -33,6 +33,30 @@ if ! command -v mediamtx >/dev/null; then
   rm -rf "$tmp"
 fi
 
+echo "==> Caméra"
+# Option --noir : caméra sans filtre infrarouge (NoIR, ou caméra « vision de
+# nuit » à LED infrarouges). On indique à MediaMTX le profil de couleurs prévu
+# pour ce capteur, sans quoi l'image tire sur le rose.
+# Option --normal : revient au profil ordinaire. Sans option, rien ne change.
+sudo mkdir -p /etc/buddyguard
+case "${1:-}" in
+  --noir)
+    sensor="$(rpicam-hello --list-cameras 2>/dev/null \
+      | grep -oE '(ov5647|imx219|imx477|imx708)' | head -1 || true)"
+    tuning="$(ls /usr/share/libcamera/ipa/rpi/vc4/"${sensor:-aucun}"_noir.json 2>/dev/null || true)"
+    if [ -n "$tuning" ]; then
+      echo "MTX_PATHS_CAM_RPICAMERATUNINGFILE=$tuning" | sudo tee /etc/buddyguard/camera.env >/dev/null
+      echo "Profil sans filtre infrarouge : $tuning"
+    else
+      echo "Capteur non reconnu ou sans profil NoIR (${sensor:-aucune caméra}) : réglage inchangé."
+    fi
+    ;;
+  --normal)
+    sudo rm -f /etc/buddyguard/camera.env
+    echo "Profil de couleurs ordinaire."
+    ;;
+esac
+
 echo "==> Services"
 # Les fichiers de service sont écrits pour l'utilisateur pi et /home/pi/BuddyGuard.
 for unit in buddyguard mediamtx; do

@@ -144,3 +144,9 @@ Variables d'environnement, à placer dans `deploy/buddyguard.service` :
   (ROS 2), retour automatique à la base, ronde d'inspection, mode sentinelle.
 - **Plus tard** : capteurs de température et de gaz, HTTPS sur le réseau
   local, image de carte microSD prête à l'emploi.
+
+## Caméra sans filtre infrarouge
+
+Avec une caméra NoIR ou « vision de nuit », l'image tire sur le rose. Relancer
+l'installation avec `bash deploy/install.sh --noir` choisit le profil de
+couleurs prévu pour le capteur détecté ; `--normal` revient au profil ordinaire.

@@ -4,6 +4,8 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
+# Réglages propres à la caméra montée (écrits par install.sh --noir).
+EnvironmentFile=-/etc/buddyguard/camera.env
 ExecStart=/usr/local/bin/mediamtx /home/pi/BuddyGuard/deploy/mediamtx.yml
 Restart=always
 RestartSec=2
