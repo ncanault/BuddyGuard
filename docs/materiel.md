@@ -29,11 +29,12 @@ d'usage : il n'en reste que l'adaptateur secteur (voir plus bas).
 | Barre de niveau de batterie | Barrette de 8 LED adressables WS2812 RGB (Purecrea Neopixel Stick, 54 × 10 × 3,5 mm), 5 V, données sur la broche 19 (GPIO10) | Affiche le niveau de la batterie à l'arrière de la coque | Commandée ; logiciel écrit, essayé en simulation seulement ; l'installation active le bus SPI |
 | Alimentation des lampes infrarouges | Convertisseur DFRobot DC-DC Multi-Output, sortie fixe 3,3 V (pastille à ponter), 3 A, entrée 7,5 à 30 V | Alimente les deux lampes infrarouges depuis la batterie, sans passer par le Pi | Commandé |
 | Microphone | Module SPH0645 (I2S), environ 17 × 13 mm : 3V sur 3,3 V, GND, BCLK broche 12 (GPIO18), LRCL broche 35 (GPIO19), DOUT broche 38 (GPIO20), SEL non branché | Capter les sons de la pièce, robot à l'arrêt | Reporté : introuvable en Suisse à prix raisonnable ; la loge est prévue dans la jambe avant, sous le nez |
-| Capteurs de vide | Quatre TCRT5000 | Marches | Commandés ; retirés du dessin pour le moment, à remettre plus tard. Sans eux, rien n'arrête le robot au bord d'un escalier ou d'une marche |
+| Capteurs de vide | Quatre capteurs de distance à temps de vol VL53L0X (DFRobot Gravity, [Galaxus](https://www.galaxus.ch/en/s1/product/dfrobot-gravity-vl53l0x-tof-distance-sensor-up-to-2m-development-boards-kits-24873481), lien non vérifié), deux à l'avant et deux à l'arrière dans la coque ; bus I2C partagé avec la jauge, plus un fil chacun vers le Pi (XSHUT) ; 8 vis M2 à confirmer | Voir le sol quelques centimètres au-delà des chenilles, pour détecter une marche | À acheter plus tard (non commandés). Logements dessinés, cotes de la carte supposées. **Logiciel non écrit : tant qu'il n'est pas écrit et essayé, rien n'arrête le robot au bord d'un escalier ou d'une marche** |
+| Anciens capteurs de vide | Quatre TCRT5000 (portée 25 mm) | Plus utilisés | Commandés ; en réserve |
 | Capteur de proximité | Ultrasons HC-SR04, à l'avant de la coque | Obstacles | Déjà là |
 | Ventilateur | 5 V, 30 × 30 × 7 mm, commandé par un transistor ; deux emplacements à l'arrière de la coque | Extrait l'air chaud par l'arrière | Un commandé |
 | Câblage | Fil silicone 18 AWG, bornes à levier Wago 221, connecteurs groupés au pas de 2,54 mm, gaine thermorétractable, colliers | Câblage propre dans la coque | Commandé |
-| Interrupteur général | À bascule, pour courant continu (modèle à choisir), après le fusible ; découpe d'environ 19 × 13 mm | Arrêt complet : coupe la batterie. Logé au milieu du dessous de la queue, à la place de la patte arrière des capteurs de vide, bascule vers le bas, hors de vue ; à utiliser robot arrêté | À acheter |
+| Interrupteur général | À bascule, pour courant continu (modèle à choisir), après le fusible ; découpe d'environ 19 × 13 mm | Arrêt complet : coupe la batterie. Logé au milieu du dessous de la queue, à la place de l'ancienne patte arrière des capteurs de vide, bascule vers le bas, hors de vue ; à utiliser robot arrêté | À acheter plus tard (non commandé) |
 | Panneau STOP | Panneau du toit de 94,6 × 30,3 mm derrière le lidar, affleurant, imprimé avec le capot, charnière cachée ; microrupteur Goobay à long levier à galet (Galaxus 14170082), borne C sur la broche 30 (masse), borne NC sur la broche 29 (GPIO5) ; 2 vis et 2 écrous à prévoir selon ses trous | Arrêt du mouvement seulement, par le logiciel du Pi ; pilotage bloqué jusqu'au relâchement et au réarmement dans l'interface | Microrupteur commandé, dimensions à mesurer à l'arrivée ; logiciel écrit, essayé en simulation seulement, désactivé d'origine (`BUDDYGUARD_STOP_BUTTON_PIN=5`) |
 | Prises de batterie | Anderson Power Pole, côté robot | Relie la batterie au robot | À acheter, selon le contenu du colis de la batterie |
 | Carénage | Coque imprimée en PETG, large et basse au-dessus des chenilles, sur quatre pieds de 12 mm imprimés avec le plancher, tenus chacun par une vis M4 × 10 mm et un écrou M4 (à acheter : 4 vis, 4 écrous, 4 rondelles fines ; les entretoises M3 ne sont plus nécessaires, les entretoises M2 reçues servent à la caméra, aux lampes et à la jauge) ; batterie et cartes à l'intérieur, capot amovible par quatre vis, lidar au centre du toit, panneau STOP derrière lui ; interrupteur général sous la queue, caméra seule dans un petit logement sur le nez (sommet à 118,5 mm du sol, objectif à 100,5 mm), capteur à ultrasons juste en dessous, deux lampes infrarouges à la place des phares aux coins bas du nez, loge de microphone dans la jambe avant ; 180 × 176 × 160 mm avec lidar | Habillage et support de l'électronique | Concept V1 dessiné, pas prêt à imprimer |
@@ -70,9 +71,11 @@ Relevées à la règle, robot posé sur ses chenilles.
   arrivée ; tenue des pieds imprimés ni
   calculée ni essayée ; jeux serrés à reprendre ; pas de
   poignées ; revue de sécurité à refaire.
-- **Pas de capteurs de vide pour le moment** : le robot ne doit pas rouler
-  près d'un escalier ou d'une marche tant qu'ils ne sont pas revenus ou
-  qu'une autre protection n'existe pas.
+- **Capteurs de vide dessinés, ni achetés ni programmés** : le robot ne
+  doit pas rouler près d'un escalier ou d'une marche tant qu'ils ne sont
+  pas montés, leur logiciel écrit et essayé sur une vraie marche, ou
+  qu'une autre protection n'existe pas. La V1 se pilote à la main, sur un
+  seul étage.
 - **Deux niveaux d'arrêt** : le panneau STOP du dessus n'arrête que le
   mouvement, par le logiciel (il ne coupe rien si le Pi est figé) ;
   l'interrupteur sous la queue coupe tout, robot à l'arrêt. Ni l'un ni

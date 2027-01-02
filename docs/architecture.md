@@ -191,9 +191,12 @@ lectures ratées de suite, l'interface n'affiche rien.
 
 ## Ce que la V1 ne fait pas (encore)
 
-- Détecter un escalier ou une marche : les capteurs de vide sont retirés du
-  carénage pour le moment. Le robot ne doit pas rouler près d'un escalier
-  tant qu'ils ne sont pas revenus ou qu'une autre protection n'existe pas.
+- Détecter un escalier ou une marche : quatre capteurs de distance à temps
+  de vol (VL53L0X) ont leur place dans le carénage, deux à l'avant et deux
+  à l'arrière, sur le bus I2C de la jauge avec un fil XSHUT chacun vers le
+  Pi. Ils ne sont pas achetés et leur logiciel n'est pas écrit : tant
+  qu'il n'est pas écrit et essayé sur une vraie marche, rien n'arrête le
+  robot au bord d'un escalier.
 - Lire le capteur de proximité prévu à l'avant, ni couper les moteurs sur
   une chenille bloquée : à écrire quand ce sera câblé.
 - Piloter le ventilateur, ni les lampes infrarouges (elles s'allument seules
@@ -202,7 +205,10 @@ lectures ratées de suite, l'interface n'affiche rien.
 - Revenir seul à la base quand la batterie est basse : la jauge ne fait
   qu'afficher le niveau.
 - Cartographie, déplacements autonomes, retour à la base : étape 2, avec un
-  lidar et ROS 2.
+  lidar et ROS 2. La V1 est le pilotage à la main, sur un seul étage. Avant
+  tout déplacement autonome : les quatre capteurs de vide montés, leur
+  logiciel écrit et essayé sur une vraie marche, le panneau STOP câblé et
+  essayé, la détection du robot soulevé, et le lidar.
 - HTTPS sur le réseau local, son, capteurs de température et de gaz.
 
 ## Plus tard : un hub commun à plusieurs robots
